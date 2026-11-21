@@ -6,6 +6,143 @@ anti-gravity racer, *Hoverline*. Every chapter ends in a project you implement f
 `verify.sh` script that builds your code, runs it headless in an emulator, and tells you whether you got it right.
 See [`Summary.md`](Summary.md) for the full curriculum.
 
+## Prerequisites
+
+* You can program (loops, functions, conditionals). No assembly, console, or 3D experience needed.
+* Linux on x86-64 (Windows: WSL 2). `tools/setup.sh` installs Linux x86-64 binaries only, so on macOS, or on any
+  non-x86 machine, use the Docker image described under Setup.
+* Installed on the host: `git`, `curl`, `python3` (3.10+, with `venv`), `cmake` (3.21+), `make`, and a C++ compiler
+  (`build-essential`) because armips is built from source.
+  On Debian/Ubuntu: `sudo apt install build-essential cmake git curl python3 python3-venv`.
+* About 1 GB of disk for the toolchain. No sudo is needed for the toolchain itself, and **no PlayStation BIOS is
+  needed** (PCSX-Redux's built-in OpenBIOS is used).
+
+## Setup
+
+```sh
+tools/setup.sh      # installs into ./.toolchain (armips, MIPS GCC, PSn00bSDK, PCSX-Redux, mkpsxiso, Python deps)
+tools/doctor.sh     # re-run any time: prints OK / MISSING per tool, exits non-zero if anything is missing
+```
+
+`setup.sh` is idempotent (`--force` reinstalls). Versions are pinned in [`tools/versions.txt`](tools/versions.txt).
+To put the tools on your `PATH` in a shell: `source tools/env.sh`.
+
+Prefer a container, or not on x86-64 Linux? `docker build -f tools/Dockerfile -t ps1-book .` then
+`docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD":/book ps1-book bash`.
+The image holds the same Linux x86-64 toolchain, so on an ARM host (Apple silicon) add `--platform linux/amd64`
+to both commands; the tools then run under emulation, so expect them to be slower. The verifier needs no display.
+
+## Working through a chapter
+
+1. Read the chapter text, `parts/part-NN-*/chNN-*/README.md`.
+2. Work in that chapter's `starter/` directory (or a copy of it elsewhere; run `source tools/env.sh` first so the
+   copy's `Makefile` can find the book through `PS1BOOK_ROOT`).
+   Build with `make` (or the command the chapter gives) and run it in PCSX-Redux to watch it work.
+3. Check yourself:
+   ```sh
+   parts/part-01-*/ch01-*/verify/verify.sh            # verifies ./starter, i.e. your work
+   parts/part-01-*/ch01-*/verify/verify.sh path/to/your/copy
+   parts/part-01-*/ch01-*/verify/verify.sh -v         # also show the build output and emulator log
+   ```
+   Each check prints `PASS`/`FAIL` with *expected*, *actual* and a *hint*. The last line is
+   `CHAPTER NN: PASSED (k/k checks)` when you are done (exit code 0).
+4. Take the `quiz.md`. Stuck? Peek at `solution/` only after you have tried (`verify.sh --solution` proves it passes).
+
+A program that hangs before the chapter's end point (the `done:` label in the assembly chapters) fails the check
+after a 20-second timeout. Exit codes: `0` passed, `1` build or check failed, `2` tooling problem.
+Something not working? [Appendix F: Troubleshooting](appendices/F-troubleshooting.md) lists symptoms and fixes.
+
+## Using the test harness in your own repository
+
+The `verify.sh` scripts check any directory, not only the book's `starter/` folders, so you can keep your work in
+your own Git repository (one directory per chapter: `ch01/`, `ch02/`, ...) and still get the PASS/FAIL report.
+
+**1. Export the harness** from this checkout, giving the root folder of your repository:
+
+```sh
+tools/export-harness.sh ~/ps1            # or: tools/export-harness.sh ~/ps1 --toolchain   (also installs the tools)
+```
+
+This creates `~/ps1/ps1-verify/` (the harness, `common/`, and every chapter's `verify/` folder, about 4 MB, in the
+book's directory layout, which the checks rely on) and a wrapper, `~/ps1/verify.sh`. Re-run the command any time to
+update the copy from a newer book revision. Commit `ps1-verify/` if you want it versioned with your code.
+
+**2. Install the toolchain** (armips, MIPS GCC, PSn00bSDK, PCSX-Redux), unless you passed `--toolchain`. Either run
+the copy's installer, which puts everything in `~/ps1/ps1-verify/.toolchain` (add that to your `.gitignore`):
+
+```sh
+~/ps1/ps1-verify/tools/setup.sh && ~/ps1/ps1-verify/tools/doctor.sh
+```
+
+or reuse this checkout's toolchain at no extra disk space or download:
+
+```sh
+export PS1BOOK_TOOLCHAIN=/path/to/ps1-book/.toolchain      # put this in your shell profile
+```
+
+The prerequisites are those listed under [Prerequisites](#prerequisites).
+
+**3. Copy a chapter's starter into your repository and verify it:**
+
+```sh
+cp -r parts/part-01-*/ch01-*/starter ~/ps1/ch01      # once; then work in ~/ps1/ch01
+cd ~/ps1
+./verify.sh 1                                        # checks ./ch01
+./verify.sh 21 -v                                    # ./ch21, with build output and emulator log
+```
+
+Your project must keep the starter's layout (file names, labels and function names, and the `CMakeLists.txt` in the
+C chapters). The harness builds in a temporary directory, so your own `build/` folder is ignored and your repository
+stays clean. Output and exit codes are described in [Working through a chapter](#working-through-a-chapter);
+`--keep` keeps the temporary directory (screenshots, VRAM dump, emulator log) for debugging.
+
+To build and run by hand with the starter's `Makefile`, `source ~/ps1/ps1-verify/tools/env.sh` first and set
+`BOOK_ROOT=~/ps1/ps1-verify` (assembly chapters) so the `Makefile` finds `common/psxexe.inc`.
+
+## Building the book (PDF and EPUB)
+
+The chapters are plain Markdown, so you can read them as they are. To build a single PDF and EPUB:
+
+```sh
+tools/setup.sh                     # once: installs the Python deps (markdown-it-py, pypdf, pillow) into .toolchain/venv
+tools/build-book.sh 2              # writes output/Programming-PS1-Games-r2.pdf and .epub
+tools/build-book.sh 2 --no-pdf     # EPUB only (no browser needed)
+tools/build-book.sh 2 --no-epub    # PDF only
+```
+
+The argument is a revision label that goes into the file names and the title page. The PDF is rendered by headless
+Chromium or Google Chrome, which must be on your `PATH` (`sudo apt install chromium`; the EPUB needs nothing extra).
+The book contains this README's introduction, every part and chapter text with its quiz, and Appendices A to G.
+`Summary.md` (the authoring spec) and the starter/solution code are left out, so links to them become plain text.
+See the header of [`tools/build_book.py`](tools/build_book.py) for details.
+
+## Repository layout
+
+```
+Summary.md              curriculum and authoring conventions
+README.md               this file
+common/                 shared code: psxexe.inc (the PSX-EXE header for Parts I-III) and psxe/ (the C engine
+                        library from Chapter 21, copied into each later chapter that uses it)
+tools/
+  setup.sh doctor.sh env.sh versions.txt requirements.txt Dockerfile
+  ci.sh                 proves every chapter: solution passes, untouched starter fails
+  export-harness.sh DIR copies the verification harness into your own repository
+  build-book.sh REV     builds the book as PDF and EPUB into output/ (needs Chromium for the PDF)
+  verify-lib/           the verification harness (see its README.md for the chapter-author API)
+  assets/               asset generators and their selftest (see its README.md)
+output/                 the built book: Programming-PS1-Games-r<REV>.pdf and .epub
+appendices/             reference material A-G (MIPS, memory map, GPU, GTE, file formats, troubleshooting, PsyQ name map)
+parts/part-NN-slug/README.md                part intro
+parts/part-NN-slug/chNN-slug/{README.md, starter/, solution/, verify/, quiz.md}   README.md = chapter text
+.toolchain/             downloaded tools (git-ignored)
+```
+
+## For chapter authors
+
+Read [`tools/verify-lib/README.md`](tools/verify-lib/README.md). Start from the files in
+`tools/verify-lib/templates/` (`verify.sh`, `checks.py`, `Makefile.armips`). Before committing a chapter, run
+`tools/ci.sh` (or `tools/ci.sh ch07` for one chapter): the `--solution` run must pass and the starter run must fail.
+
 ## Contents
 
 All 42 chapters and appendices A to G are available.
@@ -82,140 +219,3 @@ All 42 chapters and appendices A to G are available.
 * [Appendix E: File Formats](appendices/E-file-formats.md)
 * [Appendix F: Troubleshooting](appendices/F-troubleshooting.md)
 * [Appendix G: PsyQ to PSn00bSDK Name Map](appendices/G-psyq-to-psn00bsdk.md)
-
-## Prerequisites
-
-* You can program (loops, functions, conditionals). No assembly, console, or 3D experience needed.
-* Linux on x86-64 (Windows: WSL 2). `tools/setup.sh` installs Linux x86-64 binaries only, so on macOS, or on any
-  non-x86 machine, use the Docker image described under Setup.
-* Installed on the host: `git`, `curl`, `python3` (3.10+, with `venv`), `cmake` (3.21+), `make`, and a C++ compiler
-  (`build-essential`) because armips is built from source.
-  On Debian/Ubuntu: `sudo apt install build-essential cmake git curl python3 python3-venv`.
-* About 1 GB of disk for the toolchain. No sudo is needed for the toolchain itself, and **no PlayStation BIOS is
-  needed** (PCSX-Redux's built-in OpenBIOS is used).
-
-## Setup
-
-```sh
-tools/setup.sh      # installs into ./.toolchain (armips, MIPS GCC, PSn00bSDK, PCSX-Redux, mkpsxiso, Python deps)
-tools/doctor.sh     # re-run any time: prints OK / MISSING per tool, exits non-zero if anything is missing
-```
-
-`setup.sh` is idempotent (`--force` reinstalls). Versions are pinned in [`tools/versions.txt`](tools/versions.txt).
-To put the tools on your `PATH` in a shell: `source tools/env.sh`.
-
-Prefer a container, or not on x86-64 Linux? `docker build -f tools/Dockerfile -t ps1-book .` then
-`docker run --rm -it --user "$(id -u):$(id -g)" -v "$PWD":/book ps1-book bash`.
-The image holds the same Linux x86-64 toolchain, so on an ARM host (Apple silicon) add `--platform linux/amd64`
-to both commands; the tools then run under emulation, so expect them to be slower. The verifier needs no display.
-
-## Working through a chapter
-
-1. Read the chapter text, `parts/part-NN-*/chNN-*/README.md`.
-2. Work in that chapter's `starter/` directory (or a copy of it elsewhere; run `source tools/env.sh` first so the
-   copy's `Makefile` can find the book through `PS1BOOK_ROOT`).
-   Build with `make` (or the command the chapter gives) and run it in PCSX-Redux to watch it work.
-3. Check yourself:
-   ```sh
-   parts/part-01-*/ch01-*/verify/verify.sh            # verifies ./starter, i.e. your work
-   parts/part-01-*/ch01-*/verify/verify.sh path/to/your/copy
-   parts/part-01-*/ch01-*/verify/verify.sh -v         # also show the build output and emulator log
-   ```
-   Each check prints `PASS`/`FAIL` with *expected*, *actual* and a *hint*. The last line is
-   `CHAPTER NN: PASSED (k/k checks)` when you are done (exit code 0).
-4. Take the `quiz.md`. Stuck? Peek at `solution/` only after you have tried (`verify.sh --solution` proves it passes).
-
-A program that hangs before the chapter's end point (the `done:` label in the assembly chapters) fails the check
-after a 20-second timeout. Exit codes: `0` passed, `1` build or check failed, `2` tooling problem.
-Something not working? [Appendix F: Troubleshooting](appendices/F-troubleshooting.md) lists symptoms and fixes.
-
-## Building the book (PDF and EPUB)
-
-The chapters are plain Markdown, so you can read them as they are. To build a single PDF and EPUB:
-
-```sh
-tools/setup.sh                     # once: installs the Python deps (markdown-it-py, pypdf, pillow) into .toolchain/venv
-tools/build-book.sh 2              # writes output/Programming-PS1-Games-r2.pdf and .epub
-tools/build-book.sh 2 --no-pdf     # EPUB only (no browser needed)
-tools/build-book.sh 2 --no-epub    # PDF only
-```
-
-The argument is a revision label that goes into the file names and the title page. The PDF is rendered by headless
-Chromium or Google Chrome, which must be on your `PATH` (`sudo apt install chromium`; the EPUB needs nothing extra).
-The book contains this README's introduction, every part and chapter text with its quiz, and Appendices A to G.
-`Summary.md` (the authoring spec) and the starter/solution code are left out, so links to them become plain text.
-See the header of [`tools/build_book.py`](tools/build_book.py) for details.
-
-## Using the test harness in your own repository
-
-The `verify.sh` scripts check any directory, not only the book's `starter/` folders, so you can keep your work in
-your own Git repository (one directory per chapter: `ch01/`, `ch02/`, ...) and still get the PASS/FAIL report.
-
-**1. Export the harness** from this checkout, giving the root folder of your repository:
-
-```sh
-tools/export-harness.sh ~/ps1            # or: tools/export-harness.sh ~/ps1 --toolchain   (also installs the tools)
-```
-
-This creates `~/ps1/ps1-verify/` (the harness, `common/`, and every chapter's `verify/` folder, about 4 MB, in the
-book's directory layout, which the checks rely on) and a wrapper, `~/ps1/verify.sh`. Re-run the command any time to
-update the copy from a newer book revision. Commit `ps1-verify/` if you want it versioned with your code.
-
-**2. Install the toolchain** (armips, MIPS GCC, PSn00bSDK, PCSX-Redux), unless you passed `--toolchain`. Either run
-the copy's installer, which puts everything in `~/ps1/ps1-verify/.toolchain` (add that to your `.gitignore`):
-
-```sh
-~/ps1/ps1-verify/tools/setup.sh && ~/ps1/ps1-verify/tools/doctor.sh
-```
-
-or reuse this checkout's toolchain at no extra disk space or download:
-
-```sh
-export PS1BOOK_TOOLCHAIN=/path/to/ps1-book/.toolchain      # put this in your shell profile
-```
-
-The prerequisites are those listed under [Prerequisites](#prerequisites).
-
-**3. Copy a chapter's starter into your repository and verify it:**
-
-```sh
-cp -r parts/part-01-*/ch01-*/starter ~/ps1/ch01      # once; then work in ~/ps1/ch01
-cd ~/ps1
-./verify.sh 1                                        # checks ./ch01
-./verify.sh 21 -v                                    # ./ch21, with build output and emulator log
-```
-
-Your project must keep the starter's layout (file names, labels and function names, and the `CMakeLists.txt` in the
-C chapters). The harness builds in a temporary directory, so your own `build/` folder is ignored and your repository
-stays clean. Output and exit codes are described in [Working through a chapter](#working-through-a-chapter);
-`--keep` keeps the temporary directory (screenshots, VRAM dump, emulator log) for debugging.
-
-To build and run by hand with the starter's `Makefile`, `source ~/ps1/ps1-verify/tools/env.sh` first and set
-`BOOK_ROOT=~/ps1/ps1-verify` (assembly chapters) so the `Makefile` finds `common/psxexe.inc`.
-
-## Repository layout
-
-```
-Summary.md              curriculum and authoring conventions
-README.md               this file
-common/                 shared code: psxexe.inc (the PSX-EXE header for Parts I-III) and psxe/ (the C engine
-                        library from Chapter 21, copied into each later chapter that uses it)
-tools/
-  setup.sh doctor.sh env.sh versions.txt requirements.txt Dockerfile
-  ci.sh                 proves every chapter: solution passes, untouched starter fails
-  export-harness.sh DIR copies the verification harness into your own repository
-  build-book.sh REV     builds the book as PDF and EPUB into output/ (needs Chromium for the PDF)
-  verify-lib/           the verification harness (see its README.md for the chapter-author API)
-  assets/               asset generators and their selftest (see its README.md)
-output/                 the built book: Programming-PS1-Games-r<REV>.pdf and .epub
-appendices/             reference material A-G (MIPS, memory map, GPU, GTE, file formats, troubleshooting, PsyQ name map)
-parts/part-NN-slug/README.md                part intro
-parts/part-NN-slug/chNN-slug/{README.md, starter/, solution/, verify/, quiz.md}   README.md = chapter text
-.toolchain/             downloaded tools (git-ignored)
-```
-
-## For chapter authors
-
-Read [`tools/verify-lib/README.md`](tools/verify-lib/README.md). Start from the files in
-`tools/verify-lib/templates/` (`verify.sh`, `checks.py`, `Makefile.armips`). Before committing a chapter, run
-`tools/ci.sh` (or `tools/ci.sh ch07` for one chapter): the `--solution` run must pass and the starter run must fail.
