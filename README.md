@@ -129,6 +129,70 @@ A program that hangs before the chapter's end point (the `done:` label in the as
 after a 20-second timeout. Exit codes: `0` passed, `1` build or check failed, `2` tooling problem.
 Something not working? [Appendix F: Troubleshooting](appendices/F-troubleshooting.md) lists symptoms and fixes.
 
+## Building the book (PDF and EPUB)
+
+The chapters are plain Markdown, so you can read them as they are. To build a single PDF and EPUB:
+
+```sh
+tools/setup.sh                     # once: installs the Python deps (markdown-it-py, pypdf, pillow) into .toolchain/venv
+tools/build-book.sh 2              # writes output/Programming-PS1-Games-r2.pdf and .epub
+tools/build-book.sh 2 --no-pdf     # EPUB only (no browser needed)
+tools/build-book.sh 2 --no-epub    # PDF only
+```
+
+The argument is a revision label that goes into the file names and the title page. The PDF is rendered by headless
+Chromium or Google Chrome, which must be on your `PATH` (`sudo apt install chromium`; the EPUB needs nothing extra).
+The book contains this README's introduction, every part and chapter text with its quiz, and Appendices A to G.
+`Summary.md` (the authoring spec) and the starter/solution code are left out, so links to them become plain text.
+See the header of [`tools/build_book.py`](tools/build_book.py) for details.
+
+## Using the test harness in your own repository
+
+The `verify.sh` scripts check any directory, not only the book's `starter/` folders, so you can keep your work in
+your own Git repository (one directory per chapter: `ch01/`, `ch02/`, ...) and still get the PASS/FAIL report.
+
+**1. Export the harness** from this checkout, giving the root folder of your repository:
+
+```sh
+tools/export-harness.sh ~/ps1            # or: tools/export-harness.sh ~/ps1 --toolchain   (also installs the tools)
+```
+
+This creates `~/ps1/ps1-verify/` (the harness, `common/`, and every chapter's `verify/` folder, about 4 MB, in the
+book's directory layout, which the checks rely on) and a wrapper, `~/ps1/verify.sh`. Re-run the command any time to
+update the copy from a newer book revision. Commit `ps1-verify/` if you want it versioned with your code.
+
+**2. Install the toolchain** (armips, MIPS GCC, PSn00bSDK, PCSX-Redux), unless you passed `--toolchain`. Either run
+the copy's installer, which puts everything in `~/ps1/ps1-verify/.toolchain` (add that to your `.gitignore`):
+
+```sh
+~/ps1/ps1-verify/tools/setup.sh && ~/ps1/ps1-verify/tools/doctor.sh
+```
+
+or reuse this checkout's toolchain at no extra disk space or download:
+
+```sh
+export PS1BOOK_TOOLCHAIN=/path/to/ps1-book/.toolchain      # put this in your shell profile
+```
+
+The prerequisites are those listed under [Prerequisites](#prerequisites).
+
+**3. Copy a chapter's starter into your repository and verify it:**
+
+```sh
+cp -r parts/part-01-*/ch01-*/starter ~/ps1/ch01      # once; then work in ~/ps1/ch01
+cd ~/ps1
+./verify.sh 1                                        # checks ./ch01
+./verify.sh 21 -v                                    # ./ch21, with build output and emulator log
+```
+
+Your project must keep the starter's layout (file names, labels and function names, and the `CMakeLists.txt` in the
+C chapters). The harness builds in a temporary directory, so your own `build/` folder is ignored and your repository
+stays clean. Output and exit codes are described in [Working through a chapter](#working-through-a-chapter);
+`--keep` keeps the temporary directory (screenshots, VRAM dump, emulator log) for debugging.
+
+To build and run by hand with the starter's `Makefile`, `source ~/ps1/ps1-verify/tools/env.sh` first and set
+`BOOK_ROOT=~/ps1/ps1-verify` (assembly chapters) so the `Makefile` finds `common/psxexe.inc`.
+
 ## Repository layout
 
 ```
@@ -139,6 +203,7 @@ common/                 shared code: psxexe.inc (the PSX-EXE header for Parts I-
 tools/
   setup.sh doctor.sh env.sh versions.txt requirements.txt Dockerfile
   ci.sh                 proves every chapter: solution passes, untouched starter fails
+  export-harness.sh DIR copies the verification harness into your own repository
   build-book.sh REV     builds the book as PDF and EPUB into output/ (needs Chromium for the PDF)
   verify-lib/           the verification harness (see its README.md for the chapter-author API)
   assets/               asset generators and their selftest (see its README.md)
