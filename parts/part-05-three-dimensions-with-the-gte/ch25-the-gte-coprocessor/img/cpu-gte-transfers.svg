@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320">
+<title>CPU and GTE transfers</title><desc>CPU moves data with mtc2/lwc2 and ctc2, issues cop2 commands, and reads results with mfc2/swc2/cfc2</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<text x="85" y="22" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">CPU</text>
+<text x="555" y="22" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">GTE (COP2)</text>
+<rect x="10" y="32" width="150" height="270" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="85" y="160" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">registers</text>
+<text x="85" y="180" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">and memory</text>
+<rect x="360" y="32" width="390" height="270" rx="3" fill="#fafbfd" stroke="#333" stroke-width="1.5"/>
+<rect x="374" y="46" width="362" height="50" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="555" y="76" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">data registers   (32 x 32 bit)</text>
+<rect x="374" y="110" width="362" height="50" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="555" y="132" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">control registers (32 x 32 bit)</text>
+<text x="555" y="150" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">matrices, translation, H ...</text>
+<rect x="374" y="174" width="362" height="50" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="555" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">command unit: RTPS, NCLIP ...</text>
+<rect x="374" y="238" width="362" height="50" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="555" y="268" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">results in the data registers</text>
+<line x1="160" y1="71" x2="374" y2="71" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="267" y="63" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">mtc2 / lwc2</text>
+<line x1="160" y1="135" x2="374" y2="135" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="267" y="127" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ctc2</text>
+<line x1="160" y1="199" x2="374" y2="199" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="267" y="191" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">cop2 &lt;cmd&gt;</text>
+<line x1="374" y1="263" x2="160" y2="263" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="267" y="255" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">mfc2 / swc2 / cfc2</text>
+</svg>

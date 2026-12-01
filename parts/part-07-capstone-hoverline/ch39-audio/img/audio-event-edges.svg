@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300">
+<title>Audio events fire on the change, not on every frame</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="aae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker>
+<marker id="aae2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">
+<text x="100" y="26" font-weight="bold">boost pad sections 28, 29</text>
+<text x="250" y="168" font-weight="bold">|lateral| &gt; 600</text>
+</g>
+<g stroke="#333" stroke-width="1.5">
+<rect x="100" y="40" width="80" height="40" fill="#f4f6fa"/><rect x="180" y="40" width="80" height="40" fill="#fff3cd"/>
+<rect x="260" y="40" width="80" height="40" fill="#fff3cd"/><rect x="340" y="40" width="80" height="40" fill="#f4f6fa"/>
+<rect x="100" y="188" width="60" height="40" fill="#f4f6fa"/><rect x="160" y="188" width="60" height="40" fill="#f4f6fa"/>
+<rect x="220" y="188" width="60" height="40" fill="#fff3cd"/><rect x="280" y="188" width="60" height="40" fill="#fff3cd"/><rect x="340" y="188" width="60" height="40" fill="#fff3cd"/>
+<rect x="400" y="188" width="60" height="40" fill="#f4f6fa"/>
+</g>
+<g fill="none" stroke="#0b4f9c" stroke-width="2" marker-end="url(#aae)">
+<path d="M220 126V84"/><path d="M300 126V84"/>
+<path d="M250 258V232"/>
+</g>
+<path d="M100 180H460" stroke="#555" stroke-width="1.2" fill="none" marker-start="url(#aae2)" marker-end="url(#aae2)"/>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" text-anchor="middle">
+<text x="140" y="65">27</text><text x="220" y="65">28</text><text x="300" y="65">29</text><text x="380" y="65">30</text>
+<text x="130" y="213">.</text><text x="190" y="213">.</text><text x="250" y="213">##</text><text x="310" y="213">##</text><text x="370" y="213">##</text><text x="430" y="213">.</text>
+</g>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#0b4f9c" text-anchor="middle">
+<text x="220" y="142">chime</text><text x="300" y="142">chime</text>
+</g>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">
+<text x="20" y="65">section:</text><text x="20" y="108">events:</text><text x="20" y="184">road:</text><text x="20" y="213">ship:</text>
+<text x="262" y="270" fill="#0b4f9c">one thud, when it first goes out</text>
+<text x="475" y="213" fill="#444">(## = outside the road)</text>
+</g>
+</svg>

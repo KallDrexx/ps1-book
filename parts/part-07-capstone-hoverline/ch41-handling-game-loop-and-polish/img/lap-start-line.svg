@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 200">
+<title>The start line on the ring of sections</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="alr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<text x="20" y="24" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold">ring of N sections (N = 112 on track 1)</text>
+<g fill="#f4f6fa" stroke="#333" stroke-width="1.5"><rect x="40" y="70" width="110" height="40"/><rect x="150" y="70" width="110" height="40" fill="#fff3cd"/><rect x="260" y="70" width="110" height="40"/></g>
+<path d="M20 90H40M370 90H410" stroke="#333" stroke-width="1.5" fill="none"/>
+<path d="M150 150V128" stroke="#0b4f9c" stroke-width="2" fill="none" marker-end="url(#alr)"/>
+<path d="M150 56V118" stroke="#0b4f9c" stroke-width="3.5" fill="none"/>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" text-anchor="middle"><text x="95" y="95">S0-1</text><text x="205" y="95">S0</text><text x="315" y="95">S0+1</text></g>
+<text x="150" y="168" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#0b4f9c">start line</text>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">
+<text x="440" y="84">progress 0 at the start, N when the ship has gone</text><text x="440" y="100">all the way round and enters S0 again from S0-1:</text><text x="440" y="116">that is the start line</text>
+<text x="440" y="146">back over it (N -&gt; N-1 -&gt; N) does not make it 2N</text></g></svg>

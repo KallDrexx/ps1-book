@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450">
+<title>The header and the three tables of a track file</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="att" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<g fill="#f4f6fa" stroke="#333" stroke-width="1.5">
+<rect x="30" y="16" width="200" height="44" fill="#fff3cd"/>
+<rect x="70" y="90" width="260" height="52"/>
+<rect x="70" y="170" width="260" height="72"/>
+<rect x="70" y="270" width="260" height="80"/>
+<rect x="70" y="380" width="260" height="52"/>
+</g>
+<g fill="none" stroke="#0b4f9c" stroke-width="1.8" marker-end="url(#att)">
+<path d="M45 60V116H68"/><path d="M45 116V206H68"/><path d="M45 206V310H68"/><path d="M45 310V406H68"/>
+<path d="M330 186H350V106H332"/>
+<path d="M330 306H380V218H332"/>
+<path d="M330 326H410V126H332"/>
+<path d="M200 380V352"/>
+</g>
+<g fill="#0b4f9c"><circle cx="45" cy="116" r="3"/><circle cx="45" cy="206" r="3"/><circle cx="45" cy="310" r="3"/></g>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">
+<text x="42" y="36" font-weight="bold">header (0x60 bytes)</text>
+<text x="42" y="52" fill="#444">counts, offsets</text>
+<text x="82" y="112" font-weight="bold">vertex table</text><text x="82" y="130">(12 bytes each) s32 x, y, z</text>
+<text x="82" y="190" font-weight="bold">face table</text><text x="82" y="208">(24 bytes each) v[4] indices</text><text x="82" y="226">flags, tex, uv[8], color[4]</text>
+<text x="82" y="290" font-weight="bold">section table</text><text x="82" y="308">(64 bytes each)</text><text x="82" y="326">first_face, face_count</text><text x="82" y="344">next, prev, edges[4]</text>
+<text x="82" y="400" font-weight="bold">visibility list</text><text x="82" y="418">(u16 each) section indices</text>
+</g>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">
+<text x="440" y="190">v[4]: vertex indices; Z order (see 5.6)</text>
+<text x="440" y="310">first_face, face_count: the faces of this section</text>
+<text x="440" y="330">edges[4]: vertex indices (road edges)</text>
+<text x="440" y="416">section indices (Chapter 38)</text>
+</g>
+</svg>

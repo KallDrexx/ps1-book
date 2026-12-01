@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330">
+<title>NCLIP winding test</title><desc>NCLIP is twice the signed area; clockwise on screen gives NCLIP &gt; 0, counter-clockwise gives NCLIP &lt; 0</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<text x="10" y="22" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">NCLIP(p0, p1, p2) = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)</text>
+<text x="10" y="44" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">stored in MAC0   (twice the signed area)</text>
+<polygon points="70,110 210,110 140,215" fill="#fff3cd" stroke="#999" stroke-width="1" stroke-linejoin="round"/>
+<line x1="84.0" y1="110.0" x2="196.0" y2="110.0" stroke="#0b4f9c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="202.2341972528468" y1="121.64870412072982" x2="147.7658027471532" y2="203.3512958792702" stroke="#0b4f9c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="132.2341972528468" y1="203.3512958792702" x2="77.7658027471532" y2="121.64870412072982" stroke="#0b4f9c" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="70" cy="110" r="4" fill="#1a1a1a" stroke="none"/>
+<text x="70" y="100" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">p0</text>
+<circle cx="210" cy="110" r="4" fill="#1a1a1a" stroke="none"/>
+<text x="210" y="100" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">p1</text>
+<circle cx="140" cy="215" r="4" fill="#1a1a1a" stroke="none"/>
+<text x="140" y="235" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">p2</text>
+<text x="135" y="262" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">clockwise on screen</text>
+<text x="135" y="284" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">NCLIP &gt; 0</text>
+<polygon points="370,110 440,215 510,110" fill="#f4f6fa" stroke="#999" stroke-width="1" stroke-linejoin="round"/>
+<line x1="384.0" y1="110.0" x2="496.0" y2="110.0" stroke="#0b4f9c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="502.2341972528468" y1="121.64870412072982" x2="447.7658027471532" y2="203.3512958792702" stroke="#0b4f9c" stroke-width="2" marker-end="url(#a)"/>
+<line x1="432.2341972528468" y1="203.3512958792702" x2="377.7658027471532" y2="121.64870412072982" stroke="#0b4f9c" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="370" cy="110" r="4" fill="#1a1a1a" stroke="none"/>
+<text x="370" y="100" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">p0</text>
+<circle cx="510" cy="110" r="4" fill="#1a1a1a" stroke="none"/>
+<text x="510" y="100" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">p2</text>
+<circle cx="440" cy="215" r="4" fill="#1a1a1a" stroke="none"/>
+<text x="440" y="235" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">p1</text>
+<text x="435" y="262" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">counter-clockwise on screen</text>
+<text x="435" y="284" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">NCLIP &lt; 0</text>
+<text x="10" y="318" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-style="italic">(screen y points down: "clockwise" is as you see it on the TV)</text>
+</svg>

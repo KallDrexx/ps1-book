@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 280">
+<title>Road climbing (side view) and the heading (top view)</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<text x="20" y="24" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold">side view, road climbing</text>
+<text x="420" y="24" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold">top view of the heading</text>
+<path d="M30 220L330 130" stroke="#333" stroke-width="3" fill="none"/>
+<circle cx="110" cy="196" r="5" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<g fill="none" stroke="#0b4f9c" stroke-width="2" marker-end="url(#ahv)">
+<path d="M110 196L230 160"/><path d="M110 196L74 76"/>
+</g>
+<path d="M420 230H700" stroke="#999" stroke-width="1" fill="none" marker-end="url(#ahv)"/>
+<path d="M440 250V50" stroke="#999" stroke-width="1" fill="none" marker-end="url(#ahv)"/>
+<g fill="none" stroke="#0b4f9c" stroke-width="2.5" marker-end="url(#ahv)"><path d="M440 230L455 85"/></g>
+<circle cx="440" cy="230" r="4" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">
+<text x="40" y="244" font-family="Helvetica, Liberation Sans, Arial, sans-serif">road</text>
+<text x="118" y="216" text-anchor="middle">P</text>
+<text x="165" y="112">forward</text><text x="165" y="128">(y &lt; 0: up)</text>
+<text x="40" y="68" fill="#0b4f9c">up (-y)</text>
+<text x="40" y="264" font-family="Helvetica, Liberation Sans, Arial, sans-serif" fill="#444">P = centre</text>
+<text x="446" y="46">+z</text><text x="704" y="234">+x</text>
+<text x="468" y="120">forward = (410, 4042)</text>
+<text x="468" y="140">heading_angle = 66</text>
+<text x="468" y="266" fill="#444">(1024 = a quarter turn toward +x)</text>
+</g>
+</svg>

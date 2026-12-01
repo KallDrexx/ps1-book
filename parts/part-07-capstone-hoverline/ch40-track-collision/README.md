@@ -27,18 +27,7 @@ After this chapter you can:
 
 ### 5.1 What the tick asks
 
-```
- ship_update(...)                 Chapter 37: the ship moves along its heading (it may now be through a wall)
-      |
- collide_ship(&track, &ship)      this chapter, once per TICK (a frame may run up to 4)
-      |
-      +-- 1  section        which section is the ship over?             collide_section   (5.4)
-      +-- 2  edges          distance to the left and right edge          collide_edges, collide_edge_dist (5.2, 5.3)
-      +-- 3  off the track  more than off_limit outside?  respawn        collide_respawn   (5.7)
-      +-- 4  walls          closer than radius?  push, damp, turn, thud  (5.7)
-      +-- 5  ground         y = road surface - hover                     collide_ground    (5.5)
-      +-- 6  face           on a boost face?  impulse on entry           collide_floor_face (5.6)
-```
+![ship_update moves the ship, then collide_ship runs six steps once per tick: section, edges, off the track, walls, ground and face](img/collide-tick-steps.svg)
 
 It runs after **every tick**, not once per frame: the ship moves at most 72 units a tick (60 units at the cap, times PAL's 1.2), less than the 90-unit `radius`, so a ship pushed back to the radius never gets its center past an edge line before the next test. One call per slow frame (up to four ticks, 288 units) would let it end the frame on the far side of the wall.
 
@@ -59,13 +48,7 @@ We do not have `n`; we have the edge `a -> b`. Its **perpendicular** is `(-ez, e
 
 Which side is positive? The one the **reference point** `r` is on (for the left edge, the right edge's start): `s = -1 if cross(r - a) < 0 else +1`, then `dist = s * cross(p - a) / len` and `n` is multiplied by `s` too. The sign is never derived from the winding or from "which side is left", so it is right on a bend, on a mirrored track, wherever the generator puts the points.
 
-```
-   a                                    b          a = (0, 0), b = (1000, 0), r = (500, 700), p = (300, 40)
-   +------------------------------------>         e = (1000, 0), len = 1000, cross(r - a) = 700,000 > 0: s = +1
-   |   n = (0, 4096)                               cross(p - a) = 1000 * 40 = 40,000   ->   dist = 40
-   |   p .  (40 units inside)                      n = (0, +1.0): along +z, toward r   (quiz 1)
-   |   r .
-```
+![Worked example: a = (0, 0), b = (1000, 0), reference point r = (500, 700) on the +z side, point p = (300, 40) is 40 units inside the edge; n = (0, 4096) points along +z toward r](img/edge-distance-example.svg)
 
 All C divisions here **truncate toward zero** (as `/` does): `-7 / 2 = -3`. Every difference `p - a` is **clamped** to `-32767 .. 32767` per axis before it is multiplied: a ship that was teleported 100,000 units away must not overflow a 32-bit product (`8192 * 32767` fits; the program assumes edges shorter than 8192 units, the generated ones are about 1100).
 
@@ -75,12 +58,7 @@ All C divisions here **truncate toward zero** (as `/` does): `-7 / 2 = -3`. Ever
 
 Appendix E.10.4: a section's `edges[]` hold four vertex indices, `left_start, right_start, left_end, right_end`: the road's two edges as two segments in the world, and the **ring lines** between sections (`left_start -> right_start` is the start ring, `left_end -> right_end` the end ring). `collide_edges` fetches their XZ coordinates into a `CollideEdges`:
 
-```
-        left_start p0 ------------------ left_end p2         p[k] = { x, z } of vertices[edges[k]]
-              |   section (the road is between)  |
-        right_start p1 ----------------- right_end p3
-   forward ->
-```
+![A section drawn as a rectangle: left_start p0 and left_end p2 on the left edge, right_start p1 and right_end p3 on the right edge, the road between them, forward pointing from start to end; p[k] is the x, z of vertices[edges[k]]](img/section-edges-naming.svg)
 
 **Irregular sections.** The recipe needs two things: each edge must have a length, and the opposite vertex must not lie on its line (else the reference side is undefined). A section where either fails is *irregular*; the generated tracks have none, but the format promises nothing about other tracks (and the verifier makes some). For it, **both** edges are replaced by the section's frame: left start `centre - right * half_width`, right start `centre + right * half_width`, each end = its start `+ forward * length` (per axis, `(r * w) >> 12`; for the left start negate the product *before* the shift: `>>` floors, so `(-r * w) >> 12` is not `-((r * w) >> 12)`). `collide_edges` returns 1 when it used the fallback.
 

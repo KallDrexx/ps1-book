@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250">
+<title>RTPT pushes three results into the FIFOs</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="55" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">before:</text>
+<rect x="120" y="30" width="64" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="152.0" y="46.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SXY0</text>
+<text x="152.0" y="62.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">a</text>
+<rect x="190" y="30" width="64" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="222.0" y="46.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SXY1</text>
+<text x="222.0" y="62.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">b</text>
+<rect x="260" y="30" width="64" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="292.0" y="46.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SXY2</text>
+<text x="292.0" y="62.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">c</text>
+<rect x="420" y="30" width="64" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="452.0" y="46.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SZ0</text>
+<text x="452.0" y="62.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p</text>
+<rect x="490" y="30" width="64" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="522.0" y="46.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SZ1</text>
+<text x="522.0" y="62.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">q</text>
+<rect x="560" y="30" width="64" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="592.0" y="46.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SZ2</text>
+<text x="592.0" y="62.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">r</text>
+<rect x="630" y="30" width="64" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="662.0" y="46.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SZ3</text>
+<text x="662.0" y="62.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">s</text>
+<line x1="360" y1="80" x2="360" y2="142" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="375" y="106" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">RTPT(V0, V1, V2) pushes three results</text>
+<text x="20" y="175" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">after:</text>
+<rect x="120" y="150" width="64" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="152.0" y="166.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SXY0</text>
+<text x="152.0" y="182.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">v0'</text>
+<rect x="190" y="150" width="64" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="222.0" y="166.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SXY1</text>
+<text x="222.0" y="182.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">v1'</text>
+<rect x="260" y="150" width="64" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="292.0" y="166.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SXY2</text>
+<text x="292.0" y="182.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">v2'</text>
+<rect x="420" y="150" width="64" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="452.0" y="166.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SZ0</text>
+<text x="452.0" y="182.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">s</text>
+<rect x="490" y="150" width="64" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="522.0" y="166.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SZ1</text>
+<text x="522.0" y="182.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">v0'</text>
+<rect x="560" y="150" width="64" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="592.0" y="166.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SZ2</text>
+<text x="592.0" y="182.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">v1'</text>
+<rect x="630" y="150" width="64" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="662.0" y="166.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">SZ3</text>
+<text x="662.0" y="182.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">v2'</text>
+<text x="420" y="214" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-style="italic">(SZ0 keeps the old SZ3)</text>
+</svg>

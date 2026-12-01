@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270">
+<title>SPU voice path and mixer</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="asb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<g fill="#f4f6fa" stroke="#333" stroke-width="1.5">
+<rect x="10" y="80" width="90" height="56" rx="4"/>
+<rect x="120" y="80" width="90" height="56" rx="4"/>
+<rect x="230" y="80" width="80" height="56" rx="4"/>
+<rect x="330" y="80" width="60" height="56" rx="4"/>
+<rect x="430" y="60" width="130" height="96" rx="4" fill="#fff3cd"/>
+<rect x="590" y="12" width="120" height="34" rx="4"/>
+<rect x="90" y="12" width="230" height="34" rx="4"/>
+<rect x="340" y="12" width="70" height="34" rx="4"/>
+<rect x="540" y="200" width="100" height="44" rx="4"/>
+<rect x="665" y="196" width="90" height="52" rx="4"/>
+</g>
+<rect x="430" y="200" width="80" height="44" rx="4" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g fill="none" stroke="#0b4f9c" stroke-width="2" marker-end="url(#asb)">
+<path d="M100 108H118"/><path d="M210 108H228"/><path d="M310 108H328"/><path d="M390 108H428"/>
+<path d="M320 29H338"/><path d="M410 29H470V58"/><path d="M650 46V104H562"/>
+<path d="M495 156V198"/><path d="M510 222H538"/><path d="M640 222H663"/>
+</g>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" text-anchor="middle">
+<text x="55" y="104">SPU RAM</text><text x="55" y="120">(512 KB)</text>
+<text x="165" y="102">ADPCM</text><text x="165" y="118">decode</text><text x="165" y="134" font-size="11">x 24</text>
+<text x="270" y="102">ADSR</text><text x="270" y="118">envelope</text>
+<text x="360" y="104">vol</text><text x="360" y="120">L/R</text>
+<text x="495" y="94" font-weight="bold">MIXER</text><text x="495" y="112" font-size="11">sum of 24 voices</text><text x="495" y="128" font-size="11">+ CD + ext</text>
+<text x="205" y="34">CD audio (from the drive)</text><text x="375" y="34">volume</text>
+<text x="650" y="34">external input</text>
+<text x="470" y="226">(reverb)</text><text x="590" y="218">master</text><text x="590" y="234">volume</text>
+<text x="710" y="212">out</text><text x="710" y="226" font-size="11">44.1 kHz</text><text x="710" y="240" font-size="11">stereo</text>
+</g>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#444">
+<text x="10" y="156">voice v: start address,</text><text x="10" y="172">pitch, repeat address</text>
+</g>
+</svg>

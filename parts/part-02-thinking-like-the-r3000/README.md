@@ -17,10 +17,7 @@
 
 ## How the part flows
 
-```
-pipeline   ->  functions  ->  bits & signs  ->  the stack  ->  data layout  ->  RISC
- (Ch 7)        (Ch 8)         (Ch 9)            (Ch 10)        (Ch 11)         (Ch 12)
-```
+![Part 2 chapters in order: pipeline, functions, bits and signs, the stack, data layout, RISC.](img/part-flow.svg)
 
 Part I taught you to write programs that work. Part II teaches why the machine wants them written a certain way. Chapter 7 explains the quirks you have been working around with `nop`s. Chapter 8 packages code as callable routines, Chapter 9 gives you the tools to manipulate bits and signed values inside them, and Chapter 10 adds the stack, which makes those routines safely nestable. Chapter 11 covers how data must be laid out in memory, and Chapter 12 steps back to the RISC trade-offs behind it all: what each instruction costs, the multiplier and its hazards, and the fast word-at-a-time routines that the rest of the book reuses.
 

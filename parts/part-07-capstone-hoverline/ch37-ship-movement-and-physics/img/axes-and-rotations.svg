@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280">
+<title>The book's axes and the three rotations</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="aar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<g fill="none" stroke="#0b4f9c" stroke-width="2" marker-end="url(#aar)">
+<path d="M170 130V30"/><path d="M170 130V248"/><path d="M170 130H290"/><path d="M170 130L90 200"/>
+</g>
+<circle cx="170" cy="130" r="5" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">
+<text x="170" y="20" text-anchor="middle">-y (up)</text>
+<text x="170" y="268" text-anchor="middle">+y (down)</text>
+<text x="298" y="135">+x</text>
+<text x="86" y="216" text-anchor="end">+z</text>
+<text x="86" y="232" text-anchor="end">(nose)</text>
+<g font-size="12">
+<text x="330" y="90"><tspan font-weight="bold">yaw</tspan>: about the world's vertical.</text>
+<text x="330" y="108" fill="#444">+ turns +z toward +x (right)</text>
+<text x="330" y="138"><tspan font-weight="bold">pitch</tspan>: about the ship's right axis.</text>
+<text x="330" y="156" fill="#444">+ raises the nose</text>
+<text x="330" y="186"><tspan font-weight="bold">roll</tspan>: about the nose.</text>
+<text x="330" y="204" fill="#444">+ puts the RIGHT wing down</text>
+</g>
+</g>
+</svg>

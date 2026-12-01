@@ -29,14 +29,7 @@ After this chapter you can:
 
 A CD is read as a numbered series of **sectors**. Each one is 2352 raw bytes on the disc; on a data disc (Mode 2 Form 1, the PS1 format) 2048 of them are your data.
 
-```
-one raw sector: 2352 bytes
-+------+--------+-----------+-----------------+------+---------+
-| sync | header | subheader |      data       | EDC  |   ECC   |
-|  12  |   4    |     8     |      2048       |  4   |   276   |
-+------+--------+-----------+-----------------+------+---------+
-                             ^ what CdRead delivers (default mode)
-```
+![A raw 2352-byte CD sector: sync 12, header 4, subheader 8, data 2048, EDC 4, ECC 276; CdRead delivers the 2048 data bytes](img/raw-sector-layout.svg)
 
 | Fact | Value |
 |---|---|
@@ -50,20 +43,7 @@ Reading is slow compared with RAM, and **seeking** is slower still: moving the l
 
 ### 5.2 The disc layout
 
-```
-sector  what
-------  ------------------------------------------------------------
-0-15    system area (license data on retail discs; zeros in our image)
-16      ISO9660 primary volume descriptor: "CD001", volume name HOVERLINE
-17      volume descriptor terminator
-18-21   path tables (a little-endian and a big-endian copy, each twice)
-22      root directory
-23      SYSTEM.CNF      54 bytes   -> 1 sector (the rest of it is padding)
-24-35   HOVER.EXE       24576 bytes = 12 sectors
-36      DATA directory
-37      DATA\MODEL.BIN  220 bytes  -> 1 sector
-...     <dummy sectors="1024"/> pads the end of the image
-```
+![Sector map of the disc image: system area, volume descriptor, path tables, root directory, SYSTEM.CNF, HOVER.EXE, DATA directory, MODEL.BIN](img/disc-layout.svg)
 
 (Sector numbers are from the reference solution's image; yours may differ by a few.) The **directory entries** hold, for each file, its name, its first sector and its size in bytes. A file is stored in consecutive sectors, and its last sector is padded: the disc knows the file's size only through the directory entry. (ISO9660 sidesteps byte order by storing every number in its directory records twice, little-endian then big-endian, and every path table in both orders.)
 
@@ -79,17 +59,7 @@ FILE "hoverline.bin" BINARY
 
 When the console starts a disc, the BIOS does this:
 
-```
- BIOS starts the drive, reads the volume descriptor (sector 16)
-   |
-   +- finds SYSTEM.CNF in the root directory and reads it
-   |     BOOT=cdrom:\HOVER.EXE;1    <- the program (root dir, 8.3 name, ;1 = version)
-   |     TCB=4  EVENT=10            <- kernel thread and event slots (hexadecimal)
-   |     STACK=801FFFF0             <- initial $sp
-   +- allocates those kernel structures
-   +- loads HOVER.EXE (a PSX-EXE: Chapter 5's header + code) to the address in its header
-   +- jumps to its start address with $sp = STACK   ->  _start  ->  main
-```
+![BIOS boot sequence: read the volume descriptor, read SYSTEM.CNF, allocate kernel structures, load HOVER.EXE, jump to its start address](img/boot-sequence.svg)
 
 The executable on the disc is **the same file format** you have built since Chapter 5; only its name and place changed. An unmodified console still refuses a burned disc: its drive checks a region marking that a CD burner cannot write (Chapter 42). Emulators do not check it.
 
@@ -128,19 +98,7 @@ CMake wires it up in two lines: `psn00bsdk_add_executable(game ...)` makes `game
 
 Reading a file takes five SDK calls and one `malloc`:
 
-```
- CdInit()                      once, after ResetGraph(): hook the CD interrupt, reset the drive
-    |
- CdSearchFile(&file, path)     "\DATA\MODEL.BIN;1"  ->  file.pos (MSF), file.size (bytes)
-    |                          NULL if the name is not on the disc
- malloc(sectors * 2048)        sectors = ceil(file.size / 2048)
-    |
- CdControlB(CdlSetloc, &file.pos, 0)    where to start (does not move the laser yet)
-    |
- CdRead(sectors, buf, CdlModeSpeed)     start: seek, then deliver sectors into buf (returns at once)
-    |
- CdReadSync(0, 0)  or  poll CdReadSync(1, 0)    wait: 0 = done, > 0 = sectors left, < 0 = error
-```
+![Call sequence for reading a file: CdInit, CdSearchFile, malloc, CdControlB, CdRead, CdReadSync](img/cd-read-call-sequence.svg)
 
 | Call | Returns | Notes |
 |---|---|---|
@@ -156,10 +114,7 @@ The path is the disc path with a version suffix, `\DATA\MODEL.BIN;1`; in C each 
 
 **Sector rounding.** `CdRead` stores whole sectors. Reading a 220-byte file means reading one sector: 2048 bytes arrive in your buffer. A buffer of `file.size` bytes is overrun by up to 2047 bytes, which silently corrupts whatever the allocator placed next. So allocate `ceil(size / 2048) * 2048`, and remember that `size` (from the directory entry) is the file's real length, not the buffer's.
 
-```
-file.size = 5000      sectors = ceil(5000 / 2048) = 3      buffer = 6144 bytes
- [ sector 0 : 2048 ][ sector 1 : 2048 ][ sector 2 : 904 file bytes + 1144 padding ]
-```
+![A 5000-byte file occupies three 2048-byte sectors: two full and one with 904 file bytes and 1144 padding](img/sector-rounding.svg)
 
 **Errors and time.** A read can fail (a scratched disc, an open lid) or stall. PSn00bSDK 0.24 has a watchdog: when no sector arrives for 180 vblanks (about 3 s), `CdReadSync` restarts a read begun with `CdReadRetry`, or ends a plain `CdRead` with `-1`. It notices only while you are calling `CdReadSync`. `cd_load_file` still sets its own limit: it polls (`CdReadSync(1, 0)` and `VSync(0)`), so the frame loop stays in your hands (a loading screen could be drawn between polls), and gives up after a fixed number of frames whatever the library does. Every failure path must release what it took: `free` the buffer, set the outputs to "nothing".
 
@@ -169,19 +124,7 @@ The BIOS has its own file API (`open("cdrom:\\DATA\\MODEL.BIN;1", ...)`, `read`,
 
 A file's size is only known at run time, so its buffer comes from the **heap**, the pool of memory `malloc` hands out and `free` takes back. You saw in Chapter 18 that `_start` calls `InitHeap` before `main`; in PSn00bSDK 0.24 it gives the heap everything from the end of `.bss` to the top of RAM. You need no `InitHeap` call of your own (it exists to place a heap elsewhere).
 
-```
-0x80000000 +--------------------+
-           | BIOS kernel, 64 KB |
-0x80010000 +--------------------+
-           | .text .data .bss   |   game.exe (about 24 KB here)
-_end       +--------------------+
-           | heap  (grows up)   |   malloc / free
-           |         |          |
-           |         v   ^      |
-           |             |      |
-           | stack (grows down) |   starts at 0x801FFFF0 (SYSTEM.CNF STACK=)
-0x80200000 +--------------------+
-```
+![Main RAM map: BIOS kernel, program sections, heap growing up, free space, stack growing down from 0x801FFFF0](img/ram-heap-stack.svg)
 
 What this means for a loader:
 
@@ -195,12 +138,7 @@ What this means for a loader:
 
 The R3000 is little-endian (Chapter 2), but file formats are often not. `MODEL.BIN`'s two counts are **big-endian**, the most significant byte first. Take 13, as it appears in the file:
 
-```
-file bytes      00 00 00 0D
-                |  |  |  |
-big-endian      00 00 00 0D   -> 0x0000000D = 13       <- what the format means
-little-endian   0D 00 00 00   -> 0x0D000000 = 218,103,808   <- what an lw would give you
-```
+![The bytes 00 00 00 0D read as big-endian (13) and as a little-endian lw (218,103,808)](img/byte-order.svg)
 
 So build the number yourself, one byte at a time: `(p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3]`. That also settles **alignment**. `lw` needs an address divisible by 4 (Chapter 11), and a pointer into the middle of a file buffer is not guaranteed to be. `*(uint32_t *)(p + 5)` can raise an address error exception on the PS1 and is wrong in C regardless (it breaks the aliasing and alignment rules). Reading bytes is always safe, and the compiler turns it into the right instructions.
 
@@ -210,14 +148,7 @@ The *little-endian* fields of `MODEL.BIN` (the `s16` vertex coordinates) are the
 
 The first model format: a mesh of flat-colored triangles and quads ([Appendix E.7](../../../appendices/E-file-formats.md) is the specification).
 
-```
-0x00  "MDL1"                        magic
-0x04  vertex_count V   u32 BIG-endian, 1..255
-0x08  vertices         V x 8 bytes: s16 x, s16 y, s16 z, s16 0       little-endian
-      face_count F     u32 BIG-endian         at 0x08 + 8*V
-      faces            F x 8 bytes: u8 i0 i1 i2 i3, u8 r g b 0        i3 = 0xFF: a triangle
-file size = 12 + 8*V + 8*F
-```
+![MODEL.BIN layout: magic, big-endian vertex count, vertices, big-endian face count, faces](img/model-bin-layout.svg)
 
 The generated ship has 13 vertices, 4 triangles and 9 quads: 220 bytes, with the nose at `(0, 0, 300)`. Faces are clockwise as seen from outside, quads are in Z order, so Chapter 25's `NCLIP` culling works unchanged. A reader that trusts a file is a reader that crashes on a damaged one, so a parser **validates before it trusts**:
 

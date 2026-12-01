@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 438">
+<title>The five SDK calls and one malloc that read a file</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="14" y="14" width="330" height="50" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="179.0" y="43.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">CdInit()</text>
+<text xml:space="preserve" x="360" y="35.0" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">once, after ResetGraph():</text>
+<text xml:space="preserve" x="360" y="51.0" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">hook the CD interrupt, reset the drive</text>
+<line x1="179" y1="64" x2="179" y2="86" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="14" y="86" width="330" height="50" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="179.0" y="115.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">CdSearchFile(&amp;file, path)</text>
+<text xml:space="preserve" x="360" y="107.0" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">"\DATA\MODEL.BIN;1"  -&gt;  file.pos (MSF), file.size (bytes)</text>
+<text xml:space="preserve" x="360" y="123.0" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">NULL if the name is not on the disc</text>
+<line x1="179" y1="136" x2="179" y2="158" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="14" y="158" width="330" height="50" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="179.0" y="187.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">malloc(sectors * 2048)</text>
+<text xml:space="preserve" x="360" y="187.0" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">sectors = ceil(file.size / 2048)</text>
+<line x1="179" y1="208" x2="179" y2="230" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="14" y="230" width="330" height="50" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="179.0" y="259.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">CdControlB(CdlSetloc, &amp;file.pos, 0)</text>
+<text xml:space="preserve" x="360" y="259.0" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">where to start (does not move the laser yet)</text>
+<line x1="179" y1="280" x2="179" y2="302" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="14" y="302" width="330" height="50" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="179.0" y="331.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">CdRead(sectors, buf, CdlModeSpeed)</text>
+<text xml:space="preserve" x="360" y="331.0" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">start: seek, then deliver sectors into buf (returns at once)</text>
+<line x1="179" y1="352" x2="179" y2="374" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="14" y="374" width="330" height="50" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="179.0" y="395.1" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">CdReadSync(0, 0)</text>
+<text xml:space="preserve" x="179.0" y="412.1" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">or poll CdReadSync(1, 0)</text>
+<text xml:space="preserve" x="360" y="403.0" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">wait: 0 = done, &gt; 0 = sectors left, &lt; 0 = error</text>
+</svg>

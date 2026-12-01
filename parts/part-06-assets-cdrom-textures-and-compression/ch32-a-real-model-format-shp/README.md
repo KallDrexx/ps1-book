@@ -27,17 +27,7 @@ After this chapter you can:
 
 ### 5.1 One file, three lists
 
-```
-0x00 +--------------------+
-     | header   (0x40)    |  "SHP1", file size, name, counts, offsets, bounding box
-0x40 +--------------------+  vertices_offset
-     | vertices  8 B each |  s16 x, y, z, pad     (an SVECTOR: gte_ldv0 reads it as is)
-     +--------------------+  normals_offset
-     | normals   8 B each |  s16 x, y, z (4.12), pad   (one per distinct face normal)
-     +--------------------+  prims_offset
-     | primitives         |  records back to back, prims_size bytes, NOT all the same size
-     +--------------------+  file_size
-```
+![SHP file layout: header, vertices, normals, primitives](img/shp-file-layout.svg)
 
 The generated ship is 1,492 bytes: 46 vertices, 27 normals, 33 primitives (844 bytes), 3 textures. A primitive never stores coordinates. It stores **indices** into the vertex list, so a vertex shared by six faces is stored once and transformed once.
 
@@ -70,17 +60,7 @@ F = flat (one color), G = Gouraud (one color per vertex, blended across the poly
 
 Every record begins with the same 4 bytes, and the body follows in a fixed order:
 
-```
- +0   +1     +2..3          +4 ...
- [type][flags][size  (u16)]  [vertex indices: 3 or 4 x u16]
-                             [normal index u16] [pad u16: quads only]
-                             [UVs: 3 or 4 x (u,v) bytes]     } textured types only
-                             [texture index u16] [pad u16: quads only]  }
-                             [colors: 1 or 3 or 4 x (r,g,b,0)]
-
- GT4 (44 bytes):  type=7 flags size=44 | v0 v1 v2 v3 | normal pad | u0 v0 .. u3 v3 | tex pad | 4 colors
- F3  (16 bytes):  type=0 flags size=16 | v0 v1 v2 | normal | 1 color
-```
+![SHP primitive record: type, flags, size, then indices, normal, UVs, texture, colors; GT4 and F3 examples](img/shp-record-layout.svg)
 
 The pad keeps every field's alignment: a `u16` starts on an even offset, a record on a multiple of 4. `size` is redundant (the tag gives it), which is what lets a validator catch a damaged tag.
 
@@ -133,14 +113,7 @@ Mind the arithmetic. `prims_offset + prims_size <= size` looks right, but with `
 
 A textured record says "texture 1, UV (63, 0)". The GPU needs a **texture page** word, a **CLUT** word, and UVs *inside the page*. Chapter 31's store already knows where each TIM was uploaded, so `store.tex[1]` holds all of them as `tpage`, `clut`, `u`, `v` (Appendix E.3.4):
 
-```
- TSB (tpage word)                              CBA (CLUT word)
-  bit 8..7  6..5  4      3..0                   bit 14..6      5..0
-  +--------+-----+-----+----------+            +-------------+------------+
-  |   tp   | abr | y/256|  x/64   |            |   clut_y    | clut_x/16  |
-  +--------+-----+-----+----------+            +-------------+------------+
-  tp: 0 = 4 bpp, 1 = 8, 2 = 16     abr: blend mode (0 here: opaque)
-```
+![Bit layout of the TSB (tpage) word and the CBA (CLUT) word](img/tsb-cba-words.svg)
 
 A texture does not start at the corner of its page, so the file's **texture-local** UV (measured from the texture's own top-left) is shifted by the texture's origin: `u = u_local + u0`, `v = v_local + v0`, where `(u0, v0) = ((x mod 64) * m, y mod 256)` and `m` = 4, 2, 1 for 4, 8, 16 bpp.
 

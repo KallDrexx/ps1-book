@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 230">
+<title>Subdivision level by depth along one lap</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="ass" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<text x="20" y="22" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#444">one lap seen from a section's start (levels from the camera)</text>
+<g stroke="#333" stroke-width="1.5">
+<rect x="100" y="100" width="100" height="44" fill="#fff3cd"/><rect x="200" y="100" width="100" height="44" fill="#fff3cd"/>
+<rect x="300" y="100" width="100" height="44" fill="#f4f6fa"/><rect x="400" y="100" width="100" height="44" fill="#f4f6fa"/>
+<rect x="500" y="100" width="100" height="44" fill="#eeeeee" stroke-dasharray="5 4"/><rect x="600" y="100" width="100" height="44" fill="#eeeeee" stroke-dasharray="5 4"/>
+</g>
+<g stroke="#333" stroke-width="1" stroke-dasharray="3 3"><path d="M100 58V100M300 58V100M500 58V100"/></g>
+<g fill="#fff" stroke="#333" stroke-width="1.5"><circle cx="50" cy="122" r="11"/></g>
+<path d="M100 170H700" stroke="#0b4f9c" stroke-width="1.8" fill="none" marker-end="url(#ass)"/>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" text-anchor="middle">
+<text x="150" y="126">s0</text><text x="250" y="126">s1</text><text x="350" y="126">s2</text><text x="450" y="126">s3</text><text x="550" y="126">s4</text><text x="650" y="126">s5</text>
+<text x="150" y="92" font-weight="bold">2</text><text x="250" y="92" font-weight="bold">2</text><text x="350" y="92" font-weight="bold">1</text><text x="450" y="92" font-weight="bold">1</text><text x="550" y="92" font-weight="bold">0</text><text x="650" y="92" font-weight="bold">0</text>
+<text x="100" y="188">0</text><text x="300" y="188">2000</text><text x="500" y="188">4000</text><text x="700" y="188">far</text>
+<text x="200" y="52">level 2</text><text x="400" y="52">level 1</text><text x="600" y="52">level 0 ......</text>
+<text x="50" y="150" font-family="Helvetica, Liberation Sans, Arial, sans-serif">camera</text>
+</g>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a" text-anchor="middle">
+<text x="400" y="206">z (depth)</text>
+<text x="400" y="222" fill="#444">(sections ~1000 long)</text>
+</g>
+</svg>

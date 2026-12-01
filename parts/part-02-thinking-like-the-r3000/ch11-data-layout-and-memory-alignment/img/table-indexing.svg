@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230">
+<title>Indexing an array of structs</title>
+<desc>Address of table[i].field is base plus i times size plus the field offset; vertices are 8-byte SVECTORs, so vertex 3 field vz is at base + 28.</desc>
+<defs><marker id="a-table-indexing" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="26" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a" font-weight="bold">address of table[i].field  =  base + i * size + offset(field)</text>
+<text x="20" y="60" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">vertices (8-aligned):</text>
+<text x="190" y="86" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">+0</text>
+<rect x="190" y="94" width="160" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="190" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="210" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x</text>
+<rect x="230" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="250" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">y</text>
+<rect x="270" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="290" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">z</text>
+<rect x="310" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="330" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p</text>
+<text x="194" y="152" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">SVECTOR0</text>
+<text x="350" y="86" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">+8</text>
+<rect x="350" y="94" width="160" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="350" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="370" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x</text>
+<rect x="390" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="410" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">y</text>
+<rect x="430" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">z</text>
+<rect x="470" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="490" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p</text>
+<text x="354" y="152" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">SVECTOR1</text>
+<text x="510" y="86" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">+16</text>
+<rect x="510" y="94" width="160" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="510" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="530" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x</text>
+<rect x="550" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="570" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">y</text>
+<rect x="590" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="610" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">z</text>
+<rect x="630" y="94" width="40" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="650" y="118.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p</text>
+<text x="514" y="152" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">SVECTOR2</text>
+<text x="680" y="120" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="16" fill="#1a1a1a">...</text>
+<text x="20" y="206" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a" font-weight="bold">vertex 3, vz:   base + 3*8 + 4 = base + 28</text>
+</svg>

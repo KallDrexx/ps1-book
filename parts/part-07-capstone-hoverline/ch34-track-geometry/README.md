@@ -30,16 +30,7 @@ After this chapter you can:
 
 A **ring** is one cross-section of the road: six vertices. A **section** is the road between two rings: five quads. The next section starts at the ring the last one ended on, so each ring's vertices are stored **once** and used by two sections (that is *index sharing*).
 
-```
- ring cross-section, looking along the direction of travel (E.10.2)
-
-   0 LT                                      5 RT          LT/RT: top of the walls (250 up)
-    |                                         |            L, CL, CR, R: the road, three 400-wide lanes
-    | wall      CL----lane----CR       wall   |
-    1 L ----lane---- 2 ------ 3 ----lane---- 4 R
-          face 1       face 2     face 3
-    face 0 = left wall (ring vertices 0,1)       face 4 = right wall (4,5)
-```
+![Ring cross-section: vertices 0 (LT) and 5 (RT) at the wall tops, 1 (L), 2 (CL), 3 (CR) and 4 (R) along the road; faces 1 to 3 are the lanes, face 0 the left wall and face 4 the right wall](img/ring-cross-section.svg)
 
 ```
    ring r            ring r+1          Section r has 5 quads between ring r and ring r+1:
@@ -55,16 +46,7 @@ Track 1 has 112 sections, so 112 rings x 6 = **672 vertices** and 112 x 5 = **56
 
 ### 5.2 Three tables that point at each other
 
-```
- header (0x60 bytes): counts, offsets
-   |
-   +--> vertex table  (12 bytes each)  s32 x, y, z       <----------+
-   +--> face table    (24 bytes each)  v[4] indices ------------------+   Z order (see 5.6)
-   |                                   flags, tex, uv[8], color[4]
-   +--> section table (64 bytes each)  first_face, face_count ----> the faces of this section
-   |                                   next, prev, edges[4] -------> vertex indices (road edges)
-   +--> visibility list (u16 each)     section indices (Chapter 38)
-```
+![A header points to the vertex, face, section and visibility tables; face v[4] indices and section edges[4] index the vertex table, section first_face and face_count index the face table, and the visibility list holds section indices](img/tables-point-at-each-other.svg)
 
 Everything is little-endian, which is also how the R3000 stores `int`. Face `v[]` indices and section `edges[]` index the **vertex** table; section `first_face` and `face_count` index the **face** table; `next`/`prev` index the **section** table. Every one of these is a number read from a file, so every one is checked before it is used (5.4).
 
@@ -113,20 +95,7 @@ Three habits. **Counts first, then the sums**: the offsets and sizes are compute
 
 The shipped tracks fit 16 bits coordinate by coordinate, but the *distance between* two points does not (46,890 > 32,767), and the format promises neither (the book's limit is +-1,000,000 per axis). What the GTE needs is a **small input**: the vertex relative to the camera.
 
-```
-   vertex v (s32)      eye E (s32)
-          \             /
-           d = v - E             32-bit C, any size
-                |
-                v     any |d.x|, |d.y|, |d.z| > 32767 ?   yes -> the vertex is FAR: do not load it
-        SVECTOR rel = (s16) d
-                |
-                v
-   RT = rotation part of view_mtx      <- t is NOT used
-   TR = 0
-                |
-              RTPS -> screen x, y (SXY) and view depth (SZ)
-```
+![Vertex minus eye gives d; if any component exceeds 32767 the vertex is far and is not loaded, otherwise it is cast to an SVECTOR, loaded with RT as the rotation of view_mtx and TR = 0, and RTPS gives screen x, y and view depth](img/far-vertex-pipeline.svg)
 
 Per frame, for the whole track: load the **rotation** of `view_mtx` into `RT` with the translation set to 0 (copy `view_mtx`, zero its `t`), and then for each vertex subtract, test, load, `RTPS`.
 
@@ -185,16 +154,7 @@ The Chapter 21 library gives each frame 2,048 bytes of primitives: 85 quads. Thi
 
 One closed outline per face is one GPU **polyline**: command `0x48` (flat, no transparency), then a vertex word per point, ended by the **terminator word `0x55555555`**. Five points close a quad:
 
-```
- word 0   tag (link, length = 7 words)           the next 7 words after the tag:
- word 1   0x48 | b g r                           command and yellow
- word 2   xy  v0
- word 3   xy  v1
- word 4   xy  v3          v0 -> v1 -> v3 -> v2 -> v0  (Z order, back to the first corner)
- word 5   xy  v2
- word 6   xy  v0
- word 7   0x55555555      terminator
-```
+![Packet layout of a closed polyline: a tag word, a command word 0x48 with the colour, five vertex words v0 v1 v3 v2 v0, and the terminator 0x55555555](img/polyline-packet.svg)
 
 The SDK has `LINE_F4` (four points, three edges); a closed quad needs five, so the project defines its own 32-byte `LINE_P5` (given).
 

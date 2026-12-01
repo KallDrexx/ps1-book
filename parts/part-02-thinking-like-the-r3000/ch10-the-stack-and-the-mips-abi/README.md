@@ -37,21 +37,7 @@ Memory **below** `$sp` is free. Anything you store there can be overwritten at a
 
 ### 5.2 Where the stack lives
 
-```
- 0x80000000 +--------------------------+  (low addresses at the top here)
-            | kernel / BIOS data (64KB)|
- 0x80010000 +--------------------------+  <- load address of your PSX-EXE
-            | code (.text)             |
-            | static data, results[]   |  <- fixed size, fixed address
-            +--------------------------+  <- end of your program
-            | heap (later)      |      |  <- grows toward higher addresses
-            |                   v      |
-            | free RAM                 |
-            |                   ^      |
-            | stack             |      |  <- grows toward lower addresses
- 0x801FFFF0 +--------------------------+  <- initial $sp
- 0x80200000 +--------------------------+  <- top of the 2 MB of RAM
-```
+![RAM map from 0x80000000: kernel and BIOS data, the program loaded at 0x80010000, heap growing up, free RAM, and the stack growing down from 0x801FFFF0 to the top of RAM at 0x80200000.](img/ram-map.svg)
 
 | Kind | Where | Lifetime | Size |
 |---|---|---|---|
@@ -84,22 +70,7 @@ The least obvious rule is the **home area** (also called the argument spill area
 
 Every non-leaf function builds the same shape. Addresses grow upward in the picture, and the frame size `F` is a multiple of 8:
 
-```
-  higher addresses
-  +----------------------------------+
-  | caller's frame ...               |
-  +----------------------------------+
-  | outgoing arg 6 (f)               |  <- caller stored it at 20($sp)
-  | outgoing arg 5 (e)               |  <- caller stored it at 16($sp)
-  | home area for a0..a3 (16 bytes)  |  <- caller's 0($sp)..15($sp); the callee may use it
-  +----------------------------------+  <- $sp at the CALLEE's first instruction
-  | saved $ra                        |
-  | saved $s0, $s1, ...              |
-  | (locals, pad to a multiple of 8) |
-  | home area for OUR callees  16 B  |  <- 0($sp)..15($sp) after our prologue
-  +----------------------------------+  <- $sp = (entry $sp) - F
-  lower addresses
-```
+![Stack frame of a non-leaf function: the caller frame and outgoing arguments above the entry $sp, then saved $ra, saved registers, locals and the home area for our callees, down to $sp = entry $sp - F.](img/stack-frame.svg)
 
 Reading it from the callee's side: after its prologue (which subtracted `F`), argument 5 is at `F + 16($sp)` and argument 6 at `F + 20($sp)`. A **leaf** function with no frame sees them at `16($sp)` and `20($sp)`.
 
@@ -121,24 +92,7 @@ Mind the `jal` delay slot. Setting the last argument there with `move` or `addiu
 
 Recursion needs no new idea. Each call gets its own frame, and with it its own saved `$ra` and its own copy of `n`. For `factorial(3)` with a 24-byte frame, starting at `$sp = S`:
 
-```
-   main                                    n   saved $ra       $sp
-     |  jal factorial(3)                   3   -> main         S - 24
-     v
-   factorial(3)
-     |  jal factorial(2)                   2   -> factorial(3) S - 48
-     v
-   factorial(2)
-     |  jal factorial(1)                   1   -> factorial(2) S - 72
-     v
-   factorial(1)  base case: v0 = 1, pop frame, return
-     ^
-   factorial(2)  v0 = 2 * 1 = 2, pop, return
-     ^
-   factorial(3)  v0 = 3 * 2 = 6, pop, return
-     ^
-   main  ($sp is back to S)
-```
+![Call chain of factorial(3) with n, the saved $ra and $sp at each level, then the returns computing 1, 2 and 6 back up to main.](img/factorial-call-chain.svg)
 
 Two values must survive the recursive call: `$ra`, which goes in the frame, and `n`, which goes in `$s0`. But `$s0` belongs to the caller, so the function first saves the old `$s0` in its frame, then uses `$s0` for its own `n`, and restores the old value before it returns. This save, use, restore pattern is why `$s` registers cost the caller nothing: only a callee that needs one pays for it.
 

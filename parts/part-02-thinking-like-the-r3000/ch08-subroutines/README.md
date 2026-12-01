@@ -35,17 +35,7 @@ After this chapter you can:
 
 `jal` is "jump and link": the **link** is the return address. It is `+ 8`, not `+ 4`, because the delay slot belongs to the call (Chapter 7). The slot runs first, then the callee, and on return execution resumes after the slot.
 
-```
-caller                          callee
-------                          ------
-  jal  callee      ----+
-  nop  (delay slot)    |  $ra = here (jal + 8)
-  next_instruction <-+ |
-                     | +--->   callee:
-                     |           ... work ...
-                     +------     jr  $ra
-                                 nop  (delay slot)
-```
+![The caller runs jal callee, which sets $ra to jal + 8 and jumps to the callee; the callee returns with jr $ra to the instruction after the delay slot.](img/jal-return-flow.svg)
 
 `jr $ra` is the standard return. Two more facts:
 

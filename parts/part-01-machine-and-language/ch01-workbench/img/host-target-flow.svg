@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 246">
+<title>Host to target build flow</title>
+<desc>main.s and color.txt are built by armips into build/main.ps-exe and main.sym, which load and run in PCSX-Redux; verify.sh drives the same emulator headless</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect x="8" y="12" width="484" height="136" rx="6" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="20" y="32" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">host (your PC)</text>
+<text x="600" y="32" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">target</text>
+<rect x="24" y="48" width="130" height="84" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="89" y="86" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">main.s</text>
+<text x="89" y="106" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">color.txt</text>
+<rect x="290" y="48" width="180" height="84" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="380" y="76" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">build/</text>
+<text x="380" y="96" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">main.ps-exe</text>
+<text x="380" y="116" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">main.sym</text>
+<rect x="600" y="48" width="150" height="84" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="675" y="86" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">PCSX-Redux</text>
+<text x="675" y="106" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">(an emulated PS1)</text>
+<line x1="154" y1="90" x2="290" y2="90" stroke="#0b4f9c" stroke-width="2" marker-end="url(#a)"/>
+<text x="222" y="82" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">make</text>
+<text x="222" y="110" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(armips)</text>
+<line x1="470" y1="90" x2="600" y2="90" stroke="#0b4f9c" stroke-width="2" marker-end="url(#a)"/>
+<text x="535" y="82" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">load + run</text>
+<line x1="675" y1="196" x2="675" y2="134" stroke="#0b4f9c" stroke-width="2" marker-end="url(#a)"/>
+<text x="675" y="214" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">verify.sh drives the</text>
+<text x="675" y="230" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">same emulator headless</text>
+</svg>

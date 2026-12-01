@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170">
+<title>Transform chain from model to screen</title><desc>model corners go through ScaleMatrix/RotMatrix, TransMatrix, cam_mtx and RTPS; the first two steps are per object, the last two are shared</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect x="10" y="40" width="115" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="67.5" y="62" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">model (+-4096)</text>
+<line x1="125" y1="57" x2="275" y2="57" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="200.0" y="48" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" fill="#1a1a1a">ScaleMatrix/RotMatrix</text>
+<rect x="275" y="40" width="95" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="322.5" y="62" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">object axes</text>
+<line x1="370" y1="57" x2="455" y2="57" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="412.5" y="48" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" fill="#1a1a1a">TransMatrix</text>
+<rect x="455" y="40" width="55" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="482.5" y="62" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">world</text>
+<line x1="510" y1="57" x2="575" y2="57" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="542.5" y="48" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" fill="#1a1a1a">cam_mtx</text>
+<rect x="575" y="40" width="55" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="602.5" y="62" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">view</text>
+<line x1="630" y1="57" x2="680" y2="57" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="655.0" y="48" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" fill="#1a1a1a">RTPS</text>
+<rect x="680" y="40" width="65" height="34" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="712.5" y="62" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">screen</text>
+<polyline points="129,96 129,102 451,102 451,96" fill="none" stroke="#666" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="290.0" y="120" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">(per object)</text>
+<polyline points="514,96 514,102 676,102 676,96" fill="none" stroke="#666" stroke-width="1.2" stroke-linejoin="round"/>
+<text x="595.0" y="120" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">(shared)</text>
+</svg>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260">
+<title>A quad split into two triangles</title>
+<desc>A quad v1 v2 v3 v4 is drawn as triangle A = v1 v2 v3 and triangle B = v2 v3 v4; the shared edge is the diagonal v2-v3.</desc>
+<defs><marker id="a-quad-split" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<polygon points="60,50 260,50 60,190" fill="#e6edf8" stroke="#333" stroke-width="1.5"/>
+<polygon points="260,50 60,190 260,190" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<line x1="260" y1="50" x2="60" y2="190" stroke="#0b4f9c" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="115" y="95" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="18" fill="#1a1a1a" font-weight="bold">A</text>
+<text x="205" y="150" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="18" fill="#1a1a1a" font-weight="bold">B</text>
+<circle cx="60" cy="50" r="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="50" y="46" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a" font-weight="bold">v1</text>
+<circle cx="260" cy="50" r="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="270" y="46" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a" font-weight="bold">v2</text>
+<circle cx="60" cy="190" r="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="50" y="206" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a" font-weight="bold">v3</text>
+<circle cx="260" cy="190" r="4" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="270" y="206" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a" font-weight="bold">v4</text>
+<text x="340" y="90" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">triangle A = v1 v2 v3</text>
+<text x="340" y="116" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">triangle B = v2 v3 v4</text>
+<text x="340" y="160" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a">The shared edge is the diagonal v2-v3.</text>
+</svg>

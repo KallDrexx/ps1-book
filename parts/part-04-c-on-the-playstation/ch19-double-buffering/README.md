@@ -28,12 +28,7 @@ After this chapter you can:
 
 The GPU scans VRAM out to the TV continuously. If it draws into the area being scanned, you see the work in progress:
 
-```
-single buffer                              double buffer
-  scan-out  ---> shows VRAM (0,0)            scan-out  ---> shows buffer A
-  GPU draws ---> into VRAM (0,0)             GPU draws ---> into buffer B (hidden)
-  "clear, then draw" is visible              A finished frame is all you ever see
-```
+![Single buffer versus double buffer: scan-out and GPU drawing](img/single-vs-double-buffer.svg)
 
 ### 5.2 The environment pair
 
@@ -64,18 +59,7 @@ The fields (names from `psxgpu.h`, PSn00bSDK 0.24):
 
 Two buffers, laid out as in Chapter 17:
 
-```
- VRAM 1024 x 512                x ->  0            320                    1023
- y=0    +---------------------+---------------------------------------------+
-        | buffer 0  320x240   |                                             |
-        |  disp[0].disp  = (0,0,320,240)                                    |
-        |  draw[0].clip  = (0,0,320,240), ofs = (0,0) -> E5h (0,0)          |
- y=240  +---------------------+              free: textures,                |
-        | buffer 1  320x240   |              palettes (later)               |
-        |  disp[1].disp  = (0,240,320,240)                                  |
-        |  draw[1].clip  = (0,240,320,240), ofs = (0,0) -> E5h (0,240)      |
- y=480  +---------------------+  (32 unused lines)                          |
-```
+![VRAM map with two 320x240 buffers, display and draw environments, and free space](img/vram-double-buffer-layout.svg)
 
 The **draw offset** is what lets the same drawing code serve both buffers. `SetDefDrawEnv` leaves `ofs` at (0, 0), and `PutDrawEnv` adds `clip`'s corner, so the GPU's offset is the buffer's corner: a rectangle at y = 104 lands at 104 in buffer 0 and at 344 in buffer 1.
 
@@ -99,12 +83,7 @@ Two facts drive the loop below (the queue is described in `share/psn00bsdk/doc/d
 
 ### 5.4 The frame loop
 
-```
- CPU     |-- display_clear --|-- draw --|-- DrawSync --|-- VSync --|-- PutDispEnv --|  next frame
- GPU     |   clear back      |  rect    |  (idle)                                    |
- screen  | ...... shows front buffer (finished, previous frame) ......| shows new     |
-                                                                     ^ VBlank
-```
+![One frame timeline of CPU, GPU and screen around VBlank](img/frame-timeline.svg)
 
 Per frame, in this order:
 

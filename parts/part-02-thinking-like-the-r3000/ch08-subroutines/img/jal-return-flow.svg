@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200">
+<title>jal and jr $ra control flow</title>
+<desc>The caller executes jal callee; $ra receives the address of the instruction after the delay slot (jal + 8); the callee runs and returns with jr $ra to next_instruction.</desc>
+<defs><marker id="a-jal-return-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="140" y="26" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">caller</text>
+<text x="610" y="26" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">callee</text>
+<rect x="20" y="38" width="240" height="140" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="480" y="38" width="250" height="140" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="36" y="68" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">jal  callee</text>
+<text x="36" y="96" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">nop  (delay slot)</text>
+<text x="36" y="152" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">next_instruction</text>
+<text x="496" y="68" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">callee:</text>
+<text x="520" y="96" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">... work ...</text>
+<text x="520" y="124" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">jr  $ra</text>
+<text x="520" y="152" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">nop  (delay slot)</text>
+<line x1="262" y1="64" x2="478" y2="64" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-jal-return-flow)"/>
+<text x="370" y="52" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">$ra = here (jal + 8)</text>
+<path d="M478,120 L400,120 Q380,120 380,138 Q380,152 300,152 L264,152" fill="none" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-jal-return-flow)"/>
+</svg>

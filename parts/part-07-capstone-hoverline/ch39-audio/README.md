@@ -30,15 +30,7 @@ After this chapter you can:
 
 ### 5.1 The SPU
 
-```
- SPU RAM (512 KB)                                   +------------------------------+
- +-------------+   ADPCM    +----------+  +-----+  |  CD audio (from the drive)---+--> volume
- | samples     |--> decode ->| ADSR     |->| vol |--+  external input              |
- +-------------+   x 24     | envelope |  | L/R |  |                              |
-   voice v: start address,  +----------+  +-----+  |   MIXER --> (reverb) --> master volume --> out
-   pitch, repeat address                           |    sum of 24 voices + CD + ext         44.1 kHz stereo
-                                                   +------------------------------+
-```
+![SPU block diagram: SPU RAM samples feed ADPCM decode (24 voices), an ADSR envelope and left/right volume into the mixer, which also takes CD audio through its own volume and an external input, then optional reverb, master volume and 44.1 kHz stereo output](img/spu-block-diagram.svg)
 
 Each of the **24 voices** reads 4-bit ADPCM blocks from SPU RAM, decodes them (Appendix E.4), shapes the level with an **ADSR envelope**, scales it by its left and right volume and adds it to the mix. The CD drive's audio enters the same mix through its own volume. **Reverb** (an echo effect with a work area at the top of SPU RAM) and **FM / noise** modes exist; this chapter uses none of them.
 
@@ -46,22 +38,7 @@ The output runs at 44,100 Hz whatever the samples are: a voice **steps through i
 
 **SPU RAM** is separate from main RAM (the CPU cannot address it; data goes in through DMA or a FIFO). The map used here:
 
-```
- 0x00000 +------------------------------+
-         | 4 capture buffers (4 x 0x400)|  the SPU writes CD audio and voices 1, 3 here
- 0x01000 +------------------------------+
-         | dummy block (16 bytes)       |  SpuInit puts one here and keys every voice onto it
- 0x01010 +------------------------------+  <- SPU_RAM_FIRST: the first byte of a sample
-         | ENGINE  12608 B  (0x01010)   |
-         | BOOST    7616 B  (0x04150)   |  every size rounded up to 64 bytes (5.2)
-         | THUD     4480 B  (0x05F10)   |
-         | BEEP     3200 B  (0x07090)   |
-         | GO       7616 B  (0x07D10)   |  ends at 0x09AD0: 39 KB of 512 KB
- 0x09AD0 +------------------------------+
-         | free ...                     |
-         | (reverb work area, top, unused)
- 0x80000 +------------------------------+
-```
+![SPU RAM map from 0x00000 to 0x80000: capture buffers, a dummy block, then the samples ENGINE, BOOST, THUD, BEEP and GO from 0x01010 to 0x09AD0 (39 KB of 512 KB), then free space and the unused reverb area](img/spu-ram-map.svg)
 
 The SDK has no `SpuMalloc`: keep your own `next_addr`. The registers sit at physical `0x1F801C00` to `0x1F801DFF`; PSn00bSDK names them in `hwregs_c.h` (`SPU_CH_FREQ(v)`, `SPU_KEY_ON1`, ...) and `psxspu.h` wraps them in macros (`SpuSetVoicePitch`, `SpuSetKey`).
 
@@ -164,11 +141,7 @@ Two events trigger one-shots now; Chapter 40 will replace the second with real c
 
 The verifier tests these details: an event fires **on the change**, not on every frame the condition holds (stay on a pad or outside the road and nothing repeats); two consecutive boost sections (28, 29 on track 1) are two sections, so **two chimes**; a teleport *onto* a pad is a change of section (a chime), a teleport while already outside stays outside (no second thud); entering the game raises nothing (`audio_events_reset` stores the start state).
 
-```
-        boost pad sections 28, 29                    |lateral| > 600
- section: 27 | 28 | 29 | 30                road:  |<----------->|
- events :     chime chime                    ship:  .  . ## ## ## .      -> one thud, when it first goes out
-```
+![Events fire on the change: boost pad sections 28 and 29 give two chimes on entering each, and the ship going outside the road (|lateral| over 600) gives one thud when it first goes out, not on every frame outside](img/audio-event-edges.svg)
 
 ### 5.7 Music from the disc
 

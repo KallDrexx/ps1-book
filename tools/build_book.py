@@ -15,6 +15,7 @@ Needs: Python 3 with `markdown-it-py` (in tools/requirements.txt) and, for the P
 Chromium or Google Chrome (headless). Pass --no-pdf or --no-epub to skip one.
 """
 import argparse
+import base64
 import datetime
 import html
 import os
@@ -52,6 +53,8 @@ code, pre, kbd { font-family: "DejaVu Sans Mono", "Liberation Mono", monospace; 
 code { background: #f1f1f1; padding: 0 .2em; border-radius: 2px; overflow-wrap: anywhere; }
 pre { background: #f6f6f6; border: 1px solid #ddd; padding: .6em .8em; white-space: pre-wrap;
   overflow-wrap: anywhere; line-height: 1.3; }
+img { max-width: 100%; height: auto; }
+p > img:only-child { display: block; margin: 1em auto; }
 pre code { background: none; padding: 0; font-size: 1em; }
 table { border-collapse: collapse; margin: 1em 0; font-size: .88em; }
 th, td { border: 1px solid #bbb; padding: .25em .5em; vertical-align: top; text-align: left; }
@@ -207,6 +210,24 @@ def assign_ids(doc, level_shift):
 
 SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 
+IMAGE_TYPES = {".svg": "image/svg+xml", ".png": "image/png"}
+IMAGES = {}   # book-relative name ("images/<flat name>") -> (bytes, media type)
+
+
+def rewrite_image(doc, tok, base):
+    """Local images (the SVG diagrams) are collected into IMAGES and the <img> points at images/<flat name>."""
+    src = tok.attrGet("src") or ""
+    if SCHEME.match(src):
+        return
+    full = normpath(pjoin(base, src))
+    path = ROOT / full
+    mtype = IMAGE_TYPES.get(path.suffix.lower())
+    if mtype is None or not path.is_file():
+        raise SystemExit(f"build_book: {doc.path}: image not found or unsupported: {src}")
+    name = "images/" + full.replace("/", "_")
+    IMAGES[name] = (path.read_bytes(), mtype)
+    tok.attrSet("src", name)
+
 
 def rewrite_links(doc, by_path, all_ids, warnings):
     base = pdirname(doc.link_base)
@@ -215,7 +236,9 @@ def rewrite_links(doc, by_path, all_ids, warnings):
             continue
         open_stack = []
         for c in t.children:
-            if c.type == "link_open":
+            if c.type == "image":
+                rewrite_image(doc, c, base)
+            elif c.type == "link_open":
                 href = c.attrGet("href") or ""
                 new = resolve(href, base, doc, by_path, all_ids, warnings)
                 if new is None:
@@ -368,9 +391,12 @@ def build_pdf_html(docs, revision, date_text):
             parts.append(appendices_divider())
             inserted = True
         parts.append(section_html(d))
+    body = "\n".join(parts)
+    body = re.sub(r'src="(images/[^"]+)"', lambda m: 'src="data:%s;base64,%s"' % (
+        IMAGES[m.group(1)][1], base64.b64encode(IMAGES[m.group(1)][0]).decode()), body)
     doc = (f'<!DOCTYPE html>\n<html lang="en" xmlns:epub="http://www.idpf.org/2007/ops"><head><meta charset="utf-8">'
            f"<title>{html.escape(TITLE)}</title><style>{CSS_COMMON}{CSS_PDF}</style></head><body>\n"
-           + "\n".join(parts) + "\n</body></html>\n")
+           + body + "\n</body></html>\n")
     return doc
 
 
@@ -514,6 +540,8 @@ def make_epub(docs, revision, date_text, out_epub):
     for n, name in enumerate(order):
         props = ' properties="nav"' if name == "nav.xhtml" else ""
         manifest.append(f'<item id="i{n}" href="{name}" media-type="application/xhtml+xml"{props}/>')
+    for n, (name, (_data, mtype)) in enumerate(sorted(IMAGES.items())):
+        manifest.append(f'<item id="img{n}" href="{name}" media-type="{mtype}"/>')
     spine_xml = "".join(f'<itemref idref="i{n}"/>' for n in range(len(order)))
     opf = ('<?xml version="1.0" encoding="utf-8"?>\n'
            '<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en">'
@@ -533,6 +561,8 @@ def make_epub(docs, revision, date_text, out_epub):
         z.writestr("OEBPS/style.css", CSS_COMMON + CSS_EPUB, zipfile.ZIP_DEFLATED)
         for name, text in pages.items():
             z.writestr(f"OEBPS/{name}", text, zipfile.ZIP_DEFLATED)
+        for name, (data, _mtype) in IMAGES.items():
+            z.writestr(f"OEBPS/{name}", data, zipfile.ZIP_DEFLATED)
 
 
 # ----------------------------------------------------------------------------- main

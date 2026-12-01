@@ -61,21 +61,7 @@ The decoder keeps a **ring buffer** (a fixed array that wraps around) of the las
 | Every output byte | is also stored at `ring[r]`, then `r = (r + 1) & 4095` |
 | End | no marker: stop after exactly `out_size` bytes (the container knows it) |
 
-```
- reference b0 b1:    b0 = pos bits 7..0        b1 = [ pos bits 11..8 | len - 3 ]
-                        7              0           7        4 3        0
-                       +----------------+         +----------+---------+
-                       |  pos low byte  |         | pos high |  len-3  |
-                       +----------------+         +----------+---------+
-
- ring (4096 slots):  0                                     4078        4095
-                     +-------------------------------------+-----------+
-                     |  zeros at the start                 |  cursor r |
-                     +-------------------------------------+-----------+
-                     r starts at 4078, moves up one slot per output byte,
-                     and wraps from 4095 to 0; each slot holds the newest
-                     byte written there, so the ring is the last 4096 bytes
-```
+![LZSS reference bytes b0 and b1 bit fields, and the 4096-slot ring with the cursor starting at 4078](img/lzss-reference-and-ring.svg)
 
 Three things to notice. The position is **absolute** (a slot number), not a distance back from the cursor. The cursor starts at 4078 by Okumura's original convention, so the very first literal sits at slot `0xFEE`. And because the ring starts zeroed, a reference into never-written slots yields zeros: a block of zeros needs no literal at all.
 
@@ -100,12 +86,7 @@ The second reference starts at the same slot as the first: the stored value is w
 
 The compressor decides, at each position, between a literal and a reference. The simplest policy is **greedy**: find the longest earlier match (3 to 18 bytes), within the last 4095 bytes; if there is one, emit a reference, else a literal.
 
-```
- position i:   ...  X Y Z . . . .  [ A B R A C A ... ]            data (what you have to encode)
-                                       ^ i
- window:       the 4095 bytes before i (and, at the very start, 4096 zeros)
- longest match of data[i:] in the window -> (ring position, length)
-```
+![The encoder searches the window before position i for the longest match of the data that follows](img/lzss-match-window.svg)
 
 What the encoder must get right:
 
@@ -122,19 +103,7 @@ What the encoder must get right:
 
 A `.TPK` holds many TIMs compressed *together* (concatenated first, then one stream, so a texture can reference bytes of the previous one):
 
-```
-0x00 +--------------------+
-     | "TPK1"             |  magic
-0x04 | count    (u32)     |  textures, 1..255
-0x08 | raw_size (u32)     |  bytes after decompression = sum of sizes[]
-0x0C | comp_size(u32)     |  bytes of the LZSS stream
-0x10 | crc32    (u32)     |  CRC-32 of the UNcompressed blob
-0x14 | sizes[count] (u32) |  byte size of each TIM (each a multiple of 4)
-     +--------------------+ 0x14 + 4*count
-     | LZSS stream        |  comp_size bytes, decodes to raw_size bytes
-     +--------------------+
-     | 0..3 zero bytes    |  pad the file to a multiple of 4
-```
+![TPK container layout: header fields, size table, LZSS stream, padding](img/tpk-container-layout.svg)
 
 Texture **id** = its position in the size table. After decompression, texture `i` is the complete TIM at byte offset `sizes[0] + ... + sizes[i-1]` of the blob; it still names its own VRAM rectangle in its header (the packer never edits TIM bytes), so uploading it is exactly Chapter 30.
 
@@ -154,15 +123,7 @@ result = ~crc
 
 ### 5.7 Unpacking on the PS1
 
-```
- cd_load_file ---> [ TPK file in a malloc'ed buffer ]
-                          | tpk_parse: check header, sizes
-                          v
-                   malloc(raw_size)  <--- lzss_decode: stream -> blob
-                          |                tpk_crc32: blob == header's CRC?
-                          v
-        free(file) ; for each texture: tim_parse -> tim_upload -> tex_from_tim -> store.tex[id]
-```
+![Unpacking a TPK: load file, parse, allocate and decode, check CRC, then upload each texture](img/tpk-unpack-flow.svg)
 
 **Layers.** `tpk_parse` validates and copies the header; `lzss_decode` is the decompressor on bare buffers; `tpk_unpack` is parse + decode + CRC into a caller's buffer; `tpk_load` does the whole job. Each is small, and the verifier calls them separately.
 

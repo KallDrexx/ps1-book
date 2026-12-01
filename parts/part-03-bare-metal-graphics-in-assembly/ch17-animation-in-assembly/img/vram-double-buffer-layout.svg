@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370">
+<title>VRAM layout with two framebuffers</title>
+<desc>Buffer 0 occupies (0,0)-(319,239) and buffer 1 occupies (0,240)-(319,479) in the 1024 by 512 pixel VRAM; the area to the right and the last 32 rows are free.</desc>
+<defs><marker id="a-vram-double-buffer-layout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="14" y="20" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">VRAM (1024 x 512 pixels)</text>
+<rect x="80" y="50" width="614.4" height="307.2" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="80" y="50" width="192" height="144" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="176" y="118.05" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">buffer 0</text>
+<text x="176" y="135.05" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">(0,0)-(319,239)</text>
+<rect x="80" y="194" width="192" height="144" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="176" y="262.05" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">buffer 1</text>
+<text x="176" y="279.05" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">(0,240)-(319,479)</text>
+<text x="483.2" y="194" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">free</text>
+<text x="80" y="42" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0</text>
+<text x="272" y="42" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">320</text>
+<text x="694.4" y="42" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">1024</text>
+<text x="72" y="54" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0</text>
+<text x="72" y="198" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">240</text>
+<text x="72" y="342" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">480</text>
+<text x="72" y="361.2" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">512</text>
+</svg>

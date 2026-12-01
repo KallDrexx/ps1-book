@@ -29,18 +29,7 @@ After this chapter you can:
 
 The GTE is **coprocessor 2** (COP2) of the R3000. It has no program of its own: the CPU moves data in and out, and starts one **command** at a time.
 
-```
-        CPU                                   GTE (COP2)
-  +--------------+   mtc2 / lwc2   +----------------------------------+
-  | registers    | --------------> | data registers   (32 x 32 bit)   |
-  | and memory   |   ctc2          | control registers (32 x 32 bit)  |
-  |              | --------------> |   matrices, translation, H ...   |
-  |              |   cop2 <cmd>    |                                  |
-  |              | --------------> |  command unit: RTPS, NCLIP ...   |
-  |              |   mfc2 / swc2   |                                  |
-  |              | <-------------- |  results in the data registers   |
-  +--------------+   cfc2          +----------------------------------+
-```
+![CPU and GTE register transfers and commands](img/cpu-gte-transfers.svg)
 
 | Instruction | Does |
 |---|---|
@@ -118,14 +107,7 @@ The **units** are the part to keep straight. The matrix is 4.12 (4096 = 1.0), bu
 
 `RTPS` (**R**otate, **T**ranslate, **P**erspective, **S**ingle) takes the vertex in `V0` and does the whole of Chapter 24's pipeline:
 
-```
- V0 (int16 x3)                                              SXY2  (x, y: int16 each)
-    |                                                         ^
-    |   IRn = (TR*4096 + RT * V0) >> 12      SZ3 = MAC3      |   SX = OFX + IR1 * (H / SZ3)
-    +--> rotate + translate ------------------+--> divide ---+   SY = OFY + IR2 * (H / SZ3)
-                                              |
-                                              +--> SZ3 (depth, uint16, 0..65535)
-```
+![RTPS data flow from V0 to SXY2 and SZ3](img/rtps-data-flow.svg)
 
 | Output | Register | Read with | Range and meaning |
 |---|---|---|---|
@@ -154,41 +136,17 @@ Also left behind: `IR1..IR3` (the view-space x, y, z) and `IR0` (a depth-cueing 
 
 A cube has 6 **faces**, each a quad of 4 corner indices. A face turned away from the camera is hidden by the faces in front of it, so drawing it is wasted work (and a sort by average depth can put it on top of a nearer face). **Back-face culling** skips it, and the GTE can tell which faces those are from the 2D result alone:
 
-```
-  NCLIP(p0, p1, p2) = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)       (twice the signed area)
-                      stored in MAC0
-
-        p0 ----> p1                           p0 ----> p2
-         \                                     \
-          \  clockwise on screen                \  counter-clockwise on screen
-           v                                     v
-           p2        NCLIP > 0                   p1        NCLIP < 0
-
-  (screen y points down: "clockwise" is as you see it on the TV)
-```
+![NCLIP sign for clockwise and counter-clockwise triangles](img/nclip-winding.svg)
 
 **Positive means clockwise.** (The SDK's own comment states the same: a negative `MAC0` means the triangle is back facing.) Zero means edge-on. List each face's corners so they run clockwise when the face is seen from outside the object. The face then winds clockwise on screen while it faces the camera, and counter-clockwise once it has turned away. This only works if **every face is listed in the same sense**.
 
 **The quad's corner order.** The GPU draws a four-point polygon as two triangles `(v0, v1, v2)` and `(v1, v2, v3)`, so corners go in **Z order**, not around the perimeter:
 
-```
-   v0 -------- v1          Z order:       0 1 2 3   (draws a quad)
-    |        /  |          perimeter:    0 1 3 2   (draws a bow tie: wrong)
-    |      /    |
-    |    /      |          NCLIP uses the first three: v0, v1, v2.
-   v2 -------- v3
-```
+![Quad vertex order: Z order draws a quad, perimeter order draws a bow tie](img/quad-vertex-order.svg)
 
 The rule that makes every face right: **look at the face from outside the cube; name its corners top-left, top-right, bottom-left, bottom-right as you see them; list them in that order.** Then `v0 -> v1 -> v2` is clockwise exactly when you are looking at the face from outside, which is when it is front-facing. The corner numbering is Chapter 24's (bit 0 is x, bit 1 is y, bit 2 is z, with y down):
 
-```
-        4--------5            face 0: z = -1   0 1 2 3     (toward the camera at rest)
-       /|       /|            face 1: z = +1   5 4 7 6     (seen from behind: left and right swap)
-      0--------1 |            face 2: x = -1   4 0 6 2
-      | 6------|-7            face 3: x = +1   1 5 3 7
-      |/       |/             face 4: y = -1   4 5 0 1     (the top: y is down, so -1 is up)
-      2--------3              face 5: y = +1   2 3 6 7     (the bottom)
-```
+![Cube faces and the vertex indices of each](img/cube-faces.svg)
 
 The cube is drawn as the camera sees it at rest: x to the right, y down, corners 0 to 3 in front, 4 to 7 behind.
 

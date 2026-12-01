@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170">
+<title>Eight RTPS against three RTPT</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="14" y="50" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">8 x RTPS</text>
+<polyline points="102,28 96,28 96,62 102,62" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="100" y="30" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="113.0" y="49.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ld</text>
+<rect x="128" y="30" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="141.0" y="49.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ld</text>
+<rect x="156" y="30" width="34" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="173.0" y="49.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">nop</text>
+<rect x="192" y="30" width="34" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="209.0" y="49.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">nop</text>
+<rect x="228" y="30" width="26" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="241.0" y="49.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">R</text>
+<rect x="256" y="30" width="44" height="30" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="278.0" y="49.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">wait</text>
+<rect x="302" y="30" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="315.0" y="49.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">st</text>
+<rect x="330" y="30" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="343.0" y="49.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">st</text>
+<polyline points="354,28 360,28 360,62 354,62" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="368" y="50" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">x 8</text>
+<text x="408" y="50" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">8 waits of about 13 cycles, 8 setups</text>
+<text x="14" y="120" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">3 x RTPT</text>
+<polyline points="102,98 96,98 96,132 102,132" fill="none" stroke="#333" stroke-width="1.5"/>
+<rect x="100" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="113.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ld</text>
+<rect x="128" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="141.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ld</text>
+<rect x="156" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="169.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ld</text>
+<rect x="184" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="197.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ld</text>
+<rect x="212" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="225.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ld</text>
+<rect x="240" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="253.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ld</text>
+<rect x="268" y="100" width="34" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="285.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">nop</text>
+<rect x="304" y="100" width="34" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="321.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">nop</text>
+<rect x="340" y="100" width="26" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="353.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">T</text>
+<rect x="368" y="100" width="44" height="30" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="390.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">wait</text>
+<rect x="414" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="427.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">st</text>
+<rect x="442" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="455.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">st</text>
+<rect x="470" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="483.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">st</text>
+<rect x="498" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="511.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">st</text>
+<rect x="526" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="539.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">st</text>
+<rect x="554" y="100" width="26" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="567.0" y="119.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">st</text>
+<polyline points="578,98 584,98 584,132 578,132" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="592" y="120" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">x 3</text>
+</svg>

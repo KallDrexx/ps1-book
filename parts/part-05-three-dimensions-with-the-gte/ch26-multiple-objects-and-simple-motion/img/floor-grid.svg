@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 330">
+<title>Floor grid of tiles</title><desc>9 x 7 grid corners; tile (c, r) spans c to c+1 and r to r+1; x = (c - 4) * 2048, y = floor_y, z = (r - 3) * 2048; r=6 is far, r=0 is near</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<text x="10" y="22" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x = (c - 4) * 2048        y = floor_y        z = (r - 3) * 2048</text>
+<text x="70" y="52" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">far (large z)</text>
+<rect x="202" y="184" width="44" height="38" rx="3" fill="#fff3cd" stroke="#333" stroke-width="0"/>
+<line x1="70" y1="298" x2="422" y2="298" stroke="#333" stroke-width="1.2"/>
+<text x="60" y="302" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">r=0</text>
+<line x1="70" y1="260" x2="422" y2="260" stroke="#333" stroke-width="1.2"/>
+<text x="60" y="264" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">r=1</text>
+<line x1="70" y1="222" x2="422" y2="222" stroke="#333" stroke-width="1.2"/>
+<text x="60" y="226" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">r=2</text>
+<line x1="70" y1="184" x2="422" y2="184" stroke="#333" stroke-width="1.2"/>
+<text x="60" y="188" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">r=3</text>
+<line x1="70" y1="146" x2="422" y2="146" stroke="#333" stroke-width="1.2"/>
+<text x="60" y="150" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">r=4</text>
+<line x1="70" y1="108" x2="422" y2="108" stroke="#333" stroke-width="1.2"/>
+<text x="60" y="112" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">r=5</text>
+<line x1="70" y1="70" x2="422" y2="70" stroke="#333" stroke-width="1.2"/>
+<text x="60" y="74" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">r=6</text>
+<line x1="70" y1="70" x2="70" y2="298" stroke="#333" stroke-width="1.2"/>
+<line x1="114" y1="70" x2="114" y2="298" stroke="#333" stroke-width="1.2"/>
+<line x1="158" y1="70" x2="158" y2="298" stroke="#333" stroke-width="1.2"/>
+<line x1="202" y1="70" x2="202" y2="298" stroke="#333" stroke-width="1.2"/>
+<line x1="246" y1="70" x2="246" y2="298" stroke="#333" stroke-width="1.2"/>
+<line x1="290" y1="70" x2="290" y2="298" stroke="#333" stroke-width="1.2"/>
+<line x1="334" y1="70" x2="334" y2="298" stroke="#333" stroke-width="1.2"/>
+<line x1="378" y1="70" x2="378" y2="298" stroke="#333" stroke-width="1.2"/>
+<line x1="422" y1="70" x2="422" y2="298" stroke="#333" stroke-width="1.2"/>
+<text x="70" y="320" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">c=0</text>
+<text x="422" y="320" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">c=8</text>
+<text x="246" y="344" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">near</text>
+<text x="224.0" y="207.0" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" fill="#1a1a1a">tile</text>
+<text x="470" y="100" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">tile (c, r) has corners</text>
+<text x="470" y="128" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(c, r+1)   (c+1, r+1)</text>
+<text x="470" y="146" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a" font-style="italic">far-left, far-right</text>
+<text x="470" y="176" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(c, r)     (c+1, r)</text>
+<text x="470" y="194" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a" font-style="italic">near-left, near-right</text>
+<text x="470" y="224" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-style="italic">(Z order, seen from above)</text>
+</svg>

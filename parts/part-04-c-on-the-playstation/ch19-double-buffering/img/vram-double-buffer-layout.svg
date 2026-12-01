@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 405">
+<title>VRAM layout for double buffering</title><desc>VRAM 1024 x 512: buffer 0 at (0,0) and buffer 1 at (0,240), each 320x240, with free space to the right and 32 unused lines below</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<text x="10" y="20" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">VRAM 1024 x 512</text>
+<text x="70" y="40" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x →  0</text>
+<text x="279.375" y="40" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">320</text>
+<text x="740.0" y="40" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">1023</text>
+<rect x="70" y="52" width="670.0" height="335.0" rx="3" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="70" y="52" width="209.375" height="157.03125" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="70" y="209.03125" width="209.375" height="157.03125" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="70" y="366.0625" width="209.375" height="20.9375" rx="3" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="174.6875" y="382.0625" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(32 unused lines)</text>
+<text x="80" y="78.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">buffer 0  320x240</text>
+<text x="293.375" y="92.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">disp[0].disp  = (0,0,320,240)</text>
+<text x="293.375" y="118.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">draw[0].clip  = (0,0,320,240), ofs = (0,0) -&gt; E5h (0,0)</text>
+<text x="80" y="235.03125" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">buffer 1  320x240</text>
+<text x="293.375" y="249.03125" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">disp[1].disp  = (0,240,320,240)</text>
+<text x="293.375" y="275.03125" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">draw[1].clip  = (0,240,320,240), ofs = (0,0) -&gt; E5h (0,240)</text>
+<text x="726.0" y="316.0625" text-anchor="end" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">free: textures,</text>
+<text x="726.0" y="336.0625" text-anchor="end" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">palettes (later)</text>
+<text x="62" y="56.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y=0</text>
+<text x="62" y="213.03125" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y=240</text>
+<text x="62" y="370.0625" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y=480</text>
+</svg>

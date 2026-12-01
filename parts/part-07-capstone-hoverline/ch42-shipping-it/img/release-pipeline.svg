@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470">
+<title>From sources to the release folder</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<g fill="#f4f6fa" stroke="#333" stroke-width="1.5">
+<rect x="20" y="16" width="400" height="40" rx="4"/>
+<rect x="470" y="16" width="270" height="40" rx="4"/>
+<rect x="20" y="120" width="130" height="36" rx="4" fill="#fff3cd"/>
+<rect x="425" y="120" width="320" height="36" rx="4"/>
+<rect x="20" y="220" width="160" height="40" rx="4"/>
+<rect x="270" y="220" width="250" height="40" rx="4" fill="#fff3cd"/>
+<rect x="270" y="310" width="250" height="40" rx="4"/>
+<rect x="10" y="400" width="740" height="56" rx="4" fill="#fff3cd"/>
+</g>
+<g fill="none" stroke="#0b4f9c" stroke-width="2" marker-end="url(#arp)">
+<path d="M85 56V118"/>
+<path d="M605 56V118"/>
+<path d="M150 138H395V218"/>
+<path d="M605 156V190H470V218"/>
+<path d="M85 156V218"/>
+<path d="M395 260V308"/>
+<path d="M100 260V398"/>
+<path d="M395 350V398"/>
+</g>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" text-anchor="middle">
+<text x="85" y="143">game.exe</text>
+<text x="100" y="237">game.elf</text><text x="100" y="253" font-size="11">(symbols)</text>
+<text x="395" y="237">mkpsxiso</text><text x="395" y="253" font-size="11">(the PINNED one)</text>
+<text x="395" y="335">hoverline.bin + hoverline.cue</text>
+<text x="605" y="143" font-size="11">assets/*.TIM .TPK .SHP .TRK .VAG  MUSIC.WAV</text>
+<text x="605" y="40">tools/assets/*.py  (the generators)</text>
+<text x="220" y="40" font-family="Helvetica, Liberation Sans, Arial, sans-serif">sources (C, CMake, iso.xml, system.cnf, NOTICES.TXT, RELEASE.md)</text>
+</g>
+<g xml:space="preserve" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">
+<text x="24" y="440">hoverline.bin   hoverline.cue   hoverline.elf   MANIFEST.txt   SHA256SUMS   NOTICES.TXT   RELEASE.md</text>
+</g>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">
+<text x="24" y="418" font-weight="bold">release/</text>
+<text x="96" y="92" fill="#0b4f9c">cmake -DHOVERLINE_RELEASE=ON</text>
+</g>
+</svg>

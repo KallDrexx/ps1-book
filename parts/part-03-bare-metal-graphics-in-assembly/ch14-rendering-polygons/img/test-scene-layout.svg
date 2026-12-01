@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530">
+<title>Layout of the four-polygon test scene on the 320x240 screen</title>
+<desc>Four quadrants of the screen: flat triangle and flat quad on top, Gouraud triangle (red, green, blue vertices) and Gouraud quad (red, yellow, blue, white vertices) below. Corners (0,0), (319,0) and (319,239).</desc>
+<defs><marker id="a-test-scene-layout" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="60" y="24" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(0,0)</text>
+<text x="636" y="24" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(319,0)</text>
+<line x1="318" y1="20" x2="378" y2="20" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-test-scene-layout)"/>
+<text x="310" y="24" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x</text>
+<rect x="60" y="56" width="576" height="432" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<line x1="348" y1="56" x2="348" y2="488" stroke="#333" stroke-width="1.5"/>
+<line x1="60" y1="272" x2="636" y2="272" stroke="#333" stroke-width="1.5"/>
+<text x="636" y="510" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(319,239)</text>
+<polygon points="204,96 261.6,232 146.4,232" fill="#e6edf8" stroke="#333" stroke-width="1.5"/>
+<text x="204" y="189.92" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">flat</text>
+<text x="204" y="206.92" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">triangle</text>
+<text x="204" y="86" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v1</text>
+<text x="146.4" y="252" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v3</text>
+<text x="261.6" y="252" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v2</text>
+<polygon points="405.6,110 578.4,110 578.4,218 405.6,218" fill="#e6edf8" stroke="#333" stroke-width="1.5"/>
+<text x="492" y="169" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">flat quad</text>
+<text x="397.6" y="102" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v1</text>
+<text x="586.4" y="102" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v2</text>
+<text x="397.6" y="234" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v3</text>
+<text x="586.4" y="234" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v4</text>
+<polygon points="204,312 261.6,448 146.4,448" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<circle cx="204" cy="312" r="6" fill="#d33" stroke="#333" stroke-width="1.2"/>
+<circle cx="146.4" cy="448" r="6" fill="#33d" stroke="#333" stroke-width="1.2"/>
+<circle cx="261.6" cy="448" r="6" fill="#2a2" stroke="#333" stroke-width="1.2"/>
+<text x="204" y="405.92" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">Gouraud</text>
+<text x="204" y="422.92" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">triangle</text>
+<text x="214" y="302" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v1 red</text>
+<text x="146.4" y="470" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v3 blue</text>
+<text x="261.6" y="470" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v2 green</text>
+<polygon points="405.6,326 578.4,326 578.4,434 405.6,434" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<circle cx="405.6" cy="326" r="6" fill="#d33" stroke="#333" stroke-width="1.2"/>
+<circle cx="578.4" cy="326" r="6" fill="#ee3" stroke="#333" stroke-width="1.2"/>
+<circle cx="405.6" cy="434" r="6" fill="#33d" stroke="#333" stroke-width="1.2"/>
+<circle cx="578.4" cy="434" r="6" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<text x="492" y="385" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">Gouraud quad</text>
+<text x="405.6" y="314" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v1 red</text>
+<text x="578.4" y="314" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v2 yellow</text>
+<text x="405.6" y="456" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v3 blue</text>
+<text x="578.4" y="456" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">v4 white</text>
+</svg>

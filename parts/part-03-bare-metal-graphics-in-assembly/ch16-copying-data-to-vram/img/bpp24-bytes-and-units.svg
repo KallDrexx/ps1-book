@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230">
+<title>24-bit pixels seen as 16-bit VRAM units</title>
+<desc>Bytes R0 G0 B0 R1 G1 B1 R2 G2 B2 R3 G3 B3 laid out in VRAM; as little-endian 16-bit units they read unit 0 = G0:R0, unit 1 = R1:B0, unit 2 = B1:G1, unit 3 = G2:R2. Three units hold two pixels.</desc>
+<defs><marker id="a-bpp24-bytes-and-units" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">24-bit pixels in VRAM, as bytes (low address first):</text>
+<rect x="60" y="36" width="52" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="86" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">R0</text>
+<rect x="112" y="36" width="52" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="138" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">G0</text>
+<rect x="164" y="36" width="52" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="190" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">B0</text>
+<rect x="216" y="36" width="52" height="30" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="242" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">R1</text>
+<rect x="268" y="36" width="52" height="30" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="294" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">G1</text>
+<rect x="320" y="36" width="52" height="30" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="346" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">B1</text>
+<rect x="372" y="36" width="52" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="398" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">R2</text>
+<rect x="424" y="36" width="52" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="450" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">G2</text>
+<rect x="476" y="36" width="52" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="502" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">B2</text>
+<rect x="528" y="36" width="52" height="30" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="554" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">R3</text>
+<rect x="580" y="36" width="52" height="30" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="606" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">G3</text>
+<rect x="632" y="36" width="52" height="30" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="658" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">B3</text>
+<text x="694" y="57" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="16" fill="#1a1a1a">...</text>
+<text x="20" y="104" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">the same bytes seen as 16-bit units (little-endian):</text>
+<rect x="60" y="114" width="104" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="112" y="132.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">unit 0</text>
+<text x="112" y="148.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">G0:R0</text>
+<rect x="164" y="114" width="104" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="216" y="132.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">unit 1</text>
+<text x="216" y="148.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">R1:B0</text>
+<rect x="268" y="114" width="104" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="320" y="132.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">unit 2</text>
+<text x="320" y="148.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">B1:G1</text>
+<rect x="372" y="114" width="104" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="424" y="132.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">unit 3</text>
+<text x="424" y="148.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">G2:R2</text>
+<text x="486" y="142" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="16" fill="#1a1a1a">...</text>
+<line x1="60" y1="174" x2="372" y2="174" stroke="#0b4f9c" stroke-width="1.5"/>
+<line x1="60" y1="168" x2="60" y2="180" stroke="#0b4f9c" stroke-width="1.5"/>
+<line x1="372" y1="168" x2="372" y2="180" stroke="#0b4f9c" stroke-width="1.5"/>
+<text x="216" y="200" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#0b4f9c" font-weight="bold">3 units hold 2 pixels</text>
+</svg>

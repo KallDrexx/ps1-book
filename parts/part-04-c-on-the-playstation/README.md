@@ -16,10 +16,7 @@
 
 ## How the part flows
 
-```
-toolchain & ABI -> display envs -> primitives & OT -> modules -> input
-    (Ch 18)          (Ch 19)          (Ch 20)          (Ch 21)    (Ch 22)
-```
+![Part 4 roadmap: toolchain and ABI, display environments, primitives and OT, modules, input (Chapters 18 to 22)](img/part-roadmap.svg)
 
 Chapter 18 shows that a C compiler produces the code you already know, and that C and assembly meet at the ABI. Chapter 19 replaces your hand-written display setup with the SDK's display and draw environments and a double-buffered loop. Chapter 20 introduces the GPU's linked-list model: primitives, an ordering table for depth, and DMA. Chapter 21 turns the working code into a reusable library. Chapter 22 explains what the BIOS is, reads the controller through its pad driver, and adds the `input` module with `held`/`pressed`/`released` queries.
 

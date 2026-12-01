@@ -54,16 +54,7 @@ The capstone grows chapter by chapter; **each chapter starts from the previous c
 
 ### 5.2 The game loop
 
-```
-        +-----------------------------------------------+
-        |                                               |
-        v                                               |
-   +---------+     +----------+     +----------+        |
-   |  INPUT  | --> |  UPDATE  | --> |  RENDER  | -------+     one pass = one frame
-   +---------+     +----------+     +----------+
-   read the pad    change the       cull, transform,
-   (once)          world            link primitives, swap
-```
+![The game loop: INPUT, UPDATE, RENDER, then back to INPUT; one pass is one frame](img/game-loop.svg)
 
 **Input** reads the pad once and does nothing else. **Update** changes state (camera, objects, the game state) and never draws. **Render** only reads the world and fills the ordering table. Keeping the stages apart means update logic can be tested without a picture, and a skipped or repeated render cannot change the game.
 
@@ -73,18 +64,7 @@ Why a *world of objects*? One loop body that handles everything the same way (wa
 
 An `Object` holds a pointer to the next one. The list itself is just a pointer to the first node, `head`:
 
-```
- object_head                                                  (nodes live in object_pool[])
-     |
-     v
-  +--------+     +--------+     +--------+     +--------+
-  | next --+---> | next --+---> | next --+---> | next=0 |
-  | shape  |     | shape  |     | shape  |     | shape  |
-  | x y z  |     | x y z  |     | x y z  |     | x y z  |
-  | ry ... |     | ry ... |     | ry ... |     | ry ... |
-  +--------+     +--------+     +--------+     +--------+
-     node 0         node 1         node 2         node 3        NULL ends the list
-```
+![Linked list: object_head points at node 0, each node's next points at the following node, and node 3's next is 0 (NULL)](img/object-list.svg)
 
 | Operation | Does | Cost |
 |---|---|---|
@@ -112,20 +92,7 @@ The pointer-to-pointer trick: keep `link`, the *address of the pointer that poin
 
 A scene file lists *what* exists and *where*, never the models themselves (Appendix E.9). Objects point into a shape table; the table names the `.SHP` files:
 
-```
- SCENE.BIN                                     disc
- +----------------------+
- | header 0x20          |  "SCN1", counts, offsets, cull_radius
- +----------------------+
- | shape table 16 B ea  |  0: "PYLON.SHP"  r=401  ------------> \DATA\PYLON.SHP;1
- |                      |  1: "ARCH.SHP"   r=962  ------------> \DATA\ARCH.SHP;1
- |                      |  2: "TOWER.SHP"  r=1500 ------------> \DATA\TOWER.SHP;1
- +----------------------+                  ^
- | object table 24 B ea |  shape, flags, x y z, rx ry rz, scale
- |  [0] shape 1 ...     |-----------------+   (index into the shape table)
- |  [1] shape 0 ...     |
- +----------------------+
-```
+![SCENE.BIN layout: header, shape table whose entries name the .SHP files on the disc, and an object table whose entries index the shape table](img/scene-file-layout.svg)
 
 Each distinct shape is loaded **once** and shared by every object that names it (the generated scene has 3 shapes for 35 objects). All three share `PROPS.TPK`, loaded once by `main.c` into the texture store of Chapter 31 (the scene file does not name it; each `.SHP` names *texture indices*). The `radius` is the shape's bounding radius about its origin; an object's own radius is `radius * scale >> 12`. `ry` is the yaw of the model's +Z axis (Chapter 25's `RotMatrix`, no sign change); `ALWAYS_DRAW` (flag bit 0) means "skip the distance rule".
 
@@ -146,15 +113,7 @@ A rejected file must leave the loaded scene alone; a failure after validation le
 
 Positions are `s32` world units, +Y down. The file allows +-1,000,000 per axis, and even the generated track spans about 47,000 by 26,000 units, so two points of the world can be farther apart than the 16-bit range (+-32767) of the GTE's vertex and `IR` registers. `CompMatrixLV` sends the second matrix's translation through those 16-bit registers and returns a translation saturated to 16 bits; only `TR`, where the first matrix's translation goes, is 32-bit. The cure is the one Chapter 34 uses for every track vertex: **subtract the camera first, in 32-bit C, then give the GTE only small numbers**.
 
-```
-  object position P (s32)   eye E (s32)
-        \                    /
-         d = P - E             s32 subtraction, any size
-              |
-              v      |d| <= 32000 on every axis?  no -> not drawn
-   translation of the object's matrix = view rotation x d
-   (vertices of the model itself are small: |v| < 1500)
-```
+![Object position minus eye gives d; if |d| is at most 32000 on every axis the object's matrix translation is the view rotation times d, otherwise it is not drawn](img/cull-distance-flow.svg)
 
 So `draw_object` does **not** compose the object's world position with the full `view_mtx` (whose `t` is `-R * eye`): the position would pass through the 16-bit registers and be wrong as soon as a coordinate leaves +-32767. It composes with the view's *rotation* only and uses the small `d` as the translation.
 
@@ -200,13 +159,7 @@ For each visible node:
 
 A **state machine** is a variable that says which of a few modes the program is in, and one place that decides when it changes.
 
-```
-                 Start pressed
-   +---------+  ---------------->  +---------+
-   |  TITLE  |                      |  GAME   |   GAME: fly camera, cull, draw the scene
-   +---------+  <----------------   +---------+   TITLE: logo and a blinking bar only
-                 Start pressed
-```
+![State machine: TITLE goes to GAME when Start is pressed, and GAME goes back to TITLE on Start; GAME flies the camera, culls and draws the scene, TITLE shows the logo and a blinking bar](img/title-game-states.svg)
 
 A button has two readings (Chapter 22): **held** is true on every frame it is down, **pressed** only on the frame it went down. Menus need *pressed*. Both states test Start, so with *held* one press would enter the game, leave it on the next frame, and keep flipping the state every frame until you let go. Each state has its own update and draw code; `game_update` and `game_draw` pick by `game_state`.
 

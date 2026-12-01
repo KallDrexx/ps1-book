@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230">
+<title>Pixel units from RAM words to a VRAM rectangle</title>
+<desc>A 3 by 2 rectangle is 6 units in 3 words. In each word the low half is the left unit and the high half the right unit: word 0 holds p0 and p1, word 1 holds p2 and p3, word 2 holds p4 and p5. p0 p1 p2 fill row y and p3 p4 p5 fill row y+1.</desc>
+<defs><marker id="a-ram-to-vram-rectangle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">RAM (w = 3, h = 2: 6 units = 3 words)</text>
+<text x="420" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">VRAM rectangle at (x, y)</text>
+<text x="140" y="60" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="11" fill="#555">high half</text>
+<text x="220" y="60" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="11" fill="#555">low half</text>
+<text x="90" y="93" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">word 0:</text>
+<rect x="100" y="68" width="80" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="140" y="89.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p1</text>
+<rect x="180" y="68" width="80" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="220" y="89.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p0</text>
+<text x="90" y="133" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">word 1:</text>
+<rect x="100" y="108" width="80" height="34" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="140" y="129.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p3</text>
+<rect x="180" y="108" width="80" height="34" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="220" y="129.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p2</text>
+<text x="90" y="173" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">word 2:</text>
+<rect x="100" y="148" width="80" height="34" fill="#e1f0dc" stroke="#333" stroke-width="1.5"/>
+<text x="140" y="169.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p5</text>
+<rect x="180" y="148" width="80" height="34" fill="#e1f0dc" stroke="#333" stroke-width="1.5"/>
+<text x="220" y="169.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p4</text>
+<rect x="520" y="68" width="60" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="550" y="89.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p0</text>
+<rect x="580" y="68" width="60" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="610" y="89.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p1</text>
+<rect x="640" y="68" width="60" height="34" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="670" y="89.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p2</text>
+<rect x="520" y="108" width="60" height="34" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="550" y="129.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p3</text>
+<rect x="580" y="108" width="60" height="34" fill="#e1f0dc" stroke="#333" stroke-width="1.5"/>
+<text x="610" y="129.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p4</text>
+<rect x="640" y="108" width="60" height="34" fill="#e1f0dc" stroke="#333" stroke-width="1.5"/>
+<text x="670" y="129.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">p5</text>
+<text x="510" y="90" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(x  , y  )</text>
+<text x="510" y="130" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(x  , y+1)</text>
+</svg>

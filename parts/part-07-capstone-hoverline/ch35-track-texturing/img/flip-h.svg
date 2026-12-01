@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 730 250">
+<title>FLIP_H mirrors the UVs of a lane face</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="afh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">
+<text x="40" y="22" font-weight="bold">a lane face as stored</text>
+<text x="400" y="22" font-weight="bold">with FLIP_H: u -&gt; u_min + u_max - u   (here 63 - u)</text>
+<text x="40" y="226" fill="#444">same corners, same v: the tile's left and right edges have changed places</text>
+</g>
+<g fill="#f4f6fa" stroke="#333" stroke-width="1.5"><rect x="80" y="70" width="170" height="110"/><rect x="440" y="70" width="170" height="110"/></g>
+<path d="M270 125H420" stroke="#0b4f9c" stroke-width="2" fill="none" marker-end="url(#afh)"/>
+<g fill="#0b4f9c"><circle cx="80" cy="70" r="4"/><circle cx="250" cy="70" r="4"/><circle cx="80" cy="180" r="4"/><circle cx="250" cy="180" r="4"/><circle cx="440" cy="70" r="4"/><circle cx="610" cy="70" r="4"/><circle cx="440" cy="180" r="4"/><circle cx="610" cy="180" r="4"/></g>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">
+<text x="74" y="62" text-anchor="end">v0 (63,0)</text><text x="256" y="62">v1 (0,0)</text>
+<text x="74" y="200" text-anchor="end">v2 (63,63)</text><text x="256" y="200">v3 (0,63)</text>
+<text x="434" y="62" text-anchor="end">v0 (0,0)</text><text x="616" y="62">v1 (63,0)</text>
+<text x="434" y="200" text-anchor="end">v2 (0,63)</text><text x="616" y="200">v3 (63,63)</text>
+</g>
+</svg>

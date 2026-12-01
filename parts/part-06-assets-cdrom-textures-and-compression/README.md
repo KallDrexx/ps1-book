@@ -15,10 +15,7 @@
 
 ## How the part flows
 
-```
-files on disc -> textures -> compressed packs -> full models
-   (Ch 29)       (Ch 30)        (Ch 31)           (Ch 32)
-```
+![Part 6 flow: files on disc, textures, compressed packs, full models (Chapters 29 to 32)](img/part-06-flow.svg)
 
 Chapter 29 gives you the loader every later chapter uses: a program that boots from a disc image, finds a file by name, reads it into RAM and interprets the bytes (including a big-endian header). Chapter 30 turns loaded TIM files into VRAM contents and textured polygons. Chapter 31 shrinks many textures into one LZSS-compressed pack and unpacks it on the console. Chapter 32 reads a production-style model with eight primitive types and draws it with its textures.
 

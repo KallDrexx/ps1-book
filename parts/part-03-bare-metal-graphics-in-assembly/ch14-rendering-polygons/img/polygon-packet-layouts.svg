@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330">
+<title>GP0 polygon packet word layouts</title>
+<desc>Word-by-word layouts of the flat triangle 20h, flat quad 28h, Gouraud triangle 30h and Gouraud quad 38h packets. Color words are 00 BB GG RR (the first has the command in the top byte); vertex words are y | x.</desc>
+<defs><marker id="a-polygon-packet-layouts" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="10" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">Flat triangle 20h</text>
+<text x="20" y="58" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">1</text>
+<rect x="26" y="36" width="116" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="84" y="55.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">20 BB GG RR</text>
+<text x="20" y="92" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">2</text>
+<rect x="26" y="70" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="84" y="89.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y1 | x1</text>
+<text x="20" y="126" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">3</text>
+<rect x="26" y="104" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="84" y="123.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y2 | x2</text>
+<text x="20" y="160" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">4</text>
+<rect x="26" y="138" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="84" y="157.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y3 | x3</text>
+<text x="195" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">Flat quad 28h</text>
+<text x="205" y="58" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">1</text>
+<rect x="211" y="36" width="116" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="269" y="55.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">28 BB GG RR</text>
+<text x="205" y="92" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">2</text>
+<rect x="211" y="70" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="269" y="89.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y1 | x1</text>
+<text x="205" y="126" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">3</text>
+<rect x="211" y="104" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="269" y="123.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y2 | x2</text>
+<text x="205" y="160" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">4</text>
+<rect x="211" y="138" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="269" y="157.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y3 | x3</text>
+<text x="205" y="194" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">5</text>
+<rect x="211" y="172" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="269" y="191.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y4 | x4</text>
+<text x="380" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">Gouraud triangle 30h</text>
+<text x="390" y="58" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">1</text>
+<rect x="396" y="36" width="116" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="454" y="55.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">30 BB GG RR</text>
+<text x="518" y="55" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(c1)</text>
+<text x="390" y="92" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">2</text>
+<rect x="396" y="70" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="454" y="89.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y1 | x1</text>
+<text x="390" y="126" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">3</text>
+<rect x="396" y="104" width="116" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="454" y="123.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">00 BB GG RR</text>
+<text x="518" y="123" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(c2)</text>
+<text x="390" y="160" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">4</text>
+<rect x="396" y="138" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="454" y="157.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y2 | x2</text>
+<text x="390" y="194" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">5</text>
+<rect x="396" y="172" width="116" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="454" y="191.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">00 BB GG RR</text>
+<text x="518" y="191" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(c3)</text>
+<text x="390" y="228" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">6</text>
+<rect x="396" y="206" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="454" y="225.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y3 | x3</text>
+<text x="565" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">Gouraud quad 38h</text>
+<text x="575" y="58" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">1</text>
+<rect x="581" y="36" width="116" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="639" y="55.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">38 BB GG RR</text>
+<text x="703" y="55" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(c1)</text>
+<text x="575" y="92" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">2</text>
+<rect x="581" y="70" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="639" y="89.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y1 | x1</text>
+<text x="575" y="126" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">3</text>
+<rect x="581" y="104" width="116" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="639" y="123.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">00 BB GG RR</text>
+<text x="703" y="123" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(c2)</text>
+<text x="575" y="160" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">4</text>
+<rect x="581" y="138" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="639" y="157.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y2 | x2</text>
+<text x="575" y="194" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">5</text>
+<rect x="581" y="172" width="116" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="639" y="191.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">00 BB GG RR</text>
+<text x="703" y="191" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(c3)</text>
+<text x="575" y="228" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">6</text>
+<rect x="581" y="206" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="639" y="225.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y3 | x3</text>
+<text x="575" y="262" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">7</text>
+<rect x="581" y="240" width="116" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="639" y="259.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">00 BB GG RR</text>
+<text x="703" y="259" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">(c4)</text>
+<text x="575" y="296" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#555">8</text>
+<rect x="581" y="274" width="116" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="639" y="293.2" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">y4 | x4</text>
+</svg>

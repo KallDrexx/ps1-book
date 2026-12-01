@@ -38,18 +38,7 @@ Both take a **word**: use `sw`. A GP1 word is `cc pppppp`: command number in the
 
 VRAM is a 1024 x 512 grid of 16-bit pixels (1 MB). The CPU cannot address it: it is **not** in the memory map. The only way in or out is GP0/GPUREAD. A pixel is `0bMBBBBBGGGGGRRRRR`: 5 bits per color and a mask bit (Chapter 1 explained the rounding).
 
-```
-      x=0                 320                       1024
-  y=0 +------------------+- - - - - - - - - - - - - -+
-      |  display area    |                           |
-      |  320x240         |   free: textures,         |
-      |  = draw area     |   palettes, 2nd buffer    |
-      |                  |                           |
- 240  +------------------+                           |
-      |  free (a second 320x240 buffer fits here)    |
-      |                                              |
- 512  +----------------------------------------------+
-```
+![VRAM map: the 320x240 display and draw area at the top left, with free space to the right and below for textures, palettes and a second buffer.](img/vram-map.svg)
 
 VRAM does not care what is "the screen". Two rectangles and an offset give it meaning:
 

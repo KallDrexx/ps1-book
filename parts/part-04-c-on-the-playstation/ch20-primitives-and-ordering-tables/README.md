@@ -26,14 +26,7 @@ After this chapter you can:
 
 ### 5.1 Painter's order
 
-```
- 1. far first         2. near last, on top
- +--------+           +--------+
- |  blue  |           |  blue  |
- |        |           |    +---+----+
- +--------+           +----| green  |
-                           +--------+
-```
+![Painter's algorithm: far shape first, near shape last on top](img/painters-algorithm.svg)
 
 Submit in the wrong order and the picture is wrong for good: the GPU has already overwritten the pixels. So the packets must be **sorted by depth before they are sent**. Sorting a thousand packets with `qsort` every frame costs too much; the ordering table sorts by *bucketing* instead.
 
@@ -41,16 +34,7 @@ Submit in the wrong order and the picture is wrong for good: the GPU has already
 
 The SDK structs begin with one extra word, `tag`, which the DMA reads and the GPU never sees. `POLY_F4` (a flat quad, GP0 28h from Chapter 14):
 
-```
- offset  bits 31..24 | 23..16 | 15..8 | 7..0
-   +0    len         |      addr (next packet, low 24 bits)     <- tag
-   +4    code=28h    |  b     |  g    |  r                       <- first GP0 word
-   +8    y0                   |  x0
-   +12   y1                   |  x1
-   +16   y2                   |  x2
-   +20   y3                   |  x3
- sizeof(POLY_F4) = 24; len = 5 (words after the tag)
-```
+![POLY_F4 packet word layout](img/poly-f4-layout.svg)
 
 | Field | Meaning |
 |---|---|
@@ -88,10 +72,7 @@ Other primitives follow the same pattern. Names, `len` and codes:
 
 An OT is an array of `uint32_t` (PsyQ called the type `u_long`). Each element, or **slot**, is itself a header word with `len` = 0: an empty packet that only points to the next one. Adding a packet to slot z splices it in right after that slot:
 
-```
-before addPrim(&ot[2], A)           after
-  ot[2] --> ot[1] --> ot[0] --> END   ot[2] --> A --> ot[1] --> ot[0] --> END
-```
+![Ordering table chain before and after addPrim(&ot[2], A)](img/ot-insert-chain.svg)
 
 The walk visits every slot in order, and each slot's packets right after it. So **the order of the slots is the order of drawing**. Two details:
 
@@ -102,19 +83,11 @@ The walk visits every slot in order, and each slot's packets right after it. So 
 
 `ClearOTagR(ot, n)` links `n` empty slots into one list using DMA channel 6 (OTC, "ordering table clear"), whose only job is to write a chain of header words backwards through memory. After `ClearOTagR(ot, 64)`:
 
-```
- index:    63 -> 62 -> 61 -> ...  -> 2 -> 1 -> 0 -> END (0x00FFFFFF)
- address:  ot+252  ot+248                 ot+8  ot+4  ot+0
- each entry's addr field = the address of the entry below it
-```
+![Ordering table entries 63 to 0 linked to END](img/ot-linked-list.svg)
 
 Entry `i` points to entry `i - 1`, and entry 0 holds the terminator. To draw, start the DMA at the **last** entry, `&ot[n - 1]`: slot 63 is drawn first, slot 0 last. Passing `&ot[0]` is a classic bug: the list is just the terminator and nothing is drawn. (`ClearOTag` builds the forward version in software: entry `i` points to `i + 1`.)
 
-```
- far                                                    near
- slot 63 ... slot 12 ... slot 3 ... slot 0
- drawn FIRST ----------------------> drawn LAST (on top)
-```
+![Ordering table slots from far (drawn first) to near (drawn last)](img/ot-far-to-near.svg)
 
 So **slot 0 is nearest and the largest index is farthest**, and a depth computed by a 3D transform (bigger z = farther) can index the table directly. The table is linked in reverse because the OTC channel can only step downward through memory.
 
@@ -128,12 +101,7 @@ So **slot 0 is nearest and the largest index is farthest**, and a depth computed
 
 Primitives need memory that outlives the function that built them, so not the stack; and a `static` per primitive does not scale to hundreds with a count that changes every frame. The standard solution is one array and a **bump pointer**.
 
-```
- prim[ 0 ........................... PRIM_BUF_SIZE-1 ][guard]
-       |A  |B  |C  |   free space ...
-                   ^ used    alloc(n): return &prim[used]; used += n
- start of frame: used = 0  (everything is "freed" at once)
-```
+![Primitive buffer with a used marker and a guard](img/prim-buffer.svg)
 
 Allocation is one compare and one add. There is no `free`: resetting `used` releases the whole frame. Rules:
 
@@ -147,11 +115,7 @@ The PS1 has no memory protection. An allocator that runs off the end silently ov
 
 The project keeps two `OtFrame` structs (`ot_frames[2]`), each a table plus a primitive buffer, one per display buffer. The rule from 5.5 is why: while the GPU is still reading frame *n*'s packets, the CPU may start building frame *n+1* only if it writes somewhere else. In this chapter's loop `display_swap()` calls `DrawSync(0)` before the next frame starts, so one copy would happen to work. Real engines build the next frame while the GPU draws and wait later; the second copy (2,320 bytes here) makes that safe. Your `ot.c` keeps the current index and flips it in `ot_draw()`, in step with `display_swap()`.
 
-```
- frame n   : ot_frames[0]  built by CPU -> DrawOTag -> read by DMA/GPU
- frame n+1 : ot_frames[1]  built by CPU            (frame n may still be drawing)
- frame n+2 : ot_frames[0]  rebuilt: ClearOTagR, used = 0
-```
+![Two ordering tables alternating across frames n, n+1 and n+2](img/ot-frame-pipeline.svg)
 
 ## 6. Worked example
 

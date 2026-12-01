@@ -296,21 +296,7 @@ UVs are **8-bit texel coordinates inside the page**, `0..255`, `(0,0)` its top-l
 
 ### C.8.2 The tpage word and the CLUT word
 
-```
-tpage word (16 bits, upper half of the SECOND UV word)
- 15      9  8 7  6 5  4   3      0
-+---------+-----+-----+---+-------+
-|  (0)    | tp  | abr | Y | X/64  |      X/64: page column 0..15
-+---------+-----+-----+---+-------+      Y: 0 = lines 0..255, 1 = lines 256..511
-                                         abr: semi-transparency mode 0..3
-                                         tp: 0 = 4 bpp, 1 = 8 bpp, 2 = 16 bpp
-
-CLUT word (16 bits, upper half of the FIRST UV word)
- 15 14                  6 5          0
-+--+---------------------+-----------+
-|0 |         Y           |   X / 16  |   Y: line 0..511     X/16: x, a multiple of 16
-+--+---------------------+-----------+
-```
+![Bit layout of the 16-bit tpage word (tp, abr, Y, X/64) and the 16-bit CLUT word (Y, X/16)](img/tpage-clut-words.svg)
 
 Worked example (Ch 30): crate, 8 bpp, image at (704, 0), CLUT at (0, 496): tpage = `704/64 | (1 << 7)` = `0x8B`; CLUT = `496 << 6` = `0x7C00`. SDK macros: `getTPage(tp, abr, x, y)`, `getClut(x, y)`. Bits above 8 of the tpage word stay 0. A CLUT row is 16 colors (4 bpp) or 256 (8 bpp) of 15-bit colors stored in VRAM like any image; its `x` is a multiple of 16.
 

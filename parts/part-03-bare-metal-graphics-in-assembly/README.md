@@ -16,10 +16,7 @@
 
 ## How the part flows
 
-```
-ports & packets -> polygons -> reusable routines -> images -> animation
-   (Ch 13)         (Ch 14)       (Ch 15)            (Ch 16)    (Ch 17)
-```
+![Part 3 chapters in order: ports and packets, polygons, reusable routines, images, animation.](img/part-flow.svg)
 
 Chapter 13 builds the foundation: what the GPU is, how VRAM is laid out, and how a command becomes a few words written to a port. Chapter 14 sends the first real drawing packets (triangles and quads, flat and shaded). Chapter 15 turns them into reusable routines whose many vertex arguments travel on the stack (Chapter 10). Chapter 16 moves pixel data from RAM into VRAM, including the 24-bit display mode. Chapter 17 puts it together: polling for vertical blank, two framebuffers swapped once per frame, and a moving shape with a frame counter.
 

@@ -29,15 +29,7 @@ After this chapter you can:
 
 The PS1 (and its GTE) uses this system:
 
-```
-            Z (into the screen, away from you)
-           /
-          /
-         +------ X (right)
-         |
-         |
-         Y (down)
-```
+![Coordinate axes: X right, Y down, Z into the screen](img/coordinate-axes.svg)
 
 - **X** grows to the right, **Y grows downward** (like screen pixels), **Z grows away from the viewer**.
 - The origin `(0,0,0)` is the center of the view. Screen pixels have their origin at the top-left, so the last step adds the center of the picture, `(160, 120)`.
@@ -47,15 +39,7 @@ The PS1 (and its GTE) uses this system:
 
 ### 5.2 The pipeline
 
-```
- model space      world space       view space       perspective        screen
- (the object's    (place and spin   (relative to     (divide by z)      (pixels)
-  own corners)     it in the scene)  the camera)
- +-----------+    +-----------+    +-----------+    +-----------+    +-----------+
- | cube[i]   | -> | rotate    | -> | translate | -> | x*h/z     | -> | +(160,120)|
- | +-1.0 ... |    | X then Y  |    | z += cam_z|    | y*h/z     |    |           |
- +-----------+    +-----------+    +-----------+    +-----------+    +-----------+
-```
+![Pipeline from model space through world, view and perspective to screen](img/pipeline-stages.svg)
 
 | Space | Meaning | Here |
 |---|---|---|
@@ -102,15 +86,7 @@ Put the viewer's eye at the origin and a screen (a flat window) at distance `h` 
 
 Side view (the Y axis would look the same):
 
-```
-        screen
-          |       . P (x, z)
-          |     .
-    x' -> +---.            two similar triangles, same apex (the eye):
-          | .                 x' / h  =  x / z
- eye +----+------------+--->  so   x' = x * h / z
-     0    h            z
-```
+![Perspective projection by similar triangles](img/similar-triangles-projection.svg)
 
 - `h` is the **projection distance**, measured in pixels. It sets the **field of view**: the half-width of the screen is 160 pixels, so the half-angle is `atan(160 / h)`. With `h = 256` that is 32 degrees (a 64-degree view). A smaller `h` is a wider lens: more of the scene fits on screen and everything is drawn smaller.
 - Farther points (larger z) get a smaller `x'`: they shrink toward the center. A point at `z = 2h` lands half as far from the center as the same point at `z = h`.
@@ -143,14 +119,7 @@ Renderers fix this by **clipping against a near plane**: choosing a minimum `z =
 
 A **mesh** is geometry stored as numbers. The cube is a **vertex array** of 8 points, plus **index lists** that name vertices by number:
 
-```
-        4--------5            vertex i:  bit 0 = x (+),  bit 1 = y (+),  bit 2 = z (+)
-       /|       /|            0 = (-,-,-)   1 = (+,-,-)   2 = (-,+,-)   3 = (+,+,-)
-      0--------1 |            4 = (-,-,+)   5 = (+,-,+)   6 = (-,+,+)   7 = (+,+,+)
-      | 6------|-7
-      |/       |/             (as on screen: x right, y down; the near face is 0-1-3-2,
-      2--------3               the far face 4-5-7-6)
-```
+![Cube with vertices numbered 0 to 7 and their sign patterns](img/cube-vertices.svg)
 
 - An **edge list** (12 pairs) is enough for a wireframe: this chapter.
 - A **face list** holds four (quad) or three (triangle) indices per face; the cube has 6 quad faces. Chapter 25 draws faces.

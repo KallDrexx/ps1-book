@@ -118,17 +118,7 @@ A Sony format the PS1 tool chain has used since 1994, so any TIM tool can read t
 Little-endian, 4-byte aligned. A TIM holds up to two blocks that are **raw VRAM rectangles**: the CLUT and the image.
 Uploading a block means `LoadImage` with the rectangle in its header; the pixel data is copied untouched.
 
-```
-+--------------------+ 0x00   magic 0x00000010
-| header (8 bytes)   |        flags
-+--------------------+ 0x08
-| CLUT block         |        only if flags bit 3 is set (always for 4/8 bpp)
-|  bnum,x,y,w,h,data |
-+--------------------+
-| image block        |
-|  bnum,x,y,w,h,data |
-+--------------------+
-```
+![TIM file layout: 8-byte header, optional CLUT block, image block](img/tim-layout.svg)
 
 ### E.3.1 Header
 
@@ -218,13 +208,7 @@ The PS1 SPU plays 4-bit ADPCM. A `.VAG` file is a 48-byte header followed by 16-
 
 ### E.4.2 Block (16 bytes = 28 samples)
 
-```
-byte 0       byte 1      bytes 2..15
-+----+----+  +--------+  +-------------------------------------------+
-|filt|shft|  | flags  |  | 14 bytes = 28 four-bit samples            |
-+----+----+  +--------+  | byte n: low nibble = sample 2n, high = 2n+1|
- hi   lo                  +-------------------------------------------+
-```
+![ADPCM block: filter and shift nibbles, flags byte, 14 bytes of four-bit samples](img/spu-adpcm-block.svg)
 
 | Field | Bits | Meaning |
 |---|---|---|
@@ -381,19 +365,7 @@ One file holding many TIMs, compressed together: a header, a size table, and a s
 Used for `SHIP.TPK` (3 textures), `TRACK.TPK` (8) and `PROPS.TPK` (2). Texture **id = position in the table**, `0..count-1`.
 All fields little-endian; offsets from the start of the file.
 
-```
-0x00 +--------------------+
-     | "TPK1"             |
-0x04 | count    (u32)     |
-0x08 | raw_size (u32)     |   sum of sizes[]
-0x0C | comp_size(u32)     |   bytes of the LZSS stream
-0x10 | crc32    (u32)     |   CRC-32 of the uncompressed blob
-0x14 | sizes[count] (u32) |   byte size of each TIM, each a multiple of 4
-     +--------------------+ 0x14 + 4*count
-     | LZSS stream        |   comp_size bytes, decodes to raw_size bytes
-     +--------------------+
-     | 0..3 zero bytes    |   pad the file to a multiple of 4
-```
+![TPK file layout: 0x14-byte header, size table, LZSS stream, padding](img/tpk-layout.svg)
 
 | Offset | Size | Field | Meaning |
 |---|---|---|---|
@@ -488,17 +460,7 @@ Chapter 29's probe compares the parsed counts and the first and last vertices wi
 A named mesh with a vertex list, a normal list and a list of **variable-length primitive records**, each tagged with one of eight types.
 A parser walks the list by the `size` field in each record and builds the matching GPU primitive. All fields little-endian.
 
-```
-0x00 +--------------------+
-     | header (0x40)      |
-0x40 +--------------------+  vertices_offset
-     | vertices  8 B each |
-     +--------------------+  normals_offset
-     | normals   8 B each |
-     +--------------------+  prims_offset
-     | primitives         |  prims_size bytes, records back to back
-     +--------------------+  file_size
-```
+![SHP file layout: header, vertices, normals, primitives](img/shp-layout.svg)
 
 ### E.8.1 Header (0x40 bytes)
 
@@ -603,15 +565,7 @@ with `tsb`/`cba` (the generated textured primitives are opaque, so `abr` is 0; t
 
 A list of landscape objects for a scene: which `.SHP` files to load and where to put copies of them. Little-endian, offsets from the file start.
 
-```
-0x00 +--------------------+
-     | header (0x20)      |
-0x20 +--------------------+  shapes_offset
-     | shapes  16 B each  |
-     +--------------------+  objects_offset
-     | objects 24 B each  |
-     +--------------------+
-```
+![SCENE.BIN layout: header, shapes, objects](img/scene-bin-layout.svg)
 
 | Offset | Size | Field | Meaning |
 |---|---|---|---|
@@ -671,19 +625,7 @@ A looping track as a ring of **sections**. The generator makes about 100 section
 It carries everything Chapters 34-40 need: geometry and texturing (34, 35, 36), a start position (37), per-section visibility lists (38),
 and collision edges, face flags and section frames (40, 41). All little-endian, offsets from the file start. The generated `TRACK.TRK` has 672 vertices, 560 faces, 112 sections and is 35708 bytes.
 
-```
-0x00 +----------------------+
-     | header (0x60)        |
-0x60 +----------------------+  vertices_offset
-     | vertices  12 B each  |
-     +----------------------+  faces_offset
-     | faces     24 B each  |
-     +----------------------+  sections_offset
-     | sections  64 B each  |
-     +----------------------+  vis_offset
-     | visibility u16 list  |  (padded with a u16 zero to a multiple of 4)
-     +----------------------+
-```
+![TRACK.TRK layout: header, vertices, faces, sections, visibility list](img/trk-layout.svg)
 
 ### E.10.1 Header (0x60 bytes)
 
@@ -730,13 +672,7 @@ Vertices are shared: ring `r` (the start of section `r`) is vertices `6r .. 6r+5
 
 Ring cross-section (looking along the direction of travel; the generated tracks have half width 600, wall height 250, three 400-wide lanes):
 
-```
-   0 LT                                      5 RT
-    |                                         |
-    |  wall        road (3 lanes)       wall  |
-    1 L ---- 2 CL ---- 3 CR ---- 4 R
-         left      center     right
-```
+![Ring cross-section: vertices 0 LT and 5 RT on top of the walls, 1 L, 2 CL, 3 CR, 4 R along the road](img/trk-ring-cross-section.svg)
 
 | Ring vertex | Lateral (units, + = right) | Height (+ = up = -Y) |
 |---|---|---|

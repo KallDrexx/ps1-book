@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 170">
+<title>Inserting a primitive into an ordering table</title><desc>Before: ot[2] to ot[1] to ot[0] to END. After addPrim(&amp;ot[2], A): ot[2] to A to ot[1] to ot[0] to END</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<text x="20" y="24" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">before addPrim(&amp;ot[2], A)</text>
+<rect x="20" y="36" width="80" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="60.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">ot[2]</text>
+<line x1="100" y1="53" x2="136" y2="53" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="136" y="36" width="80" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="176.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">ot[1]</text>
+<line x1="216" y1="53" x2="252" y2="53" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="252" y="36" width="80" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="292.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">ot[0]</text>
+<line x1="332" y1="53" x2="368" y2="53" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="368" y="36" width="64" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="400.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">END</text>
+<text x="20" y="104" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">after</text>
+<rect x="20" y="116" width="80" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="60.0" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">ot[2]</text>
+<line x1="100" y1="133" x2="136" y2="133" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="136" y="116" width="80" height="34" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="176.0" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">A</text>
+<line x1="216" y1="133" x2="252" y2="133" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="252" y="116" width="80" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="292.0" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">ot[1]</text>
+<line x1="332" y1="133" x2="368" y2="133" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="368" y="116" width="80" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="408.0" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">ot[0]</text>
+<line x1="448" y1="133" x2="484" y2="133" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="484" y="116" width="64" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="516.0" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">END</text>
+</svg>

@@ -27,14 +27,7 @@ After this chapter you can:
 
 ### 5.1 From `.c` files to a program
 
-```
- display.c ---compile---> display.o --+
- ot.c      ---compile---> ot.o -------+--ar--> libpsxe.a ---+
- gfx.c     ---compile---> gfx.o ------+                     +--link--> game.elf --elf2x--> game.exe
- main.c    ---compile---> main.o ---------------------------+
-              (each .c is compiled alone,
-               seeing only the headers it includes)
-```
+![Build graph: sources compiled to objects, archived into libpsxe.a, linked into game.elf and game.exe](img/build-graph.svg)
 
 - The compiler never sees two `.c` files at once. A call to `ot_alloc` in `gfx.c` compiles against a **prototype** from a header; the address is left blank in the object file as an *undefined symbol*.
 - An **archive** (`.a`) is a bundle of object files plus an index.
@@ -96,15 +89,7 @@ Reasons to prefer `static`:
 
 A good module API is small, named with a module prefix (`ot_`, `gfx_`), and hides how it works. Dependencies point one way:
 
-```
-        main.c
-       /   |   \
-      v    v    v
- display   ot <---- gfx          (input: Chapter 22, later)
-      \    |    /
-       v   v   v
-       PSn00bSDK (psxgpu)
-```
+![Module dependency graph of main, display, ot, gfx and PSn00bSDK](img/module-dependencies.svg)
 
 - `gfx` uses `ot` (to allocate and link packets). `ot` knows nothing about `gfx`.
 - `display` and `ot` do not know each other. `main.c` is the only place that orders the calls of the frame.

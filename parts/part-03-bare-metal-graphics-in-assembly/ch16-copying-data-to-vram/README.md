@@ -31,30 +31,17 @@ VRAM is 1024 x 512 units of 16 bits, row-major. Unit (x, y) is at byte offset `(
 
 A 15-bit pixel (BGR555) fills one unit:
 
-```
- bit  15   14..10   9..5    4..0
-      M     Blue    Green   Red          M = mask bit; keep it 0 for plain pictures
-```
+![A 15-bit BGR555 pixel: mask bit 15, blue bits 14..10, green bits 9..5, red bits 4..0.](img/bgr555-pixel.svg)
 
 ### 5.2 GP0 `A0h`: copy rectangle, CPU to VRAM
 
 The packet is three words, then data:
 
-```
- word 1   0xA0000000                  command byte A0h in bits 31..24 (the rest is ignored)
- word 2   y(31..16) | x(15..0)        destination: top-left unit in VRAM
- word 3   h(31..16) | w(15..0)        size in units
- word 4.. pixel data, two units per word: low half = LEFT unit, high half = right
-```
+![The A0h upload packet: command word, destination y|x, size h|w, then pixel data words.](img/gp0-a0-packet-words.svg)
 
 Each word goes to GP0 (`0x1F801810`) with `sw`. The data is the rectangle **row by row**, with no gaps between rows; a word may hold the last unit of one row and the first of the next:
 
-```
- RAM (w = 3, h = 2: 6 units = 3 words)           VRAM rectangle at (x, y)
- word 0: [ p1 | p0 ]   <- high half | low half     (x  , y  ) p0  p1  p2
- word 1: [ p3 | p2 ]                               (x  , y+1) p3  p4  p5
- word 2: [ p5 | p4 ]
-```
+![Three RAM words holding six pixel units p0..p5, and the 3x2 VRAM rectangle they fill; the low half of each word is the left unit.](img/ram-to-vram-rectangle.svg)
 
 The GPU expects `ceil(w*h / 2)` words. If `w*h` is odd, the last word carries one unit in its low half; the GPU ignores the high half. Send exactly that many words:
 
@@ -92,26 +79,11 @@ This book cannot test real hardware. The emulator accepts every word at once, so
 
 Bit 4 of the GP1 `08h` display mode word (Chapter 13) selects the **color depth**: 0 = 15-bit, 1 = 24-bit. In 24-bit mode the display reads VRAM as **3 bytes per pixel**, bytes in the order **R, G, B**:
 
-```
- 24-bit pixels in VRAM, as bytes (low address first):
-   R0 G0 B0 | R1 G1 B1 | R2 G2 B2 | R3 G3 B3 | ...
- the same bytes seen as 16-bit units (little-endian):
-   unit 0 = G0:R0    unit 1 = R1:B0    unit 2 = B1:G1    unit 3 = G2:R2 ...
-        <-- 3 units hold 2 pixels -->
-```
+![24-bit pixel bytes R G B in VRAM seen as 16-bit units: three units hold two pixels.](img/bpp24-bytes-and-units.svg)
 
 So a pixel is 1.5 units wide. A 320-pixel line takes **480 units**, and the whole 320x240 picture is a 480 x 240 rectangle of VRAM:
 
-```
- VRAM (units)    0                       480                    1024
-               0 +-----------------------+---------------------+
-                 | 320x240 pixels shown  |                     |
-                 | in 24-bit mode        |  free               |
-                 | (480 x 240 units)     |                     |
-             240 +-----------------------+                     |
-                 |                                             |
-             512 +---------------------------------------------+
-```
+![In 24-bit mode the 320x240 picture occupies a 480x240 unit rectangle at the top left of VRAM.](img/vram-24bit-area.svg)
 
 The transfer knows nothing about color depth: you send an `A0h` rectangle with `w = 480`, `h = 240` of raw bytes. The width in units is `px * 3 / 2 = px + (px >> 1)`, a shift and an add (Chapter 12). An odd pixel count is not a whole number of units, so keep pixel x offsets and widths even.
 

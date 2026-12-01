@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420">
+<title>RAM map of a PSX program</title>
+<desc>From 0x00000000: BIOS and kernel data (64 KB), program loaded at 0x00010000, code and data, free scratch RAM, the stack growing down from 0x801FFFF0, end of the 2 MB at 0x00200000; the scratchpad is at 0x1F800000.</desc>
+<defs><marker id="a-ram-map" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="420" y="22" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a" font-style="italic">0x00000000 is also seen as 0x80000000 cached,</text>
+<text x="420" y="38" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a" font-style="italic">0xA0000000 uncached</text>
+<rect x="130" y="50" width="260" height="50" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="260" y="79.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">BIOS / kernel data (64 KB)</text>
+<rect x="130" y="100" width="260" height="70" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="260" y="131.05" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">code, then data (scene...)</text>
+<text x="260" y="148.05" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">__exe_end</text>
+<rect x="130" y="170" width="260" height="70" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="260" y="192.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">free RAM: your scratch</text>
+<text x="260" y="209.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">buffers, if you need any</text>
+<text x="260" y="226.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">...</text>
+<rect x="130" y="240" width="260" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="260" y="264.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">stack (grows DOWN)</text>
+<line x1="366" y1="274" x2="366" y2="248" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-ram-map)"/>
+<text x="120" y="54" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0x00000000</text>
+<text x="120" y="104" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0x00010000</text>
+<text x="120" y="284" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0x00200000</text>
+<line x1="414" y1="75" x2="393" y2="75" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-ram-map)"/>
+<text x="420" y="79" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">don't touch</text>
+<line x1="414" y1="100" x2="393" y2="100" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-ram-map)"/>
+<text x="420" y="104" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">your program is loaded here (0x80010000)</text>
+<line x1="414" y1="186" x2="393" y2="186" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-ram-map)"/>
+<text x="420" y="190" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">no malloc exists; reserve what you need yourself:</text>
+<text x="420" y="204" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">a .fill in the data, or a fixed address you choose</text>
+<line x1="414" y1="260" x2="393" y2="260" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-ram-map)"/>
+<text x="420" y="264" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">starts at 0x801FFFF0 (common/psxexe.inc)</text>
+<line x1="414" y1="280" x2="393" y2="280" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-ram-map)"/>
+<text x="420" y="284" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">end of the 2 MB of RAM</text>
+<rect x="130" y="320" width="260" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="260" y="344.2" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">scratchpad: 1 KB of fast on-chip RAM</text>
+<text x="120" y="324" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0x1F800000</text>
+<text x="420" y="345" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">usable for hot data</text>
+</svg>

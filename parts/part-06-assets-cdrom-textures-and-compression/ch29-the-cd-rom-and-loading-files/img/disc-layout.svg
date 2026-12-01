@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436">
+<title>Disc layout of the book's image, by sector</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text xml:space="preserve" x="90" y="24" text-anchor="end" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">sector</text>
+<text xml:space="preserve" x="240" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">what</text>
+<rect x="100" y="34" width="130" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="165" y="55.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">system area</text>
+<text xml:space="preserve" x="90" y="55.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0-15</text>
+<text xml:space="preserve" x="244" y="55.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">license data on retail discs; zeros in our image</text>
+<rect x="100" y="68" width="130" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="165" y="87.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">volume descriptor</text>
+<text xml:space="preserve" x="90" y="87.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">16</text>
+<text xml:space="preserve" x="244" y="87.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">ISO9660 primary volume descriptor: "CD001", volume name HOVERLINE</text>
+<rect x="100" y="98" width="130" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="165" y="117.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">VD terminator</text>
+<text xml:space="preserve" x="90" y="117.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">17</text>
+<text xml:space="preserve" x="244" y="117.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">volume descriptor terminator</text>
+<rect x="100" y="128" width="130" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="165" y="149.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">path tables</text>
+<text xml:space="preserve" x="90" y="149.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">18-21</text>
+<text xml:space="preserve" x="244" y="149.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">a little-endian and a big-endian copy, each twice</text>
+<rect x="100" y="162" width="130" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="165" y="181.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">root directory</text>
+<text xml:space="preserve" x="90" y="181.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">22</text>
+<rect x="100" y="192" width="130" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="165" y="211.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">SYSTEM.CNF</text>
+<text xml:space="preserve" x="90" y="211.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">23</text>
+<text xml:space="preserve" x="244" y="211.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">54 bytes -&gt; 1 sector (the rest of it is padding)</text>
+<rect x="100" y="222" width="130" height="70" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="165" y="261.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">HOVER.EXE</text>
+<text xml:space="preserve" x="90" y="261.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">24-35</text>
+<text xml:space="preserve" x="244" y="261.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">24576 bytes = 12 sectors</text>
+<rect x="100" y="292" width="130" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="165" y="311.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">DATA directory</text>
+<text xml:space="preserve" x="90" y="311.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">36</text>
+<rect x="100" y="322" width="130" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="165" y="341.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">DATA\MODEL.BIN</text>
+<text xml:space="preserve" x="90" y="341.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">37</text>
+<text xml:space="preserve" x="244" y="341.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">220 bytes -&gt; 1 sector</text>
+<rect x="100" y="352" width="130" height="34" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text xml:space="preserve" x="165" y="373.0" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">padding</text>
+<text xml:space="preserve" x="90" y="373.0" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">...</text>
+<text xml:space="preserve" x="244" y="373.0" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">&lt;dummy sectors="1024"/&gt; pads the end of the image</text>
+<text xml:space="preserve" x="20" y="420" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a" font-style="italic">(Sector numbers are from the reference solution's image; yours may differ by a few.)</text>
+</svg>

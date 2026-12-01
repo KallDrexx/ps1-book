@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 110">
+<title>Packed vertex word</title>
+<desc>A 32-bit vertex word: y (signed) in bits 31..16 and x (signed) in bits 15..0; word = (y &lt;&lt; 16) | (x &amp; 0xFFFF).</desc>
+<defs><marker id="a-packed-vertex-word" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="24" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">31</text>
+<text x="238" y="24" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">16</text>
+<text x="242" y="24" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">15</text>
+<text x="440" y="24" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0</text>
+<rect x="40" y="32" width="200" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="140" y="58.55" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">y (signed)</text>
+<rect x="240" y="32" width="200" height="44" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="340" y="58.55" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">x (signed)</text>
+<text x="470" y="60" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">word = (y &lt;&lt; 16) | (x &amp; 0xFFFF)</text>
+</svg>

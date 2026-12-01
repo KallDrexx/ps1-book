@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480">
+<title>Animation frame loop</title>
+<desc>Each frame: update gem state, select the back buffer, clear it and draw the gem and bar, wait for VBlank, wait for GPU idle and flip with GP1(05h), toggle the buffer and increment the frame count, then loop to the top.</desc>
+<defs><marker id="a-frame-loop-flowchart" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="160" y="40" width="420" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="370" y="64.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">frame: update gem state (move, bounce)</text>
+<line x1="370" y1="80" x2="370" y2="116" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-frame-loop-flowchart)"/>
+<rect x="160" y="116" width="420" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="370" y="140.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">select back buffer: E3/E4/E5 = (0, by)</text>
+<line x1="370" y1="156" x2="370" y2="192" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-frame-loop-flowchart)"/>
+<rect x="160" y="192" width="420" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="370" y="216.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">clear back buffer; draw gem; draw bar</text>
+<line x1="370" y1="232" x2="370" y2="268" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-frame-loop-flowchart)"/>
+<rect x="160" y="268" width="420" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="370" y="292.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">wait for VBlank (poll + acknowledge)</text>
+<line x1="370" y1="308" x2="370" y2="344" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-frame-loop-flowchart)"/>
+<rect x="160" y="344" width="420" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="370" y="368.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">wait for GPU idle; GP1(05h) = (0, by)</text>
+<line x1="370" y1="384" x2="370" y2="420" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-frame-loop-flowchart)"/>
+<rect x="160" y="420" width="420" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="370" y="444.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">buf ^= 1;  frame += 1</text>
+<path d="M580,440 L630,440 L630,22 L370,22" fill="none" stroke="#0b4f9c" stroke-width="1.5"/>
+<line x1="370" y1="22" x2="370" y2="39" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-frame-loop-flowchart)"/>
+</svg>

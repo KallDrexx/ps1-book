@@ -29,13 +29,7 @@ After this chapter you can:
 
 `RTPS` always multiplies by whatever is in the GTE's `RT` and `TR` registers *right now*. It has no idea which object a vertex belongs to.
 
-```
- object A's matrix                          object B's matrix
-        |                                          |
-        v                                          v
-  upload to RT/TR --> 8 x RTPS --> quads    upload to RT/TR --> 8 x RTPS --> quads
-        (A's corners, A's place)                  (B's corners, B's place)
-```
+![Separate matrix upload, 8 RTPS and quads for objects A and B](img/per-object-pipelines.svg)
 
 Forget the second upload and B's corners are transformed with A's matrix: B lands exactly on A (the worked example in section 6 shows it). So the loop is always:
 
@@ -71,10 +65,7 @@ It does this on the GTE, so it leaves `a` loaded in `RT`/`TR` as a side effect: 
 
 This chapter's camera is a **fixed translation**: `cam_mtx` has an identity rotation (4096 on the diagonal) and `T = cam`, so `out.T` is the object's world position plus `cam`. The call looks like overkill now, but in Chapter 28 `cam_mtx` gets a real rotation and the same call does all the work.
 
-```
-  model (+-4096) --ScaleMatrix/RotMatrix--> object axes --TransMatrix--> world --cam_mtx--> view --RTPS--> screen
-                        (per object)             (per object)                   (shared)       (shared)
-```
+![Transform chain from model to screen: per-object and shared steps](img/transform-chain.svg)
 
 ### 5.4 Saving and restoring GTE state
 
@@ -117,15 +108,7 @@ This is **semi-implicit (symplectic) Euler**: velocity first, then position with
 
 The result is a parabola for each hop, and each hop is lower than the last by the factor `bounce` (the speed at the top is 0; the speed at the bottom is what is kept):
 
-```
-  y (up)
-   ^   .-.                          each arc: v = g * t,  y = g * t^2 / 2
-   |  /   \     .-.                 speed after the bounce = bounce * speed before
-   | /     \   /   \    .-.
-   |/       \ /     \  /   \  .-.
- --+---------V-------V-------V---V----> frame
-   0          (each V: a floor contact)
-```
+![Height of a bouncing cube over frames, with each arc lower than the last](img/bounce-arcs.svg)
 
 **Integration error.** Real physics is continuous; the loop is not. A cube falling from rest for `n` frames drops `g * n * (n + 1) / 2`, not `g * n^2 / 2`: the sum of `n` steps, not the area under a line. And when it lands, the part of the last step that went *below* the floor is thrown away, so each bounce loses a little more energy than `bounce` says. Both effects are small at this size and speed. The only requirement is that every run of the same numbers gives the same frames, which exact integer arithmetic guarantees.
 
@@ -139,17 +122,7 @@ The result is a parabola for each hop, and each hop is lower than the last by th
 
 A **checkerboard** of 8 x 6 tiles, each 2048 units wide, in the plane `y = floor_y`, centered on x = 0, z = 0. Corner `(c, r)` of the grid, with `0 <= c <= 8` and `0 <= r <= 6`:
 
-```
-  x = (c - 4) * 2048        y = floor_y        z = (r - 3) * 2048
-
-      far (large z)
-   r=6  +---+---+---+---+---+---+---+---+
-        |   |   |   |   |   |   |   |   |
-   r=5  +---+---+---+---+---+---+---+---+          tile (c, r) has corners
-        |   ...                         |             (c, r+1) (c+1, r+1)   far-left, far-right
-   r=0  +---+---+---+---+---+---+---+---+             (c, r)   (c+1, r)     near-left, near-right
-      near     c=0                  c=8                (Z order, seen from above)
-```
+![Floor grid of 9 x 7 corners with tile (c, r) corners](img/floor-grid.svg)
 
 Transform the 9 x 7 = 63 grid corners **once**, not 4 per tile: neighboring tiles share them. Tile `(c, r)` gets color `(c + r) & 1` of the two floor colors. Seen from above in Z order the corners run clockwise, so `NCLIP` is positive (Chapter 25's rule: look at the face from outside).
 

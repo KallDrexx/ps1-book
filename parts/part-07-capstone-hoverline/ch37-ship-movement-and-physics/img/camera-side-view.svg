@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 360">
+<title>Chase camera, side view</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="acs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker>
+<marker id="acs2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<text x="20" y="24" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" font-weight="bold">side view, nose to the right (+z), up is -y</text>
+<path d="M130 190H600" stroke="#999" stroke-width="1" stroke-dasharray="5 4" fill="none"/>
+<path d="M130 80V190" stroke="#555" stroke-width="1.2" fill="none" marker-start="url(#acs2)" marker-end="url(#acs2)"/>
+<path d="M130 80L600 190" stroke="#0b4f9c" stroke-width="1.8" stroke-dasharray="3 4" fill="none" marker-end="url(#acs)"/>
+<path d="M300 190H390" stroke="#0b4f9c" stroke-width="2.5" fill="none" marker-end="url(#acs)"/>
+<path d="M130 222H300" stroke="#555" stroke-width="1.2" fill="none" marker-start="url(#acs2)" marker-end="url(#acs2)"/>
+<path d="M300 222H600" stroke="#555" stroke-width="1.2" fill="none" marker-start="url(#acs2)" marker-end="url(#acs2)"/>
+<g stroke="#333" stroke-width="1" fill="none"><path d="M130 190V228M300 190V228M600 190V228"/></g>
+<g fill="#fff3cd" stroke="#333" stroke-width="1.5"><circle cx="130" cy="80" r="7"/><circle cx="300" cy="190" r="7"/><circle cx="600" cy="190" r="7" fill="#f4f6fa"/></g>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">
+<text x="120" y="70" text-anchor="end">E  eye</text>
+<text x="300" y="172" text-anchor="middle">P ship</text>
+<text x="398" y="186">f</text>
+<text x="614" y="176">T  target</text>
+<text x="215" y="244" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif">&lt;- back -&gt;</text>
+<text x="450" y="244" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif">&lt;---- look_ahead ----&gt;</text>
+<text x="120" y="140" text-anchor="end" font-family="Helvetica, Liberation Sans, Arial, sans-serif">height</text>
+<text x="400" y="116" fill="#0b4f9c" font-family="Helvetica, Liberation Sans, Arial, sans-serif" transform="rotate(23.5 400 116)">view ray</text>
+<g xml:space="preserve">
+<text x="20" y="290">eye    = P - f * back_dist  + (0, -cam_height, 0)     (back 900, height 250)</text>
+<text x="20" y="314">target = P + f * look_ahead                           (1200)</text>
+<text x="20" y="338">up     = (0, -4096, 0)                                (the world's up, so the horizon stays level)</text>
+</g>
+</g>
+</svg>

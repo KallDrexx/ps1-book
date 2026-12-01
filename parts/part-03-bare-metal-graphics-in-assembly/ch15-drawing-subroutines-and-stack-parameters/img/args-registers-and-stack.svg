@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250">
+<title>Where the first seven arguments live at entry</title>
+<desc>Arguments 0 to 3 (color, x0, y0, x1) arrive in a0 to a3; arguments 4 to 6 (y1, x2, y2) are at 16, 20 and 24 from sp as seen at entry, stored by the caller before jal.</desc>
+<defs><marker id="a-args-registers-and-stack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="34" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">argument:</text>
+<text x="20" y="82" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">name:</text>
+<text x="20" y="158" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">location:</text>
+<text x="155" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">0</text>
+<rect x="114" y="48" width="82" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="155" y="74.9" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">color</text>
+<line x1="155" y1="92" x2="155" y2="134" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-args-registers-and-stack)"/>
+<rect x="114" y="138" width="82" height="36" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="155" y="160.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">$a0</text>
+<text x="245" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">1</text>
+<rect x="204" y="48" width="82" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="245" y="74.9" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">x0</text>
+<line x1="245" y1="92" x2="245" y2="134" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-args-registers-and-stack)"/>
+<rect x="204" y="138" width="82" height="36" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="245" y="160.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">$a1</text>
+<text x="335" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">2</text>
+<rect x="294" y="48" width="82" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="335" y="74.9" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">y0</text>
+<line x1="335" y1="92" x2="335" y2="134" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-args-registers-and-stack)"/>
+<rect x="294" y="138" width="82" height="36" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="335" y="160.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">$a2</text>
+<text x="425" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">3</text>
+<rect x="384" y="48" width="82" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="425" y="74.9" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">x1</text>
+<line x1="425" y1="92" x2="425" y2="134" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-args-registers-and-stack)"/>
+<rect x="384" y="138" width="82" height="36" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="425" y="160.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">$a3</text>
+<text x="529" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">4</text>
+<rect x="488" y="48" width="82" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="529" y="74.9" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">y1</text>
+<line x1="529" y1="92" x2="529" y2="134" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-args-registers-and-stack)"/>
+<rect x="488" y="138" width="82" height="36" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="529" y="160.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">16($sp)</text>
+<text x="619" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">5</text>
+<rect x="578" y="48" width="82" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="619" y="74.9" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">x2</text>
+<line x1="619" y1="92" x2="619" y2="134" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-args-registers-and-stack)"/>
+<rect x="578" y="138" width="82" height="36" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="619" y="160.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">20($sp)</text>
+<text x="709" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">6</text>
+<rect x="668" y="48" width="82" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="709" y="74.9" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">y2</text>
+<line x1="709" y1="92" x2="709" y2="134" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-args-registers-and-stack)"/>
+<rect x="668" y="138" width="82" height="36" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="709" y="160.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">24($sp)</text>
+<line x1="477" y1="22" x2="477" y2="190" stroke="#888" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="290" y="204" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">(registers)</text>
+<text x="619" y="204" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">(the caller stored these before jal)</text>
+<text x="619" y="224" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">$sp as seen AT ENTRY</text>
+</svg>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370">
+<title>Stack slots after the prologue and four stores (F = 24)</title>
+<desc>Offsets from sp after the prologue: (F+28) arg 7 and (F+16) arg 4 are stack arguments written by the caller; (F+12) to (F+0) are arg 3 to arg 0, stored by sw a3 to a0 into the home area; below the caller sp at entry is the saved ra at (F-4).</desc>
+<defs><marker id="a-home-area-after-prologue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">after the prologue and four stores (F = 24):</text>
+<text x="158" y="64" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(F + 28)($sp)</text>
+<rect x="170" y="42" width="110" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="63.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">arg 7</text>
+<text x="158" y="98" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(F + 16)($sp)</text>
+<rect x="170" y="76" width="110" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="97.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">arg 4</text>
+<path d="M292,45 L298,45 L298,107 L292,107" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="314" y="78" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">stack arguments,</text>
+<text x="314" y="96" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">written by the caller</text>
+<text x="158" y="132" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(F + 12)($sp)</text>
+<rect x="170" y="110" width="110" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="131.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">arg 3</text>
+<line x1="308" y1="127" x2="283" y2="127" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-home-area-after-prologue)"/>
+<text x="314" y="131" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">sw $a3</text>
+<text x="158" y="166" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(F +  8)($sp)</text>
+<rect x="170" y="144" width="110" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="165.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">arg 2</text>
+<line x1="308" y1="161" x2="283" y2="161" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-home-area-after-prologue)"/>
+<text x="314" y="165" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">sw $a2</text>
+<text x="158" y="200" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(F +  4)($sp)</text>
+<rect x="170" y="178" width="110" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="199.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">arg 1</text>
+<line x1="308" y1="195" x2="283" y2="195" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-home-area-after-prologue)"/>
+<text x="314" y="199" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">sw $a1</text>
+<text x="158" y="234" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(F +  0)($sp)</text>
+<rect x="170" y="212" width="110" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="233.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">arg 0</text>
+<line x1="308" y1="229" x2="283" y2="229" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-home-area-after-prologue)"/>
+<text x="314" y="233" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">sw $a0</text>
+<path d="M410,113 L416,113 L416,243 L410,243" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="432" y="170" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">the home area, filled by YOU</text>
+<text x="432" y="190" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">(the callee is allowed to)</text>
+<line x1="20" y1="246" x2="300" y2="246" stroke="#0b4f9c" stroke-width="2.5"/>
+<text x="314" y="266" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#0b4f9c">the caller's $sp at entry</text>
+<text x="158" y="300" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(F - 4)($sp)</text>
+<rect x="170" y="276" width="110" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="297.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">saved $ra</text>
+<text x="294" y="298" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">(your frame; locals / saved $s registers below)</text>
+</svg>

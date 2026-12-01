@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230">
+<title>Left and right edge points of a section</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="asn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<rect x="180" y="60" width="360" height="90" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<g stroke="#333" stroke-width="3"><path d="M180 60H540"/><path d="M180 150H540"/></g>
+<path d="M200 196H340" stroke="#0b4f9c" stroke-width="2" fill="none" marker-end="url(#asn)"/>
+<g fill="#fff" stroke="#333" stroke-width="1.5"><circle cx="180" cy="60" r="5"/><circle cx="540" cy="60" r="5"/><circle cx="180" cy="150" r="5"/><circle cx="540" cy="150" r="5"/></g>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">
+<text x="170" y="52" text-anchor="end">left_start p0</text><text x="550" y="52">left_end p2</text>
+<text x="170" y="168" text-anchor="end">right_start p1</text><text x="550" y="168">right_end p3</text>
+<text x="350" y="204" fill="#0b4f9c" font-family="Helvetica, Liberation Sans, Arial, sans-serif">forward</text>
+<text x="20" y="22">p[k] = { x, z } of vertices[edges[k]]</text>
+</g>
+<text x="360" y="110" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">section (the road is between)</text>
+</svg>

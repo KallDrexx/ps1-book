@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 225">
+<title>20.12 multiplication</title><desc>a (20.12) times b (20.12) gives a*b as 40.24 in 64 bits; shift right 12 keeps 12 fraction bits, giving 20.12</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<text x="10" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">a (20.12)</text>
+<text x="205" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">b (20.12)</text>
+<text x="395" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">a*b (40.24 in 64 bits)</text>
+<rect x="10" y="36" width="100" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="60.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">20</text>
+<rect x="110" y="36" width="60" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="140.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">12</text>
+<text x="187" y="59" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="18" fill="#1a1a1a">×</text>
+<rect x="205" y="36" width="100" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="255.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">20</text>
+<rect x="305" y="36" width="60" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="335.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">12</text>
+<text x="381" y="59" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="18" fill="#1a1a1a">=</text>
+<rect x="395" y="36" width="200" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="495.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">40</text>
+<rect x="595" y="36" width="120" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="655.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">24</text>
+<line x1="495" y1="70" x2="495" y2="128" stroke="#888" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="655" y1="70" x2="655" y2="128" stroke="#888" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="495" y="128" width="100" height="34" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="545.0" y="150" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">20</text>
+<rect x="595" y="128" width="60" height="34" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="625.0" y="150" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">12</text>
+<text x="487" y="131" text-anchor="end" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#0b4f9c" font-weight="bold">shift right 12</text>
+<text x="395" y="190" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">result keeps 12 fraction bits  →  20.12</text>
+</svg>

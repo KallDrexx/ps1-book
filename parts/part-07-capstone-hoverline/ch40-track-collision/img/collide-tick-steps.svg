@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420">
+<title>What the collision tick does</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="atk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<g fill="#f4f6fa" stroke="#333" stroke-width="1.5"><rect x="20" y="14" width="230" height="34" rx="4"/><rect x="20" y="78" width="230" height="34" rx="4" fill="#fff3cd"/>
+<rect x="50" y="142" width="130" height="28" rx="3"/>
+<rect x="50" y="186" width="130" height="28" rx="3"/>
+<rect x="50" y="230" width="130" height="28" rx="3"/>
+<rect x="50" y="274" width="130" height="28" rx="3"/>
+<rect x="50" y="318" width="130" height="28" rx="3"/>
+<rect x="50" y="362" width="130" height="28" rx="3"/>
+</g><g fill="none" stroke="#0b4f9c" stroke-width="2" marker-end="url(#atk)"><path d="M135 48V76"/>
+<path d="M35 112V376" marker-end="none"/>
+<path d="M35 156 H48"/>
+<path d="M35 200 H48"/>
+<path d="M35 244 H48"/>
+<path d="M35 288 H48"/>
+<path d="M35 332 H48"/>
+<path d="M35 376 H48"/>
+</g><g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" xml:space="preserve">
+<text x="135" y="35" text-anchor="middle">ship_update(...)</text><text x="135" y="99" text-anchor="middle">collide_ship(&amp;track, &amp;ship)</text>
+<text x="60" y="160">1  section</text>
+<text x="460" y="160" font-size="11">collide_section   (5.4)</text>
+<text x="60" y="204">2  edges</text>
+<text x="460" y="204" font-size="11">collide_edges, collide_edge_dist (5.2, 5.3)</text>
+<text x="60" y="248">3  off the track</text>
+<text x="460" y="248" font-size="11">collide_respawn   (5.7)</text>
+<text x="60" y="292">4  walls</text>
+<text x="60" y="336">5  ground</text>
+<text x="460" y="336" font-size="11">collide_ground    (5.5)</text>
+<text x="60" y="380">6  face</text>
+<text x="460" y="380" font-size="11">collide_floor_face (5.6)</text>
+</g><g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#444">
+<text x="270" y="35">Chapter 37: the ship moves along its heading (it may now be through a wall)</text><text x="270" y="99">this chapter, once per TICK (a frame may run up to 4)</text>
+<text x="195" y="160" fill="#1a1a1a">which section is the ship over?</text>
+<text x="195" y="204" fill="#1a1a1a">distance to the left and right edge</text>
+<text x="195" y="248" fill="#1a1a1a">more than off_limit outside?  respawn</text>
+<text x="195" y="292" fill="#1a1a1a">closer than radius?  push, damp, turn, thud</text>
+<text x="195" y="336" fill="#1a1a1a">y = road surface - hover</text>
+<text x="195" y="380" fill="#1a1a1a">on a boost face?  impulse on entry</text>
+</g></svg>

@@ -29,13 +29,7 @@ After this chapter you can:
 
 `draw_flat_tri(color, x0, y0, x1, y1, x2, y2)` has seven arguments. O32 gives the first four to registers and the rest to the stack, in order:
 
-```
-argument:    0      1    2    3    |   4         5         6
-name:      color   x0   y0   x1    |   y1        x2        y2
-             |      |    |    |    |    |         |         |
-           $a0    $a1  $a2  $a3    |  16($sp)   20($sp)   24($sp)     <- $sp as seen AT ENTRY
-          (registers)              |  (the caller stored these before `jal`)
-```
+![Arguments 0 to 3 are in $a0 to $a3; arguments 4 to 6 are at 16, 20 and 24 from $sp at entry.](img/args-registers-and-stack.svg)
 
 The rule never changes: argument *i* below 4 is in `$a`*i*; argument *i* from 4 up is at `4*i($sp)` **at entry**, before the callee moves `$sp`. For `gpu_clear` in Chapter 13 that was `h`, argument 4, at `16($sp)`.
 
@@ -53,18 +47,7 @@ Colors are `0x00RRGGBB`, coordinates are signed, and vertices go into the packet
 
 Before `jal`, the **caller** stores the stack arguments at the bottom of its own frame, just above the 16-byte home area. Its frame therefore needs `16 + 4*(number of stack arguments)` bytes for the largest call it makes, plus whatever else it keeps, rounded up to a multiple of 8. `main` in this chapter passes up to five stack arguments, in the words at `16($sp)` to `32($sp)`.
 
-```
- caller's frame                             higher addresses
- +--------------------------------+
- |  ... saved registers, locals   |
- |  arg 8  y3         (32)        |
- |  arg 7  x3         (28)        |  <- the caller wrote these five words
- |  arg 6  y2         (24)        |     BEFORE the jal (a delay-slot store is fine)
- |  arg 5  x2         (20)        |
- |  arg 4  y1         (16)        |
- |  home area: a3 a2 a1 a0 (12..0)|  <- reserved by the caller, free for the callee
- +--------------------------------+ <- $sp at entry
-```
+![The caller frame at entry: stack arguments 4 to 8 at offsets 16 to 32 above the home area for a0..a3, with $sp at the bottom.](img/caller-frame-stack-args.svg)
 
 ### 5.3 The callee's side: finding the arguments after the prologue
 
@@ -78,18 +61,7 @@ Reading `16($sp)` after the prologue gets junk from your own frame. This is the 
 
 **The array trick.** The caller's home area, `0..15($sp)` at entry, is the callee's to use. Store `$a0`-`$a3` there straight after the prologue:
 
-```
- after the prologue and four stores (F = 24):
-
-   (F + 28)($sp)  arg 7          +-- stack arguments, written by the caller
-   (F + 16)($sp)  arg 4          |
-   (F + 12)($sp)  arg 3  <-- sw $a3   \
-   (F +  8)($sp)  arg 2  <-- sw $a2    |  the home area, filled by YOU
-   (F +  4)($sp)  arg 1  <-- sw $a1    |  (the callee is allowed to)
-   (F +  0)($sp)  arg 0  <-- sw $a0   /
-   ----------------------------------- the caller's $sp at entry
-   (F - 4)($sp)   saved $ra   (your frame; locals / saved $s registers below)
-```
+![Stack slots after the prologue: stack arguments written by the caller, the home area filled by sw $a0..$a3, then the caller $sp at entry and the saved $ra.](img/home-area-after-prologue.svg)
 
 Now **all** the arguments sit in one array: argument *i* is at `(F + 4*i)($sp)` for every *i*. They survive the calls you make (`gpu_wait`, `pack_color`, `pack_vertex`), which may overwrite `$a0`-`$a3` and the `$t` registers; reload each argument just before you need it. No `$s` register is needed, so only `$ra` has to be saved and restored.
 
@@ -125,19 +97,7 @@ Between packets the emulator almost always reports ready at once (it draws insta
 
 ### 5.6 Where things live: stack, tables, scratch memory
 
-```
- 0x00000000  +-----------------------------+   (also seen as 0x80000000 cached, 0xA0000000 uncached)
-             | BIOS / kernel data (64 KB)  |   don't touch
- 0x00010000  +-----------------------------+   <- your program is loaded here (0x80010000)
-             | code, then data (scene...)  |
-             | __exe_end                   |
-             |   free RAM: your scratch    |   <- no malloc exists; reserve what you need yourself:
-             |   buffers, if you need any  |      a .fill in the data, or a fixed address you choose
-             |            ...              |
-             |   stack (grows DOWN)        |   <- starts at 0x801FFFF0 (common/psxexe.inc)
- 0x00200000  +-----------------------------+   end of the 2 MB of RAM
- 0x1F800000   scratchpad: 1 KB of fast on-chip RAM, usable for hot data
-```
+![RAM map from 0x00000000: kernel data, the program at 0x00010000, free scratch RAM, the stack at the top of 2 MB, and the scratchpad at 0x1F800000.](img/ram-map.svg)
 
 A bare-metal program has no heap. **Static data** (the scene table) is part of your program. **Stack** memory belongs to running routines and is free for reuse once they return. **Scratch memory** is a region you pick yourself (a buffer after `__exe_end`, or the scratchpad) and manage by hand. Never leave data below `$sp`: a callee or an interrupt handler may overwrite it.
 
@@ -145,22 +105,7 @@ A bare-metal program has no heap. **Static data** (the scene table) is part of y
 
 The scene is a table in memory that the program walks: the picture is *data*. The verifier replaces the whole table with other landscapes, so nothing about the picture may live in your code.
 
-```
- scene +  0:  count                     number of entries (20..64)
- scene +  4:  background color         0x00RRGGBB, the clear color
- scene +  8:  entry 0   (32 bytes)
- scene + 40:  entry 1
-   ...
-
- entry:   +0  type          0 flat triangle, 1 flat quad, 2 Gouraud triangle
-          +4  color0       0x00RRGGBB      (the only color of a flat polygon)
-          +8  color1       Gouraud only    (0 otherwise)
-          +12 color2       Gouraud only    (0 otherwise)
-          +16 vertex0       packed: (y << 16) | (x & 0xFFFF), absolute screen coordinates
-          +20 vertex1
-          +24 vertex2
-          +28 vertex3       quads only      (0 otherwise)
-```
+![Scene table layout: count, background color and 32-byte entries; each entry has type, three colors and four packed vertices.](img/scene-table-layout.svg)
 
 Polygons are drawn **in table order**, so later entries cover earlier ones (the painter's algorithm: mountains first, then the meadow, trees last). The drawing offset stays at (0,0). To unpack a vertex word `v` into signed values, shift arithmetically: `x` is `v` shifted left 16 (`sll`), then right 16 with `sra`; `y` is `v` shifted right 16 with `sra`.
 

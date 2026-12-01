@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330">
+<title>Layout of the tpage word and the CLUT word</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text xml:space="preserve" x="14" y="22" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">tpage word (16 bits, in the second UV word of the packet)</text>
+<rect x="60" y="52" width="238" height="40" fill="#eeeeee" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="179.0" y="76.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">(0)</text>
+<text xml:space="preserve" x="64" y="46" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">15</text>
+<text xml:space="preserve" x="294" y="46" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">9</text>
+<rect x="298" y="52" width="68" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="332.0" y="76.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">tp</text>
+<text xml:space="preserve" x="302" y="46" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">8</text>
+<text xml:space="preserve" x="362" y="46" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">7</text>
+<rect x="366" y="52" width="68" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="400.0" y="76.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">abr</text>
+<text xml:space="preserve" x="370" y="46" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">6</text>
+<text xml:space="preserve" x="430" y="46" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">5</text>
+<rect x="434" y="52" width="34" height="40" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="451.0" y="76.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">Y</text>
+<text xml:space="preserve" x="451.0" y="46" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">4</text>
+<rect x="468" y="52" width="136" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="536.0" y="76.5" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">X/64</text>
+<text xml:space="preserve" x="472" y="46" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">3</text>
+<text xml:space="preserve" x="600" y="46" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">0</text>
+<text xml:space="preserve" x="60" y="120" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">X/64:</text>
+<text xml:space="preserve" x="120" y="120" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">page column 0..15 (x of the page, in units, divided by 64)</text>
+<text xml:space="preserve" x="60" y="137" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">Y:</text>
+<text xml:space="preserve" x="120" y="137" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">page row (0: lines 0..255, 1: lines 256..511)</text>
+<text xml:space="preserve" x="60" y="154" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">abr:</text>
+<text xml:space="preserve" x="120" y="154" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">semi-transparency mode 0..3 (0 here)</text>
+<text xml:space="preserve" x="60" y="171" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">tp:</text>
+<text xml:space="preserve" x="120" y="171" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">0 = 4 bpp, 1 = 8 bpp, 2 = 16 bpp</text>
+<text xml:space="preserve" x="14" y="194" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">CLUT word (16 bits, in the first UV word)</text>
+<rect x="60" y="224" width="34" height="40" fill="#eeeeee" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="77.0" y="248.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0</text>
+<text xml:space="preserve" x="77.0" y="218" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">15</text>
+<rect x="94" y="224" width="306" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="247.0" y="248.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">Y</text>
+<text xml:space="preserve" x="98" y="218" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">14</text>
+<text xml:space="preserve" x="396" y="218" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">6</text>
+<rect x="400" y="224" width="204" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="502.0" y="248.6" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">X / 16</text>
+<text xml:space="preserve" x="404" y="218" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">5</text>
+<text xml:space="preserve" x="600" y="218" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">0</text>
+<text xml:space="preserve" x="60" y="292" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">Y:</text>
+<text xml:space="preserve" x="100" y="292" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">the CLUT's line 0..511</text>
+<text xml:space="preserve" x="60" y="309" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">X/16:</text>
+<text xml:space="preserve" x="120" y="309" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">its x, a multiple of 16</text>
+</svg>

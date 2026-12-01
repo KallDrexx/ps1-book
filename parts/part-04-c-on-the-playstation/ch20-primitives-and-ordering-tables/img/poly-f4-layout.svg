@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290">
+<title>POLY_F4 packet layout</title><desc>Seven 32-bit words of a POLY_F4: tag word with len and addr, GP0 command word with code 28h and b g r, then four y,x vertex words; sizeof is 24 with len 5</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<text x="10" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">offset</text>
+<text x="150.0" y="24" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">bits 31..24</text>
+<text x="270.0" y="24" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">23..16</text>
+<text x="390.0" y="24" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">15..8</text>
+<text x="510.0" y="24" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">7..0</text>
+<text x="70" y="60" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">+0</text>
+<rect x="90" y="36" width="120" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="150.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">len</text>
+<rect x="210" y="36" width="360" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="390.0" y="58" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">addr (next packet, low 24 bits)</text>
+<text x="582" y="58" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#0b4f9c">← tag</text>
+<text x="70" y="100" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">+4</text>
+<rect x="90" y="76" width="120" height="34" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="150.0" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">code=28h</text>
+<rect x="210" y="76" width="120" height="34" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="270.0" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">b</text>
+<rect x="330" y="76" width="120" height="34" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="390.0" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">g</text>
+<rect x="450" y="76" width="120" height="34" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="510.0" y="98" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">r</text>
+<text x="582" y="98" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#0b4f9c">← first GP0 word</text>
+<text x="70" y="140" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">+8</text>
+<rect x="90" y="116" width="240" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="210.0" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">y0</text>
+<rect x="330" y="116" width="240" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="450.0" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x0</text>
+<text x="70" y="180" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">+12</text>
+<rect x="90" y="156" width="240" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="210.0" y="178" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">y1</text>
+<rect x="330" y="156" width="240" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="450.0" y="178" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x1</text>
+<text x="70" y="220" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">+16</text>
+<rect x="90" y="196" width="240" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="210.0" y="218" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">y2</text>
+<rect x="330" y="196" width="240" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="450.0" y="218" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x2</text>
+<text x="70" y="260" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">+20</text>
+<rect x="90" y="236" width="240" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="210.0" y="258" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">y3</text>
+<rect x="330" y="236" width="240" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="450.0" y="258" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">x3</text>
+<text x="90" y="286" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">sizeof(POLY_F4) = 24; len = 5 (words after the tag)</text>
+</svg>

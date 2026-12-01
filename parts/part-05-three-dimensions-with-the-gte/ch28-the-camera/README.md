@@ -29,11 +29,7 @@ After this chapter you can:
 
 Three coordinate systems, one per stage (Chapter 24 introduced them):
 
-```
-  object space --(object matrix)--> world space --(VIEW matrix)--> view space --(RTPS)--> screen
-   the model's own    place, spin,      one shared       the camera is the           perspective
-   coordinates        scale each        scene            origin, looking +z          divide
-```
+![Object space to world space by the object matrix, to view space by the view matrix, to screen by RTPS](img/view-space-pipeline.svg)
 
 In **view space** the camera sits at the origin, looks along **+z**, with +x to its right and +y toward the bottom of the picture. `RTPS` assumes exactly that: it divides by z and adds the screen center. So "moving the camera" never touches `RTPS`. You change what the world looks like *in view space*:
 
@@ -49,15 +45,7 @@ The view matrix applies that **inverse** transform to every point.
 
 A camera has a position (`eye`) and three perpendicular unit vectors, its own axes written in world coordinates:
 
-```
-        world -y (up)
-           ^
-           |    down  (camera +y)
-           |   /
-           |  /          forward (camera +z): where it looks
-           | /          /
-   eye *---------------->  right (camera +x)
-```
+![The camera at the eye point with its right, down and forward axes, and the world up direction](img/camera-axes.svg)
 
 | Axis | Camera's meaning | Row of the view matrix |
 |---|---|---|
@@ -130,10 +118,7 @@ The result is always a valid rotation. It is not *continuous*: pass through stra
 
 Every object already has a world matrix `W` (rotate, scale, translate: Chapter 26). The GTE needs *object to view* in one step:
 
-```
-   object  --W-->  world  --V-->  view          R = Rv * Rw
-                                                T = Rv * Tw + Tv
-```
+![Object to world by W, world to view by V, giving R = Rv * Rw and T = Rv * Tw + Tv](img/compose-view-with-object.svg)
 
 `CompMatrixLV(&V, &W, &out)` does exactly this (Chapter 26): `out.R = V.R * W.R`, `out.T = V.R * W.T + V.T`. **The camera goes first (left), the object second.** Swap them and you apply the *object's* rotation to the *camera's* translation: the cube flies off (the worked example shows it).
 

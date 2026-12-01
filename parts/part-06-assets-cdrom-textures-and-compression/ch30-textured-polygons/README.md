@@ -29,18 +29,7 @@ After this chapter you can:
 
 VRAM is 1024 x 512 **16-bit units** (2 bytes each, 1 MB). X is counted in units, Y in lines. The book's two 320 x 240 framebuffers sit at (0, 0) and (0, 240), so everything else must go at x >= 320 or y >= 480.
 
-```
- x in 16-bit units:  0       320                  704   736   768   800       1024
-                  0  +--------+--------------------+-----+-----+-----+----------+
-                     |buffer 0|                    |CRATE|PANEL|LOGO |          |
-                 64  |320x240 |   free: textures   +-----+-----+-----+   free   |
-                240  +--------+                                                 |
-                     |buffer 1|                                                 |
-                480  +--------+-------------------------------------------------+
-                     | CLUT rows at (0,496) (0,497) (0,498); the rest is free   |
-                512  +----------------------------------------------------------+
- CRATE: 8 bpp, 32 x 64 units.  PANEL: 4 bpp, 16 x 64 units (736..751).  LOGO: 4 bpp, 32 x 64 units.
-```
+![VRAM map: two framebuffers at the left, CRATE, PANEL and LOGO textures at the top right, CLUT rows at the bottom](img/vram-map.svg)
 
 A **texture page** is a 256 x 256 *texel* window into VRAM. Its position is given by a column `x/64` (0..15) and a row `y/256` (0 or 1), so a page *starts* on a multiple of 64 units in x and 256 lines in y. How many VRAM units it spans depends on the **color depth**, because shallower pixels are packed tighter:
 
@@ -67,21 +56,7 @@ The `r, g, b` multiply is called **modulation**; command `0x2D` ("raw texture") 
 
 ### 5.3 The two words: tpage and CLUT
 
-```
-tpage word (16 bits, in the second UV word of the packet)
- 15      9  8 7  6 5  4   3      0
-+---------+-----+-----+---+-------+
-|  (0)    | tp  | abr | Y | X/64  |      X/64: page column 0..15 (x of the page, in units, divided by 64)
-+---------+-----+-----+---+-------+      Y: page row (0: lines 0..255, 1: lines 256..511)
-                                         abr: semi-transparency mode 0..3 (0 here)
-                                         tp: 0 = 4 bpp, 1 = 8 bpp, 2 = 16 bpp
-
-CLUT word (16 bits, in the first UV word)
- 15 14                  6 5          0
-+--+---------------------+-----------+
-|0 |         Y           |   X / 16  |   Y: the CLUT's line 0..511     X/16: its x, a multiple of 16
-+--+---------------------+-----------+
-```
+![Bit layout of the 16-bit tpage word and CLUT word](img/tpage-clut-words.svg)
 
 The SDK macros do the shifting: `getTPage(tp, abr, x, y)` and `getClut(x, y)` (`psxgpu.h`), with `x, y` the VRAM position of the image or of the CLUT. **Worked example** (the crate, 8 bpp, image at (704, 0), CLUT at (0, 496)): tpage = `704/64 | (0/256) << 4 | 0 << 5 | 1 << 7` = 11 + 128 = `0x8B`; CLUT = `0/16 | 496 << 6` = `0x7C00`; UV origin `(0, 0)`. Appendix E.3.4 has the formulas, and the asset generator writes the same numbers to `build/assets/manifest/CRATE.TIM.json`.
 
@@ -91,17 +66,7 @@ The page word comes from the **image block's** rectangle and the CLUT word from 
 
 A TIM (Appendix E.3) is an 8-byte header and up to two **blocks**, each a raw VRAM rectangle. All fields are little-endian, and every block starts on a 4-byte boundary.
 
-```
-+0   magic    0x00000010
-+4   flags    bits 0-2 pmode (0 = 4 bpp, 1 = 8 bpp, 2 = 16 bpp, 3 = 24 bpp); bit 3: a CLUT block follows
-+8   CLUT block (if bit 3)          +0 bnum   u32  block size in bytes, including these 12
-                                    +4 x      u16  VRAM x, in 16-bit units
-                                    +6 y      u16  VRAM y, in lines
-                                    +8 w      u16  width in 16-bit units  (NOT pixels)
-                                    +10 h     u16  height in lines
-                                    +12 data  w x h x 2 bytes, exactly as VRAM holds them
-...  image block: the same layout (a 4-bpp image of P pixels has w = P / 4)
-```
+![TIM file layout: magic, flags, optional CLUT block with its header fields, image block](img/tim-file-layout.svg)
 
 To put a block in VRAM you hand `LoadImage` its rectangle and its data pointer. **Nothing is converted**: the file already holds VRAM's bytes, and **the header tells you where they belong**. A loader that uploads every TIM to a fixed place ignores them; the verifier moves the textures to catch that.
 
@@ -125,18 +90,7 @@ The SDK has `GetTimInfo(tim, &info)`, and the worked example uses it. It fills a
 
 `F` = flat (one color), `T` = textured, `4` = quad. After the tag word that links it into the ordering table, the packet is nine 32-bit words:
 
-```
-word  byte 3      byte 2   byte 1   byte 0
- 0    code 0x2C   b        g        r         command + color (128, 128, 128 = neutral)
- 1    y0 (16)              x0 (16)            vertex 0
- 2    CLUT (16)            v0       u0        texel of vertex 0; the CLUT word
- 3    y1                   x1
- 4    tpage (16)           v1       u1        texel of vertex 1; the tpage word
- 5    y2                   x2
- 6    (0)                  v2       u2
- 7    y3                   x3
- 8    (0)                  v3       u3
-```
+![The nine 32-bit words of a POLY_FT4 packet, byte by byte](img/poly-ft4-packet.svg)
 
 The SDK's `setPolyFT4` sets the code `0x2C` and the length 9. Bits of the command byte: bit 0 = raw (no modulation), bit 1 = semi-transparent, bit 2 = textured, bit 3 = quad, bit 4 = Gouraud (`0x3C` = `POLY_GT4`: 12 words, a color per vertex), bit 5 = polygon. The triangle `POLY_FT3` (`0x24`, 7 words) drops vertex 3. In C: `setPolyFT4(p)`, `setRGB0(p, r, g, b)`, `setXY4(p, ...)`, `setUV4(p, u0, v0, u1, v1, u2, v2, u3, v3)`, `p->clut = ...`, `p->tpage = ...`.
 
@@ -144,16 +98,7 @@ The SDK's `setPolyFT4` sets the code `0x2C` and the length 9. Bits of the comman
 
 The face table from Chapter 25 lists each face's corners in **Z order**: seen from outside, corner 0 is the top-left, 1 the top-right, 2 the bottom-left, 3 the bottom-right. A picture is read in the same order, so a corner's UV depends only on its **index**, not on the face:
 
-```
-texture (w x h texels at u0, v0)          face as seen from outside
- (u0,v0)         (u0+w-1, v0)               corner 0 ----- corner 1
-    +-----------------+                         |             |
-    |   HOVERLINE     |        ->               |   same      |
-    +-----------------+                         |   picture   |
- (u0,v0+h-1)     (u0+w-1,v0+h-1)            corner 2 ----- corner 3
-
-corner k:   u = u0 + (k odd ? w-1 : 0)      v = v0 + (k >= 2 ? h-1 : 0)
-```
+![A texture's four corners mapped to a face's corners 0 to 3 in Z order](img/uv-corners-z-order.svg)
 
 The last texel is `u0 + w - 1`, not `u0 + w`: `u0 + w` is the first texel of whatever sits next to the texture in its page (in the crate's page, `u = 64` is already the panel's data), and a value of 256 does not fit in a byte. So the book's UVs run from the first texel to the last.
 
@@ -163,15 +108,7 @@ The trap: writing the UVs in *perimeter* order `(0,0) (w,0) (w,h) (0,h)` for a q
 
 The GPU does not know a polygon is a perspective view of a rectangle. It splits a quad into **two triangles** (vertices 0-1-2 and 1-2-3) and interpolates `u, v` **linearly in screen space**: this is **affine** mapping. Correct perspective needs a division by depth at each pixel, and the GPU is never told the depth: its vertices are 2D.
 
-```
- a square seen at an angle (the right-hand quad of example/): the far edge 1-3 is shorter
-
-  0 +------____                 Triangles 0-1-2 and 1-2-3 share the edge 1-2.
-    |       . '----+ 1          Each maps its half of the texture linearly, but
-    |    . '       |            with a different scale, so a straight line in
-    | . '      ____+ 3          the texture gets a kink where it crosses 1-2.
-  2 +------''''
-```
+![A quad seen at an angle, split into two triangles sharing edge 1-2, with a texture line kinked where it crosses that edge](img/affine-mapping-kink.svg)
 
 The error grows with the polygon's size on screen and with how much its depth varies across it, and it changes as the polygon turns, so the texture appears to **swim**. The PS1 also has no sub-pixel precision: the GTE gives **integer** screen coordinates, so the vertices of a moving object jump from pixel to pixel and its edges and textures wobble. That is **vertex jitter**; it is part of the PS1 look, and games live with it. They reduce the affine error in these ways:
 

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235">
+<title>Build pipeline</title><desc>main.c, expand.c and rgb555.s are compiled or assembled to objects, linked with exe.ld and libraries into game.elf, converted to game.exe</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect x="10" y="30" width="90" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="55" y="52" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">main.c</text>
+<line x1="100" y1="47" x2="190" y2="47" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="145" y="40" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">gcc</text>
+<rect x="190" y="30" width="130" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="255" y="52" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">main.c.obj</text>
+<line x1="320" y1="47" x2="370" y2="47" stroke="#333" stroke-width="1.5"/>
+<rect x="10" y="80" width="90" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="55" y="102" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">expand.c</text>
+<line x1="100" y1="97" x2="190" y2="97" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="145" y="90" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">gcc</text>
+<rect x="190" y="80" width="130" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="255" y="102" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">expand.c.obj</text>
+<line x1="320" y1="97" x2="370" y2="97" stroke="#333" stroke-width="1.5"/>
+<rect x="10" y="130" width="90" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="55" y="152" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">rgb555.s</text>
+<line x1="100" y1="147" x2="190" y2="147" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="145" y="140" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">gas</text>
+<rect x="190" y="130" width="130" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="255" y="152" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">rgb555.s.obj</text>
+<line x1="320" y1="147" x2="370" y2="147" stroke="#333" stroke-width="1.5"/>
+<line x1="370" y1="47" x2="370" y2="147" stroke="#333" stroke-width="1.5"/>
+<line x1="370" y1="97" x2="410" y2="97" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="410" y="80" width="50" height="34" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="435" y="102" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">ld</text>
+<line x1="460" y1="97" x2="520" y2="97" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="520" y="80" width="80" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="560" y="102" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">game.elf</text>
+<line x1="600" y1="97" x2="670" y2="97" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="635" y="90" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">elf2x</text>
+<rect x="670" y="80" width="80" height="34" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="710" y="102" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">game.exe</text>
+<line x1="435" y1="192" x2="435" y2="116" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="435" y="212" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">exe.ld (layout) + libpsxgpu.a, libc.a ...</text>
+</svg>

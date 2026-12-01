@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230">
+<title>Coordinate axes</title><desc>X to the right, Y down, Z into the screen away from the viewer</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<line x1="110" y1="100" x2="330" y2="100" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="340" y="105" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a">X (right)</text>
+<line x1="110" y1="100" x2="110" y2="205" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="110" y="222" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a">Y (down)</text>
+<line x1="110" y1="100" x2="215" y2="25" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="225" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a">Z (into the screen, away from you)</text>
+<circle cx="110" cy="100" r="3.5" fill="#1a1a1a" stroke="none"/>
+</svg>

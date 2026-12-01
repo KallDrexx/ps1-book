@@ -62,16 +62,7 @@ Subdividing helps with the first two. A child is judged **by its own** four vert
 
 A quad's corners are in **Z order** (`v0 v1` on top, `v2 v3` below; Chapter 30). The split makes **five new vertices** and four children, each in the same Z order, so each child keeps its parent's winding:
 
-```
- q0 ------ m01 ------ q1            child 0: q0   m01  m02  c
-  |         |          |            child 1: m01  q1   c    m13
-  |   0     |    1     |            child 2: m02  c    q2   m23
- m02 ------ c  ------ m13           child 3: c    m13  m23  q3
-  |         |          |
-  |   2     |    3     |            m01 = mid(q0, q1)   m02 = mid(q0, q2)
- q2 ------ m23 ------ q3            m13 = mid(q1, q3)   m23 = mid(q2, q3)
-                                    c   = mid(m01, m23)
-```
+![A quad with corners q0, q1, q2, q3 split into four children 0 to 3 using the edge midpoints m01, m02, m13, m23 and the center c](img/quad-split-children.svg)
 
 `mid(a, b)` is `(a + b) >> 1` (arithmetic shift: it rounds toward minus infinity) on **each** of: the camera-relative position `p` (x, y, z), the texel `u`, the texel `v`. Three rules:
 
@@ -97,14 +88,7 @@ For faces of one size the two are the same rule: a 400-unit lane edge facing the
 3. `z` is the smallest `sz` of the kept ones. **Level 2** if `z < SUBDIV_Z2` (2000), **level 1** if `z < SUBDIV_Z1` (4000), else **level 0**.
 4. All five faces of the section get that level.
 
-```
- camera                         one lap seen from a section's start (levels from the camera)
-   ^        z (depth)       0         2000        4000                       far
-   |        level            |   2     |    1      |           0 ......
-  [o]--+----+----+----+----+----+----+----+----+----+----+----+----+---
-       | s0 | s1 | s2 | s3 | s4 | s5 | ...                  (sections ~1000 long)
-         2    2    1    1    0    0   ...
-```
+![One lap seen from a section's start: sections s0 and s1 are at level 2, s2 and s3 at level 1, s4 and s5 and beyond at level 0; the level changes at depths 2000 and 4000 from the camera, and sections are about 1000 long](img/section-subdivision-levels.svg)
 
 *Why per section.* The five faces of a section share their long edges, so one level for all five means **no T-junction inside a section** (5.8). A face with any `VS_FAR` vertex is far (Chapter 34) and is not split. A section with no usable edge vertex (all four far or nearer than 128) gets level 0, and Chapter 34's whole-face rules apply to its faces.
 

@@ -80,14 +80,7 @@ So `lwc2`/`swc2` are the cheap way when the data is already in memory in GTE for
 
 `RTPT` runs `RTPS` on `V0`, `V1` and `V2`. Afterwards (verified by this chapter's probe):
 
-```
-before:  SXY0 SXY1 SXY2          SZ0 SZ1 SZ2 SZ3
-          a    b    c             p   q   r   s
-
-RTPT(V0, V1, V2) pushes three results:
-after:   SXY0 SXY1 SXY2          SZ0 SZ1 SZ2 SZ3
-          v0'  v1'  v2'           s   v0' v1' v2'     (SZ0 keeps the old SZ3)
-```
+![The SXY and SZ FIFOs before and after RTPT: three new screen points pushed into SXY0..SXY2, and SZ0 keeps the old SZ3](img/rtpt-fifo-push.svg)
 
 All three screen points are in the FIFO in order, and `gte_stsxy3c(p)` writes `SXY0..SXY2` to three consecutive words; `gte_stsz3c(p)` writes `SZ1..SZ3`. `IR1..IR3` and `MAC1..MAC3` describe only the **last** vertex. `FLAG` is the OR over the three.
 
@@ -116,27 +109,17 @@ Three rules decide what the CPU can do while the GTE works:
 2. **Reading a result** (`swc2`, `mfc2`, `cfc2`) or starting another command **waits** until the GTE is done. This is the interlock, and it is the only place a GTE program stalls.
 3. **Register transfers have delays that nothing enforces.** A value read by `mfc2`/`cfc2` reaches the CPU register **one instruction** later (psx-spx), like a `lw`; `gte_stflg` has a `nop` for it. For writes, psx-spx gives `lwc2` a delay of **two instructions** (and itself doubts the details) and gives no figure for `mtc2`/`ctc2`; the SDK's (and Sony's) command macros start with two `nop`s after whatever wrote last. This book's rule is the safe superset: **two instructions between any `lwc2`/`mtc2`/`ctc2` and a command**.
 
-A timeline of one `RTPS` in a loop (g = the GTE is busy):
+A timeline of one `RTPS` in a loop:
 
-```
-CPU:  lwc2 lwc2 nop nop RTPS  swc2 (stalled, waiting for the result) ... swc2
-GTE:                       |ggggggggggggggg|   (15 cycles)
-                                           ^ the first read completes here
-```
+![Timeline of one RTPS: the GTE is busy for 15 cycles while the CPU stalls on the first swc2](img/rtps-timeline.svg)
 
 and eight of them in a row, against three `RTPT`:
 
-```
-8 x RTPS    [ld ld nop nop R wait st st] x 8      8 waits of about 13 cycles, 8 setups
-3 x RTPT    [ld ld ld ld ld ld nop nop T wait st st st st st st] x 3
-```
+![Eight RTPS groups of load, nop, command, wait, store compared with three RTPT groups](img/rtps-vs-rtpt-batches.svg)
 
 **Independent work in the gap.** Instructions that touch no GTE register (ALU on CPU registers, `lw`/`sw` to RAM, loop control) run while the command works, so they are free up to the length of the wait:
 
-```
-CPU:  RTPS  addu addu addu addu addu  swc2        <- the read finds the result ready: no stall
-GTE:        |gggggggggggggggg|
-```
+![Five addu instructions run in the gap while the GTE works, so the swc2 finds the result ready](img/independent-work-window.svg)
 
 The worked example (section 6) measures this. Past the window, every extra instruction costs its full price, and a **read** of any GTE register (even an unrelated one) also waits, so the instructions after it are no longer hidden. How many instructions fit is a property of the machine that runs them. PCSX-Redux's interpreter charges a flat **2 cycles per instruction** (measured: each ALU instruction past the window adds 2), so the 13 cycles of wait left after the `RTPS` instruction itself hide six instructions and half of a seventh. On hardware an ALU instruction from the instruction cache costs about 1 cycle and a load from main RAM several, so the window holds more ALU work and fewer loads. The shape (flat, then rising) is the same; the numbers in this chapter are the emulator's.
 

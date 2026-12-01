@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350">
+<title>Unaligned word load with lwr and lwl</title>
+<desc>Little-endian bytes 11 22 33 44 | 55 66 77 88 at addresses 0..7; lwr at address 1 loads bytes 1..3 into the low bytes of t0, lwl at address 4 loads byte 4 into the high byte; the result is 0x55443322.</desc>
+<defs><marker id="a-lwl-lwr-unaligned" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="24" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">memory (little-endian):</text>
+<text x="325" y="24" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#0b4f9c">want the word at 1: 22 33 44 55</text>
+<line x1="253" y1="32" x2="447" y2="32" stroke="#0b4f9c" stroke-width="2"/>
+<text x="150" y="66" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">addr:</text>
+<text x="225" y="66" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0</text>
+<rect x="200" y="74" width="50" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="94.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">11</text>
+<text x="275" y="66" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">1</text>
+<rect x="250" y="74" width="50" height="32" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="275" y="94.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">22</text>
+<text x="325" y="66" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">2</text>
+<rect x="300" y="74" width="50" height="32" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="325" y="94.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">33</text>
+<text x="375" y="66" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">3</text>
+<rect x="350" y="74" width="50" height="32" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="375" y="94.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">44</text>
+<text x="425" y="66" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">4</text>
+<rect x="400" y="74" width="50" height="32" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="425" y="94.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">55</text>
+<text x="475" y="66" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">5</text>
+<rect x="450" y="74" width="50" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="475" y="94.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">66</text>
+<text x="525" y="66" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">6</text>
+<rect x="500" y="74" width="50" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="525" y="94.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">77</text>
+<text x="575" y="66" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">7</text>
+<rect x="550" y="74" width="50" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="575" y="94.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">88</text>
+<line x1="400" y1="68" x2="400" y2="112" stroke="#333" stroke-width="3"/>
+<text x="150" y="197" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">$t0:</text>
+<rect x="200" y="176" width="50" height="32" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="225" y="196.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">22</text>
+<line x1="275" y1="108" x2="225" y2="173" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-lwl-lwr-unaligned)"/>
+<text x="225" y="226" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="11" fill="#555">0 (low)</text>
+<rect x="250" y="176" width="50" height="32" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="275" y="196.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">33</text>
+<line x1="325" y1="108" x2="275" y2="173" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-lwl-lwr-unaligned)"/>
+<text x="275" y="226" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="11" fill="#555">1</text>
+<rect x="300" y="176" width="50" height="32" fill="#dbe8f8" stroke="#333" stroke-width="1.5"/>
+<text x="325" y="196.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">44</text>
+<line x1="375" y1="108" x2="325" y2="173" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-lwl-lwr-unaligned)"/>
+<text x="325" y="226" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="11" fill="#555">2</text>
+<rect x="350" y="176" width="50" height="32" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="375" y="196.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">55</text>
+<line x1="425" y1="108" x2="375" y2="173" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-lwl-lwr-unaligned)"/>
+<text x="375" y="226" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="11" fill="#555">3 (high)</text>
+<text x="150" y="226" text-anchor="end" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="11" fill="#555">byte:</text>
+<text x="420" y="197" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">$t0 after both:  0x55443322</text>
+<text x="20" y="262" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#0b4f9c">lwr $t0, 1(base)     takes bytes from addr 1 to the END of its aligned word  (22 33 44)</text>
+<text x="20" y="280" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#0b4f9c">                     -&gt; into the LOW bytes of $t0; the top byte of $t0 is left alone</text>
+<text x="20" y="304" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#7a5a00">lwl $t0, 4(base)     takes bytes from the START of its aligned word up to addr 4  (55)</text>
+<text x="20" y="322" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#7a5a00">                     -&gt; into the HIGH bytes of $t0; the low bytes are left alone</text>
+</svg>

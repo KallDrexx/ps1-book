@@ -49,26 +49,13 @@ Sony's own libraries (`libgpu`, `libgte`, `libcd`, ...) were written to be calle
 
 ### 5.3 The software layers
 
-```
-  your game        main.c  expand.c  rgb555.s
-      |
-  SDK libraries    libpsxgpu  libpsxapi  libpsxetc  libc ...
-      |            (psxgpu.h, ...)   hide ports, DMA, IRQs
-  BIOS (ROM)       kernel, interrupt handling, A0/B0/C0 functions
-      |
-  hardware         GPU  GTE  DMA  CD  pads  SPU
-```
+![Software layers: your game, SDK libraries, BIOS, hardware](img/software-layers.svg)
 
 You have been at the bottom: your assembly wrote the GP0/GP1 ports directly. From now on you mostly stay at the top, and each SDK call is code someone wrote the way you did in Part III. `DrawSync(0)` replaces the GPU wait you polled by hand; `VSync(0)` replaces Chapter 17's VBlank loop.
 
 ### 5.4 From source to PSX-EXE
 
-```
- main.c     --gcc-->  main.c.obj     --+
- expand.c   --gcc-->  expand.c.obj   --+--> ld  --> game.elf --elf2x--> game.exe
- rgb555.s   --gas-->  rgb555.s.obj   --+     ^
-                                              |  exe.ld (layout) + libpsxgpu.a, libc.a ...
-```
+![Build pipeline from main.c, expand.c and rgb555.s through ld to game.elf and game.exe](img/build-pipeline.svg)
 
 | Piece | What it is |
 |---|---|
@@ -84,16 +71,7 @@ The compiler flags the SDK sets (in `lib/libpsn00b/cmake/libpsn00b.cmake`) resta
 
 Chapter 5's header said "start at this address". Here that address is not `main` but `_start`, the SDK's startup code (traditionally called **crt0**, "C runtime zero"). The loader copies `game.exe` into RAM and jumps to the header's PC:
 
-```
-game.exe loaded at 0x80010000, jump to _start
-   |
-   +- set $gp                (so $gp-relative addressing works)
-   +- zero .bss              (C promises globals start as 0)
-   +- InitHeap               (memory for malloc)
-   +- run static constructors
-   +- call main(argc, argv)  <- your code
-   +- run destructors, return
-```
+![Startup sequence of game.exe: set $gp, zero .bss, InitHeap, constructors, main, destructors](img/startup-sequence.svg)
 
 To read it yourself, run `mipsel-none-elf-objdump -d build/game.elf` and find `<_start>` (it sets `$gp`) and `<_start_inner>` (the rest). In an assembly program you wrote each of those steps, or skipped it. Do not assume `main` sits at `0x80010000` either: in the solution's ELF the function there is `stop_here` (the first one in `main.c`), `main` follows at `0x80010008`, and `_start` lies further up, after the SDK code.
 
@@ -169,13 +147,7 @@ This chapter's `.s` files all use `.set noreorder`, so everything you learned ab
 
 ### 5.9 The call boundary
 
-```
-     C (main.c)                                 assembly (rgb555.s)
- bgr = rgb888_to_bgr555(rgb);  -- a0 = rgb, jal ------> rgb888_to_bgr555:
-                                                          ... uses t0, t1 ...
-                               <---- v0 = result ------   jr $ra
-                                        (delay slot fills v0)
-```
+![C calling an assembly function: a0 = rgb via jal, result returned in v0 via jr $ra](img/call-convention.svg)
 
 Both sides follow Chapter 10; nothing is new:
 

@@ -55,14 +55,7 @@ Pads and memory cards share one serial port, **SIO0**. The console is the master
 
 A poll of a digital pad, at the level you need:
 
-```
-console sends:   01h    42h    00h      00h       00h
-                 (ctrl) (poll) (idle)   (idle)    (idle)
-pad answers:     --     41h    5Ah      btn_lo    btn_hi
-                        |      |        '- 16 button bits (5.4)
-                        |      '- "data follows" marker
-                        '- type 4, 1 word of data: a digital pad
-```
+![Bytes exchanged between console and pad during a poll](img/pad-poll-exchange.svg)
 
 You never write this. The BIOS driver does it once per VBlank (60 times a second on NTSC) and stores the answer in your buffer, without the `5Ah` marker:
 

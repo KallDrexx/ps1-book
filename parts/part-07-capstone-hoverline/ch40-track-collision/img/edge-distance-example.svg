@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380">
+<title>Signed distance of a point from an edge</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="aed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker>
+<marker id="aed2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#555"/></marker></defs>
+<path d="M80 60H470" stroke="#0b4f9c" stroke-width="2.5" fill="none" marker-end="url(#aed)"/>
+<path d="M80 60V120" stroke="#0b4f9c" stroke-width="2" fill="none" marker-end="url(#aed)"/>
+<g fill="#fff3cd" stroke="#333" stroke-width="1.5"><circle cx="80" cy="60" r="5" fill="#fff"/><circle cx="480" cy="60" r="5" fill="#fff"/><circle cx="200" cy="76" r="5"/><circle cx="280" cy="340" r="5"/></g>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">
+<text x="72" y="48" text-anchor="end">a</text><text x="480" y="48" text-anchor="middle">b</text>
+<text x="212" y="96">p  (40 units inside)</text><text x="292" y="344">r</text>
+<text x="90" y="136" fill="#0b4f9c">n = (0, 4096)</text>
+<text x="330" y="52" fill="#0b4f9c" font-size="11">+x</text>
+</g>
+<g xml:space="preserve" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="11" fill="#1a1a1a">
+<text x="510" y="64">a = (0, 0), b = (1000, 0)</text>
+<text x="510" y="84">r = (500, 700), p = (300, 40)</text>
+<text x="510" y="104">e = (1000, 0), len = 1000</text>
+<text x="510" y="134">cross(r - a) = 700,000 &gt; 0:</text>
+<text x="510" y="150">    s = +1</text>
+<text x="510" y="180">cross(p - a) = 1000 * 40</text>
+<text x="510" y="196">            = 40,000</text>
+<text x="510" y="212">    -&gt;   dist = 40</text>
+<text x="510" y="242">n = (0, +1.0): along +z,</text>
+<text x="510" y="258">toward r   (quiz 1)</text>
+</g>
+<text x="20" y="360" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#444">+z points down the page</text>
+</svg>

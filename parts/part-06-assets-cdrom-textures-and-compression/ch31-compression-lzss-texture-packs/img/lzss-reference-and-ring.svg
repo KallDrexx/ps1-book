@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290">
+<title>LZSS reference bytes and the 4096-slot ring</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text xml:space="preserve" x="14" y="36" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">reference b0 b1:</text>
+<text xml:space="preserve" x="190" y="36" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">b0 = pos bits 7..0</text>
+<text xml:space="preserve" x="450" y="36" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">b1 = [ pos bits 11..8 | len - 3 ]</text>
+<text xml:space="preserve" x="190" y="64" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">7</text>
+<text xml:space="preserve" x="390" y="64" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">0</text>
+<rect x="190" y="70" width="200" height="38" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="290.0" y="93.5" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">pos low byte</text>
+<text xml:space="preserve" x="450" y="64" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">7</text>
+<text xml:space="preserve" x="530" y="64" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">4</text>
+<text xml:space="preserve" x="536" y="64" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">3</text>
+<text xml:space="preserve" x="630" y="64" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">0</text>
+<rect x="450" y="70" width="90" height="38" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="495.0" y="93.5" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">pos high</text>
+<rect x="540" y="70" width="90" height="38" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="585.0" y="93.5" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">len-3</text>
+<text xml:space="preserve" x="14" y="160" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">ring (4096 slots):</text>
+<text xml:space="preserve" x="190" y="160" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">0</text>
+<text xml:space="preserve" x="590" y="160" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">4078</text>
+<text xml:space="preserve" x="676" y="160" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">4095</text>
+<rect x="190" y="168" width="400" height="40" fill="#eeeeee" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="390.0" y="192.6" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">zeros at the start</text>
+<rect x="590" y="168" width="86" height="40" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="633.0" y="192.6" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">cursor r</text>
+<text xml:space="preserve" x="190" y="238" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">r starts at 4078, moves up one slot per output byte,</text>
+<text xml:space="preserve" x="190" y="255" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">and wraps from 4095 to 0; each slot holds the newest</text>
+<text xml:space="preserve" x="190" y="272" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12.5" fill="#1a1a1a">byte written there, so the ring is the last 4096 bytes</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260">
+<title>Perspective projection by similar triangles</title><desc>The eye at z = 0, the screen at z = h, point P at (x, z); x' / h = x / z so x' = x * h / z</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<polygon points="50,210 440,210 440,70" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<polygon points="50,210 200,210 200,156.15384615384616" fill="#fff3cd" stroke="#333" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="40" y1="210" x2="500" y2="210" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="200" y1="30" x2="200" y2="210" stroke="#333" stroke-width="2"/>
+<text x="200" y="22" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">screen</text>
+<line x1="50" y1="210" x2="440" y2="70" stroke="#0b4f9c" stroke-width="2"/>
+<circle cx="50" cy="210" r="4" fill="#1a1a1a" stroke="none"/>
+<circle cx="440" cy="70" r="4" fill="#1a1a1a" stroke="none"/>
+<circle cx="200" cy="156.15384615384616" r="4" fill="#0b4f9c" stroke="none"/>
+<text x="42" y="200" text-anchor="end" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">eye</text>
+<text x="450" y="74" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">P (x, z)</text>
+<text x="192" y="178.15384615384616" text-anchor="end" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#0b4f9c" font-weight="bold">x'</text>
+<text x="448" y="150" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a" font-weight="bold">x</text>
+<line x1="440" y1="70" x2="440" y2="210" stroke="#999" stroke-width="1"/>
+<text x="50" y="232" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">0</text>
+<text x="200" y="232" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">h</text>
+<text x="440" y="232" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">z</text>
+<text x="530" y="60" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">two similar triangles,</text>
+<text x="530" y="78" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">same apex (the eye):</text>
+<text x="530" y="110" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">x' / h  =  x / z</text>
+<text x="530" y="136" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">so   x' = x * h / z</text>
+</svg>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500">
+<title>Call chain of factorial(3)</title>
+<desc>main calls factorial(3), which calls factorial(2) and factorial(1); the base case returns v0 = 1 and each caller multiplies and returns. Table gives n, the saved $ra and $sp for each call.</desc>
+<defs><marker id="a-factorial-call-chain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="470" y="22" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">n</text>
+<text x="520" y="22" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">saved $ra</text>
+<text x="670" y="22" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a" font-weight="bold">$sp</text>
+<rect x="20" y="36" width="150" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="95" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">main</text>
+<line x1="95" y1="66" x2="95" y2="106" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-factorial-call-chain)"/>
+<text x="107" y="90" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">jal factorial(3)</text>
+<text x="470" y="90" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">3</text>
+<text x="520" y="90" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">→ main</text>
+<text x="670" y="90" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">S - 24</text>
+<rect x="20" y="106" width="150" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="95" y="125.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">factorial(3)</text>
+<line x1="95" y1="136" x2="95" y2="176" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-factorial-call-chain)"/>
+<text x="107" y="160" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">jal factorial(2)</text>
+<text x="470" y="160" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">2</text>
+<text x="520" y="160" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">→ factorial(3)</text>
+<text x="670" y="160" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">S - 48</text>
+<rect x="20" y="176" width="150" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="95" y="195.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">factorial(2)</text>
+<line x1="95" y1="206" x2="95" y2="246" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-factorial-call-chain)"/>
+<text x="107" y="230" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">jal factorial(1)</text>
+<text x="470" y="230" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">1</text>
+<text x="520" y="230" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">→ factorial(2)</text>
+<text x="670" y="230" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">S - 72</text>
+<rect x="20" y="246" width="150" height="30" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="95" y="265.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">factorial(1)</text>
+<text x="186" y="265" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">base case: v0 = 1, pop frame, return</text>
+<line x1="95" y1="316" x2="95" y2="276" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-factorial-call-chain)"/>
+<rect x="20" y="316" width="150" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="95" y="335.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">factorial(2)</text>
+<text x="186" y="335" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">v0 = 2 * 1 = 2, pop, return</text>
+<line x1="95" y1="386" x2="95" y2="346" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-factorial-call-chain)"/>
+<rect x="20" y="386" width="150" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="95" y="405.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">factorial(3)</text>
+<text x="186" y="405" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">v0 = 3 * 2 = 6, pop, return</text>
+<line x1="95" y1="456" x2="95" y2="416" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-factorial-call-chain)"/>
+<rect x="20" y="456" width="150" height="30" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="95" y="475.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">main</text>
+<text x="186" y="475" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">($sp is back to S)</text>
+</svg>

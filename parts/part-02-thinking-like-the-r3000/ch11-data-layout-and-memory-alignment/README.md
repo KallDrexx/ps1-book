@@ -33,13 +33,7 @@ After this chapter you can:
 | halfword | 2 | a multiple of 2 | `lh` `lhu` `sh` |
 | word | 4 | a multiple of 4 | `lw` `sw` |
 
-```
- address (low hex digit)   0 1 2 3 4 5 6 7 8 9 A B
- bytes                     | | | | | | | | | | | |
- halfwords (OK)            [ ][ ][ ][ ][ ][ ]
- words (OK)                [      ][      ][
- word at 2 (NOT OK)            [      ]          <- straddles two aligned words
-```
+![Bytes 0 to B with aligned halfwords and words marked; a word at address 2 straddles two aligned words and is not allowed.](img/alignment-grid.svg)
 
 The memory bus fetches whole aligned words. A word at address 2 would need two fetches, and the R3000 has no hardware to do that. It raises an exception instead.
 
@@ -71,36 +65,17 @@ The trap: **`.halfword` and `.word` do not align themselves.** After a `.byte`, 
 
 Sony's `libgte` and PSn00bSDK's `psxgte.h` both define the vertex the GTE likes best:
 
-```
- SVECTOR  (8 bytes)                    typedef struct { short vx, vy, vz, pad; } SVECTOR;
-
-   offset:   +0       +2       +4       +6
-           +--------+--------+--------+--------+
-           |   vx   |   vy   |   vz   |  pad   |
-           +--------+--------+--------+--------+
-            16-bit signed each; pad is unused
-```
+![SVECTOR is 8 bytes: 16-bit signed vx, vy, vz at offsets 0, 2, 4 and an unused pad at 6.](img/svector-layout.svg)
 
 Three shorts need only 6 bytes. The `pad` makes the size **8**, so that an array of them keeps *every* element on an 8-byte boundary (and the GTE can load a whole vertex as two words). The same rule applies in C: a struct's alignment is that of its most strictly aligned member, and the compiler pads between and after fields to maintain it.
 
-```
- struct { char a; int b; short c; }       a = +0, pad +1..+3, b = +4, c = +8, pad +10..+11  -> size 12
- reordered { int b; short c; char a; }    b = +0, c = +4, a = +6, pad +7                    -> size 8
-```
+![A struct of char, int, short takes 12 bytes with padding; reordered as int, short, char it takes 8.](img/struct-padding.svg)
 
 Ordering fields largest first usually wastes the least space.
 
 ### 5.5 Arrays of structs
 
-```
- address of table[i].field  =  base + i * size + offset(field)
-
- vertices (8-aligned):    +0       +8       +16      ...
-                       [SVECTOR0][SVECTOR1][SVECTOR2] ...
-                        x y z p   x y z p   x y z p
-
- vertex 3, vz:   base + 3*8 + 4 = base + 28
-```
+![An array of 8-byte SVECTORs: table[i].field is at base + i * size + offset, so vertex 3 vz is at base + 28.](img/table-indexing.svg)
 
 In a loop you rarely compute that product: step a pointer by the struct size (`addiu $a0, $a0, 8`) and keep the field offsets in the load and store instructions (`lh $t0, 4($a0)`). Because the base is 8-aligned and the size is 8, every element and every field stays naturally aligned.
 
@@ -113,17 +88,7 @@ In a loop you rarely compute that product: step a pointer by the struct size (`a
 
 Sometimes the data is simply not aligned: a packed array of 6-byte records, a byte stream from a file. MIPS provides four instructions that handle one word at *any* address, in two halves. They never raise an address error.
 
-```
- memory (little-endian):  addr:  0   1   2   3 | 4   5   6   7
-                                11  22  33  44 | 55  66  77  88       want the word at 1: 22 33 44 55
-
- lwr $t0, 1(base)     takes bytes from addr 1 to the END of its aligned word  (22 33 44)
-                      -> into the LOW bytes of $t0; the top byte of $t0 is left alone
- lwl $t0, 4(base)     takes bytes from the START of its aligned word up to addr 4  (55)
-                      -> into the HIGH bytes of $t0; the low bytes are left alone
-
- $t0 after both:  0x55443322
-```
+![lwr at address 1 loads bytes 22 33 44 into the low bytes of $t0 and lwl at address 4 loads 55 into the high byte, giving 0x55443322.](img/lwl-lwr-unaligned.svg)
 
 The recipe on this little-endian CPU, for a word at address `A`:
 
@@ -159,11 +124,7 @@ All four are leaf routines: use `$t`, `$a`, `$v` registers only.
 | `vt_pack` | `$a0` = table, `$a1` = count, `$a2` = dst | write x, y, z of each vertex as 6 little-endian bytes, no pad. `dst` may have **any alignment**. `$v0` = bytes written (`6 * count`). Touch nothing else. |
 | `vt_unpack` | `$a0` = packed data, `$a1` = count, `$a2` = table | the reverse. `$a0` may have **any alignment**; `$a2` is a word-aligned table. Rebuilt `pad` = 0. |
 
-```
- packed format (per vertex, 6 bytes):
-   +0     +1     +2     +3     +4     +5
- [x lo ][x hi ][y lo ][y hi ][z lo ][z hi ]      vertex i starts at packed + 6*i
-```
+![Packed vertex format: six bytes x lo, x hi, y lo, y hi, z lo, z hi; vertex i starts at packed + 6*i.](img/packed-vertex-bytes.svg)
 
 ### 7.2 Your steps
 

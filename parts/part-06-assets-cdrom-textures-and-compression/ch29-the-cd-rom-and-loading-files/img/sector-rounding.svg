@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 130">
+<title>Sector rounding: a 5000-byte file needs three sectors</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text xml:space="preserve" x="14" y="24" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">file.size = 5000     sectors = ceil(5000 / 2048) = 3     buffer = 6144 bytes</text>
+<rect x="14" y="60" width="200" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="114.0" y="86" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">2048</text>
+<text xml:space="preserve" x="114.0" y="52" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">sector 0</text>
+<rect x="218" y="60" width="200" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="318.0" y="86" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">2048</text>
+<text xml:space="preserve" x="318.0" y="52" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">sector 1</text>
+<rect x="422" y="60" width="88" height="44" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text xml:space="preserve" x="466.0" y="86" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">904 file bytes</text>
+<text xml:space="preserve" x="422" y="52" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">sector 2</text>
+<rect x="510" y="60" width="112" height="44" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text xml:space="preserve" x="566.0" y="86" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">1144 padding</text>
+<text xml:space="preserve" x="522" y="52" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a"></text>
+</svg>

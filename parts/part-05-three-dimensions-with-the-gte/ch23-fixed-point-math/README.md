@@ -44,13 +44,7 @@ If you write `float c = a * b;` GCC still compiles it, using **soft-float**: eve
 
 (`sf` is single float, `df` is double.) It works, and it is slow, because the call does by hand what an FPU does in silicon. A 32-bit IEEE float looks like this:
 
-```
- 31 30      23 22                      0
-+--+----------+-------------------------+
-| s| exponent |        mantissa         |      value = (-1)^s * 1.mantissa * 2^(exponent - 127)
-+--+----------+-------------------------+
-  1     8                23 bits
-```
+![IEEE 754 single-precision float layout](img/float32-layout.svg)
 
 To add two floats, software must unpack both, compare exponents, shift one mantissa to align, add, **normalize** (shift until the leading 1 is in place), round, check for overflow, NaN and infinity, and pack the result. A multiply is similar. That is what each `__addsf3`/`__mulsf3` call does, hundreds of times per frame if you use floats for vertices.
 
@@ -62,15 +56,7 @@ Measured in this chapter's benchmark, one loop iteration with one float multiply
 
 A **fixed-point number** is an integer whose bits are read as if there were a binary point somewhere inside them. **Q notation** names the split: `m.n` means `m` integer bits and `n` fraction bits (sign included in `m`). The stored integer is `value * 2^n`:
 
-```
-4.12 in a 16-bit register (the GTE's vectors and matrices):
-
-   15        12 11                    0
-  +------------+------------------------+
-  | s  i  i  i | f f f f f f f f f f f f |      raw = value * 4096
-  +------------+------------------------+      1.0 = 0x1000 = 4096,  0.5 = 2048,  -1.0 = -4096
-   4 int bits       12 fraction bits
-```
+![4.12 fixed-point layout in a 16-bit register](img/fixed-4-12-layout.svg)
 
 This book uses two formats:
 
@@ -113,12 +99,7 @@ Plain `+` and `-`. The only danger is overflow, which wraps silently. Multiplyin
 
 If `a` and `b` are both scaled by 4096, their product is scaled by 4096 * 4096. One factor of 4096 must go:
 
-```
-   a (20.12)      x   b (20.12)     =   a*b (40.24 in 64 bits)
-   |<-20->|<-12->|    |<-20->|<-12->|    |<------ 40 ------>|<------ 24 ------>|
-                                                              shift right 12
-                                         result keeps 12 fraction bits  ->  20.12
-```
+![Multiplying two 20.12 values gives a 40.24 product; shifting right 12 returns 20.12](img/fixed-multiply-widths.svg)
 
 The product of two 32-bit values needs up to **64 bits**. The R3000's `mult` produces exactly that, in HI:LO (Chapter 12). The pitfall is in C:
 

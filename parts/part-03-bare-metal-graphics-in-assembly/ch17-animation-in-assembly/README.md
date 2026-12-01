@@ -63,18 +63,7 @@ Without the acknowledge, bit 0 stays set and every later wait returns at once: t
 
 Show buffer A while drawing into buffer B; swap at VBlank. Both fit in VRAM:
 
-```
- VRAM (1024 x 512 pixels)
-        0                 320                    1024
-      0 +------------------+---------------------+
-        | buffer 0         |                     |
-        | (0,0)-(319,239)  |       free          |
-    240 +------------------+                     |
-        | buffer 1         |                     |
-        | (0,240)-(319,479)|                     |
-    480 +------------------+                     |
-    512 +----------------------------------------+
-```
+![VRAM with buffer 0 at (0,0) and buffer 1 at (0,240), each 320x240, and free space beside and below.](img/vram-double-buffer-layout.svg)
 
 Two GPU settings select a buffer. Both are needed:
 
@@ -89,40 +78,13 @@ With the offset set to `(0, by)`, where `by` is the buffer's first VRAM line (0 
 
 ### 5.4 The swap timeline
 
-```
- time ->        frame k                    frame k+1                  frame k+2
- VBlank            |                          |                          |
- shown:    [ buffer 0 ........................ ][ buffer 1 ............... ][ buffer 0 ...
- drawing:          [ draw buf 1 ][ wait ] flip [ draw buf 0 ][ wait ] flip [ draw buf 1 ...
-                                    ^                            ^
-                       GP1(05h) = (0,240)            GP1(05h) = (0,0)
-```
+![Timeline over three frames: the display alternates buffer 0 and buffer 1 while the program draws the other buffer, waits, then flips with GP1(05h).](img/flip-timeline.svg)
 
 Draw, then wait for VBlank, then flip. The flip must come **after** the GPU has finished drawing, so wait for GPUSTAT bit 26 (Chapter 13) before writing GP1 `05h`. Write `05h` exactly **once** per frame: an extra flip can show a buffer that is still being drawn.
 
 ### 5.5 The frame loop
 
-```
-        +---------------------------------------------+
-        |                                             |
-        v                                             |
-   frame: update gem state (move, bounce)             |
-        |                                             |
-        v                                             |
-   select back buffer: E3/E4/E5 = (0, by)             |
-        |                                             |
-        v                                             |
-   clear back buffer; draw gem; draw bar              |
-        |                                             |
-        v                                             |
-   wait for VBlank (poll + acknowledge)               |
-        |                                             |
-        v                                             |
-   wait for GPU idle; GP1(05h) = (0, by)              |
-        |                                             |
-        v                                             |
-   buf ^= 1;  frame += 1  -------------------------->+
-```
+![Frame loop: update gem state, select back buffer, clear and draw, wait for VBlank, wait for GPU idle and flip, toggle buffer, repeat.](img/frame-loop-flowchart.svg)
 
 `by = buf * 240`. Compute it with shifts: `(buf << 8) - (buf << 4)`.
 

@@ -27,20 +27,7 @@ After this chapter you can:
 
 ### 5.1 What is shipped
 
-```
-   sources (C, CMake, iso.xml, system.cnf, NOTICES.TXT, RELEASE.md)
-        |                                            tools/assets/*.py   (the generators)
-        |  cmake -DHOVERLINE_RELEASE=ON                       |
-        v                                                     v
-     game.exe  ----------------------------->  mkpsxiso (the PINNED one) <----  assets/*.TIM .TPK .SHP .TRK .VAG  MUSIC.WAV
-        |                                            |
-        |                                            v
-   game.elf (symbols)              hoverline.bin + hoverline.cue
-        |                                            |
-        +-------------------+------------------------+
-                            v
-   release/   hoverline.bin   hoverline.cue   hoverline.elf   MANIFEST.txt   SHA256SUMS   NOTICES.TXT   RELEASE.md
-```
+![Build pipeline: sources are built by cmake with HOVERLINE_RELEASE=ON into game.exe and game.elf; game.exe and the generated assets go into the pinned mkpsxiso, which writes hoverline.bin and hoverline.cue; the release folder holds the bin, cue, elf, MANIFEST.txt, SHA256SUMS, NOTICES.TXT and RELEASE.md](img/release-pipeline.svg)
 
 The **disc** (`.bin` + `.cue`) is the product. The **ELF** is not on the disc; it is the key to a crash address (`mipsel-none-elf-addr2line`) in a bug report about *this* build, so it travels with the release. `MANIFEST.txt` lists what is **on the disc** (hash, size, path); `SHA256SUMS` lists what is **in the folder**, in the format `sha256sum -c` reads, so a downloader can check the pair. `NOTICES.TXT` is also on the disc (5.6), and `RELEASE.md` is the page a person reads first (5.7).
 
@@ -48,13 +35,7 @@ The **disc** (`.bin` + `.cue`) is the product. The **ELF** is not on the disc; i
 
 A `.bin` is a list of raw sectors, 2352 bytes each. A data sector of this game is **MODE 2 Form 1**:
 
-```
- 0        12   16        24                      2072   2076                 2352
- +---------+----+---------+-----------------------+------+--------------------+
- |  sync   | hdr| subhdr  |   2048 bytes of data  | EDC  |        ECC         |
- +---------+----+---------+-----------------------+------+--------------------+
-   00 FF*10 00   mm ss ff 02  (file/channel/submode/coding, twice)        error detection / correction
-```
+![Layout of a 2352-byte MODE 2 Form 1 sector: 12 bytes of sync (00 FF*10 00), 4 of header (mm ss ff 02), 8 of subheader, 2048 bytes of data, then EDC and ECC for error detection and correction](img/mode2-form1-sector.svg)
 
 Everything the file system says lives in the 2048-byte part. The layout of this image, from `example/isoinfo.py release/hoverline.cue`:
 

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 115">
+<title>ADPCM block</title>
+<desc>16-byte block: filter/shift byte, flags byte, 14 sample bytes</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="40" y="24" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">byte 0</text>
+<text x="190" y="24" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">byte 1</text>
+<text x="330" y="24" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">bytes 2..15</text>
+<rect x="40" y="34" width="60" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="100" y="34" width="60" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="70" y="61" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">filt</text>
+<text x="130" y="61" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">shft</text>
+<text x="70" y="98" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">hi</text>
+<text x="130" y="98" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">lo</text>
+<rect x="190" y="34" width="110" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="245" y="61" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">flags</text>
+<rect x="330" y="34" width="390" height="44" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="525" y="52" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">14 bytes = 28 four-bit samples</text>
+<text x="525" y="69" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">byte n: low nibble = sample 2n, high = 2n+1</text>
+</svg>

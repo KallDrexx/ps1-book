@@ -45,15 +45,7 @@ Three lessons. The window gives back more than half the frame. Work is roughly p
 
 The sections form a **loop**. Section `i` links to `next` (forward) and `prev` (back); the last section's `next` is 0.
 
-```
- the ring (112 sections), drawn as a strip that wraps; s = ship_section = 2:
-
-   ... 108 109 | 110 111   0   1  [2]   3   4  ...  26 | 27  28 ...
-               |<--- 4 behind --->| s |<-- 24 ahead -->|
-                        ^ next(111) = 0: the lap boundary
-
- drawn: 110, 111, 0, 1, 2, ..., 26  (29 sections)
-```
+![The ring of 112 sections drawn as a wrapping strip: with the ship in section 2 the window is 4 sections behind (110, 111, 0, 1), section 2 itself and 24 ahead (3 to 26), 29 sections in all; next(111) = 0 is the lap boundary](img/ring-window.svg)
 
 The window drawn for section `s` is
 

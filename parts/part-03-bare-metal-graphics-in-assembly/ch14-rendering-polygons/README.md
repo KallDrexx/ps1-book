@@ -50,28 +50,13 @@ The four commands of this chapter:
 
 The color word is `cc BBGGRR` as in Chapter 13: command on top, blue in the next byte, red lowest.
 
-```
-Flat triangle 20h     Flat quad 28h        Gouraud triangle 30h   Gouraud quad 38h
- 1  20 BB GG RR        1  28 BB GG RR       1  30 BB GG RR  (c1)    1  38 BB GG RR  (c1)
- 2  y1 | x1            2  y1 | x1           2  y1 | x1             2  y1 | x1
- 3  y2 | x2            3  y2 | x2           3  00 BB GG RR  (c2)    3  00 BB GG RR  (c2)
- 4  y3 | x3            4  y3 | x3           4  y2 | x2             4  y2 | x2
-                       5  y4 | x4           5  00 BB GG RR  (c3)    5  00 BB GG RR  (c3)
-                                            6  y3 | x3             6  y3 | x3
-                                                                    7  00 BB GG RR  (c4)
-                                                                    8  y4 | x4
-```
+![Word layouts of the flat triangle, flat quad, Gouraud triangle and Gouraud quad GP0 packets.](img/polygon-packet-layouts.svg)
 
 Only the **first** color word carries the command byte. The other color words have `00` on top.
 
 ### 5.3 The vertex word
 
-```
- 31          16 15           0
-+--------------+--------------+
-|   y (signed) |   x (signed) |      word = (y << 16) | (x & 0xFFFF)
-+--------------+--------------+
-```
+![A vertex word: y (signed) in bits 31..16 and x (signed) in bits 15..0.](img/packed-vertex-word.svg)
 
 Each coordinate is a **signed 11-bit** number, -1024 to 1023: the GPU uses the low 11 bits and sign-extends them. A negative `x` in a register has its upper bits set, so it must be **masked** to 16 bits before it is OR-ed with `y << 16`, or it destroys `y`.
 
@@ -81,14 +66,7 @@ The **drawing offset** (`E5h`, Chapter 13) is added to every vertex. With an off
 
 A quad is two triangles. The vertices are sent in **Z order**, not around the outline:
 
-```
-   v1 ----------- v2          triangle A = v1 v2 v3
-    |          .  |           triangle B = v2 v3 v4
-    |       .     |
-    |    .        |           The shared edge is the diagonal v2-v3.
-    | .           |
-   v3 ----------- v4
-```
+![A quad split along the diagonal v2-v3 into triangle A (v1 v2 v3) and triangle B (v2 v3 v4).](img/quad-split.svg)
 
 If you send the corners in outline order (top-left, top-right, bottom-right, bottom-left), the two triangles overlap and a quarter of the rectangle stays empty: a notch instead of a rectangle.
 
@@ -98,14 +76,7 @@ If you send the corners in outline order (top-left, top-right, bottom-right, bot
 
 Each vertex has a color. For a pixel inside the triangle, the GPU takes a weighted mix of the three colors, with the weights set by how close the pixel is to each vertex (barycentric weights, which add up to 1):
 
-```
-            c1 = red
-              /\            pixel color = w1*c1 + w2*c2 + w3*c3
-             /  \                          (w1 + w2 + w3 = 1)
-            / .  \          near v1: w1 ~ 1  -> almost pure red
-           /  p   \         center:  w = 1/3 each -> the average
-     c3   /________\  c2    on an edge: the opposite vertex has weight 0
-```
+![Barycentric weights in a Gouraud triangle: color is w1*c1 + w2*c2 + w3*c3 with the weights summing to 1.](img/barycentric-colors.svg)
 
 The mix is linear along every line through the triangle. In a **quad** each of the two triangles interpolates **its own three** colors, so a Gouraud quad can show a faint seam along the diagonal v2-v3, where the two triangles' gradients meet. The colors at the four corners are exact.
 
@@ -153,21 +124,7 @@ Work in `starter/main.s`. `gpu_init`, `gpu_clear` and `gpu_wait` are given (Chap
 
 ### 7.1 The composition
 
-```
- (0,0)                                      x ->                     (319,0)
-   +------------------------------+---------------------------------+
-   |        v1                    |   v1 --------------- v2         |
-   |       /  \     flat          |    |     flat quad     |        |
-   |      /    \    triangle      |   v3 --------------- v4         |
-   |    v3------v2                |                                 |
-   |------------------------------+---------------------------------|
-   |        v1  red               |  v1 red ---------- v2 yellow    |
-   |       /  \     Gouraud       |   |    Gouraud quad    |        |
-   |      /    \    triangle      |  v3 blue --------- v4 white     |
-   | v3 blue---v2 green           |                                 |
-   +------------------------------+---------------------------------+
-                                                              (319,239)
-```
+![The test scene on the 320x240 screen: flat triangle and flat quad above, Gouraud triangle and Gouraud quad below.](img/test-scene-layout.svg)
 
 The `origin` table holds the drawing offset, (160, 120). All vertices below are **relative to the origin** (they go into the packet unchanged; the GPU adds the offset). Colors are `0x00RRGGBB`.
 

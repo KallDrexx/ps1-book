@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150">
+<title>Single versus double buffering</title><desc>Single buffer: scan-out and GPU drawing share VRAM (0,0). Double buffer: scan-out shows buffer A while the GPU draws into hidden buffer B.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<text x="10" y="22" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">single buffer</text>
+<rect x="10" y="40" width="90" height="30" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="55" y="60" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">scan-out</text>
+<line x1="100" y1="55" x2="135" y2="55" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="147" y="60" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">shows VRAM (0,0)</text>
+<rect x="10" y="80" width="90" height="30" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="55" y="100" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">GPU draws</text>
+<line x1="100" y1="95" x2="135" y2="95" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="147" y="100" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">into VRAM (0,0)</text>
+<rect x="10" y="122" width="350" height="26" rx="3" fill="#fde2e2" stroke="#333" stroke-width="1.2"/>
+<text x="185" y="140" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">"clear, then draw" is visible</text>
+<text x="395" y="22" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="14" fill="#1a1a1a" font-weight="bold">double buffer</text>
+<rect x="395" y="40" width="90" height="30" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="440" y="60" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">scan-out</text>
+<line x1="485" y1="55" x2="520" y2="55" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="532" y="60" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">shows buffer A</text>
+<rect x="395" y="80" width="90" height="30" rx="3" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="440" y="100" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">GPU draws</text>
+<line x1="485" y1="95" x2="520" y2="95" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="532" y="100" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">into buffer B (hidden)</text>
+<rect x="395" y="122" width="350" height="26" rx="3" fill="#fff3cd" stroke="#333" stroke-width="1.2"/>
+<text x="570" y="140" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">A finished frame is all you ever see</text>
+<line x1="378" y1="10" x2="378" y2="145" stroke="#999" stroke-width="1.5" stroke-dasharray="5 4"/>
+</svg>

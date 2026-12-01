@@ -54,23 +54,7 @@ None from this book. You should be comfortable at a shell prompt: changing direc
 
 ### 5.1 The hardware at a glance
 
-```
- +------------------------+     +--------------------------+
- | CPU: R3000A core       |<--->| GTE (coprocessor 2)      |
- | 33.8688 MHz            |     | fixed-point 3D math      |
- | 4 KB I-cache           |     +--------------------------+
- | 1 KB scratchpad        |
- +-----------+------------+
-             |  main bus (memory and memory-mapped I/O)
- +------+----+---+-------+-------+-------+--------+---------+
- |      |        |       |       |       |        |         |
- RAM    BIOS     DMA     GPU     MDEC    SPU      CD-ROM    pads,
- 2 MB   ROM      7 ch.    |      video    |       2x drive  memory
-        512 KB            |      decode   |                 cards
-                       VRAM 1 MB       sound RAM 512 KB
-                          |
-                       TV out
-```
+![Block diagram: CPU with GTE, main bus to RAM, BIOS, DMA, GPU (with VRAM and TV out), MDEC, SPU (with sound RAM), CD-ROM, pads and memory cards](img/ps1-system-block-diagram.svg)
 
 Read this table once now, and come back to it when a later chapter introduces a chip.
 
@@ -115,16 +99,7 @@ Your PC has an x86-64 (or ARM) processor. It cannot execute MIPS instructions, a
 
 Here is the pipeline for every assembly chapter in Parts I to III:
 
-```
- host (your PC)                                             target
- +-----------+   make    +--------------+   load + run  +-------------------+
- | main.s    | --------> | build/       | ------------> | PCSX-Redux        |
- | color.txt |  (armips) | main.ps-exe  |               | (an emulated PS1) |
- +-----------+           | main.sym     |               +-------------------+
-                         +--------------+                   ^
-                                                            | verify.sh drives the
-                                                            | same emulator headless
-```
+![Host to target flow: main.s and color.txt, built by armips into main.ps-exe and main.sym, loaded and run in PCSX-Redux; verify.sh drives the same emulator headless](img/host-target-flow.svg)
 
 There are three pieces, each with one job.
 

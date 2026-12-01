@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230">
+<title>Natural alignment of bytes, halfwords and words</title>
+<desc>Twelve bytes at addresses 0 to B; halfwords start at even addresses, words at multiples of four; a word at address 2 straddles two aligned words.</desc>
+<defs><marker id="a-alignment-grid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="34" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">address (low hex digit)</text>
+<text x="20" y="65" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">bytes</text>
+<text x="20" y="111" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">halfwords (OK)</text>
+<text x="20" y="155" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">words (OK)</text>
+<text x="20" y="199" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">word at 2 (NOT OK)</text>
+<text x="221" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">0</text>
+<text x="263" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">1</text>
+<text x="305" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">2</text>
+<text x="347" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">3</text>
+<text x="389" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">4</text>
+<text x="431" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">5</text>
+<text x="473" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">6</text>
+<text x="515" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">7</text>
+<text x="557" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">8</text>
+<text x="599" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">9</text>
+<text x="641" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">A</text>
+<text x="683" y="34" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a">B</text>
+<rect x="200" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="242" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="284" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="326" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="368" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="410" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="452" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="494" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="536" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="578" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="620" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="662" y="44" width="42" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="200" y="90" width="84" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="284" y="90" width="84" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="368" y="90" width="84" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="452" y="90" width="84" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="536" y="90" width="84" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="620" y="90" width="84" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="200" y="134" width="168" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="368" y="134" width="168" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="536" y="134" width="168" height="32" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<rect x="284" y="178" width="168" height="32" fill="#fbe3e3" stroke="#b02a2a" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="466" y="199" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#b02a2a">straddles two aligned words</text>
+</svg>

@@ -30,20 +30,7 @@ After this chapter you can:
 
 VRAM is 1024 **units** wide and 512 **lines** tall. A unit is one 16-bit word, so VRAM is exactly 1 MiB (524,288 units). The GPU draws into it, scans the display out of it and reads textures from it. All of that shares one address space, and nothing stops two uses from overlapping.
 
-```
-        x ->  0         320                                           1023
-  y=0         +----------+------------------------------------------------+
-              | frame-   |                                                |
-              | buffer 0 |             columns 320..1023                  |
-              | 320x240  |             free for textures and CLUTs        |
-  y=240       +----------+              (rows 0..479)                     |
-              | frame-   |                                                |
-              | buffer 1 |                                                |
-              | 320x240  |                                                |
-  y=480       +----------+------------------------------------------------+
-              |  rows 480..511: 32 lines, free (CLUTs live here)          |
-  y=511       +-----------------------------------------------------------+
-```
+![VRAM map, 1024 by 512: framebuffer 0 at rows 0 to 239 and framebuffer 1 at rows 240 to 479 in columns 0 to 319, columns 320 to 1023 free for textures and CLUTs, rows 480 to 511 free (CLUTs live here)](img/vram-layout.svg)
 
 The two buffers are the project's `psxe` display: draw buffer 0 at (0,0) and 1 at (0,240), 320 x 240 each. Everything the GPU draws lands in one of them, so a texture there is gone after the next frame's clear.
 
@@ -137,15 +124,7 @@ Do not rely on this table in code: the verifier's second disc permutes the ids. 
 
 **Flipping.** `FLIP_H` (bit 4) means *mirrored in U*. The tile in VRAM is untouched; the face's UVs are changed:
 
-```
- a lane face as stored:              with FLIP_H: u -> u_min + u_max - u   (here 63 - u)
-
-   v0 (63,0)---v1 (0,0)                v0 (0,0)----v1 (63,0)
-    |             |                     |             |
-   v2 (63,63)--v3 (0,63)               v2 (0,63)---v3 (63,63)
-
-   same corners, same v: the tile's left and right edges have changed places
-```
+![A lane face as stored has v0 (63,0), v1 (0,0), v2 (63,63), v3 (0,63); with FLIP_H the U values become 63 - u, so v0 (0,0), v1 (63,0), v2 (0,63), v3 (63,63): the tile's left and right edges change places](img/flip-h.svg)
 
 Why `u_min + u_max - u` and not "swap `u0` and `u1`"? On a **lane** quad U runs along `v0 -> v1`, and the two rules agree. On a **wall** quad U runs along `v0 -> v2`: `u0 = u1`, so swapping them changes nothing. The general rule mirrors the face inside its own U range and works for both (Appendix E.10.3 states it). The mirror comes **before** the tile origin is added: `u = u0 + (u_min + u_max - u_local)`. The hazard-stripe tile (id 6) is only ever used flipped, so ignoring `FLIP_H` is visible there; the start line is never flipped, so a mirror applied to every face is visible there (the checker squares swap colors).
 
@@ -155,18 +134,7 @@ Why `u_min + u_max - u` and not "swap `u0` and `u1`"? On a **lane** quad U runs 
 
 A textured quad is a `POLY_FT4`, **40 bytes** (a flat `POLY_F4` is 24):
 
-```
- word 0  tag
- word 1  code 0x2C | r g b          (128, 128, 128: the texel unchanged)
- word 2  x0 y0
- word 3  u0 v0 | CLUT word  << 16   <- the CLUT rides with the FIRST UV pair
- word 4  x1 y1
- word 5  u1 v1 | TPAGE word << 16   <- the tpage rides with the SECOND
- word 6  x2 y2
- word 7  u2 v2 | (padding)
- word 8  x3 y3
- word 9  u3 v3 | (padding)
-```
+![POLY_FT4 packet, ten words: tag, code 0x2C with r g b, then x y and u v pairs for the four corners; the CLUT word rides with the first UV pair and the tpage word with the second](img/poly-ft4-packet.svg)
 
 Color 128 is the neutral value: the GPU multiplies the texel by `color / 128`. The ordering-table slot, the culling and the counters are Chapter 34's, unchanged. Only the packet differs: 560 faces take up to 22,400 bytes (`PRIM_BUF_SIZE` is 32,768 in this chapter's `psxe`), 40,320 with every outline, and a full buffer drops faces exactly as before. A face with `tex = 0xFF` (or an id the program did not load) is drawn as in Chapter 34: a flat quad in the flag color.
 

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 260">
+<title>Cube faces and vertex indices</title><desc>Six faces: face 0 z=-1 0 1 2 3; face 1 z=+1 5 4 7 6; face 2 x=-1 4 0 6 2; face 3 x=+1 1 5 3 7; face 4 y=-1 4 5 0 1; face 5 y=+1 2 3 6 7</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<line x1="80" y1="25" x2="80" y2="145" stroke="#888" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="80" y1="145" x2="200" y2="145" stroke="#888" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="30" y1="195" x2="80" y2="145" stroke="#888" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="30" y1="75" x2="150" y2="75" stroke="#333" stroke-width="1.5"/>
+<line x1="150" y1="75" x2="150" y2="195" stroke="#333" stroke-width="1.5"/>
+<line x1="150" y1="195" x2="30" y2="195" stroke="#333" stroke-width="1.5"/>
+<line x1="30" y1="195" x2="30" y2="75" stroke="#333" stroke-width="1.5"/>
+<line x1="80" y1="25" x2="200" y2="25" stroke="#333" stroke-width="1.5"/>
+<line x1="200" y1="25" x2="200" y2="145" stroke="#333" stroke-width="1.5"/>
+<line x1="30" y1="75" x2="80" y2="25" stroke="#333" stroke-width="1.5"/>
+<line x1="150" y1="75" x2="200" y2="25" stroke="#333" stroke-width="1.5"/>
+<line x1="150" y1="195" x2="200" y2="145" stroke="#333" stroke-width="1.5"/>
+<circle cx="30" cy="75" r="3" fill="#1a1a1a" stroke="none"/>
+<text x="22" y="69" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#0b4f9c" font-weight="bold">0</text>
+<circle cx="150" cy="75" r="3" fill="#1a1a1a" stroke="none"/>
+<text x="160" y="91" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#0b4f9c" font-weight="bold">1</text>
+<circle cx="30" cy="195" r="3" fill="#1a1a1a" stroke="none"/>
+<text x="22" y="211" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#0b4f9c" font-weight="bold">2</text>
+<circle cx="150" cy="195" r="3" fill="#1a1a1a" stroke="none"/>
+<text x="158" y="211" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#0b4f9c" font-weight="bold">3</text>
+<circle cx="80" cy="25" r="3" fill="#1a1a1a" stroke="none"/>
+<text x="72" y="19" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#0b4f9c" font-weight="bold">4</text>
+<circle cx="200" cy="25" r="3" fill="#1a1a1a" stroke="none"/>
+<text x="208" y="19" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#0b4f9c" font-weight="bold">5</text>
+<circle cx="80" cy="145" r="3" fill="#1a1a1a" stroke="none"/>
+<text x="90" y="137" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#0b4f9c" font-weight="bold">6</text>
+<circle cx="200" cy="145" r="3" fill="#1a1a1a" stroke="none"/>
+<text x="208" y="161" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#0b4f9c" font-weight="bold">7</text>
+<text x="290" y="60" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">face 0: z = -1</text>
+<text x="420" y="60" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">0 1 2 3</text>
+<text x="490" y="60" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">(toward the camera at rest)</text>
+<text x="290" y="86" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">face 1: z = +1</text>
+<text x="420" y="86" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">5 4 7 6</text>
+<text x="490" y="86" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">(seen from behind: left and right swap)</text>
+<text x="290" y="112" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">face 2: x = -1</text>
+<text x="420" y="112" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">4 0 6 2</text>
+<text x="490" y="112" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a"></text>
+<text x="290" y="138" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">face 3: x = +1</text>
+<text x="420" y="138" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">1 5 3 7</text>
+<text x="490" y="138" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a"></text>
+<text x="290" y="164" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">face 4: y = -1</text>
+<text x="420" y="164" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">4 5 0 1</text>
+<text x="490" y="164" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">(the top: y is down, so -1 is up)</text>
+<text x="290" y="190" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a">face 5: y = +1</text>
+<text x="420" y="190" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" font-weight="bold">2 3 6 7</text>
+<text x="490" y="190" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">(the bottom)</text>
+</svg>

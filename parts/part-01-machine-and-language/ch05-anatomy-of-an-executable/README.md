@@ -28,15 +28,7 @@ After this chapter you can:
 
 An EXE file is copied into RAM, then the CPU jumps into it. Two address spaces are involved:
 
-```
- file on disk                           RAM (after loading)
- offset 0x000  +----------------+
-               |  header 2 KB   |   (read by the loader, never copied)
- offset 0x800  +----------------+       0x80010000 (load address) +----------------+
-               |  payload       |  -->                           |  payload       |
-               |  code + data   |                                |  code + data   |
-               +----------------+                                +----------------+
-```
+![EXE file on disk (2 KB header, then payload) and RAM after loading (payload at 0x80010000)](img/file-vs-ram.svg)
 
 The header says *which* RAM address receives the payload. This book's default is `0x80010000`, the lowest usable address: the first 64 KB of RAM belong to the BIOS kernel (Chapter 2). Any higher address works as long as the payload still ends inside RAM.
 

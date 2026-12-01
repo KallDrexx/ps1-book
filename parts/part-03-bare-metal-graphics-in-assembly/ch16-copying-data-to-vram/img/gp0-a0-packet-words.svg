@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200">
+<title>GP0 A0h upload packet words</title>
+<desc>Word 1 is 0xA0000000 with the command byte A0h in bits 31..24; word 2 is the destination y|x; word 3 is the size h|w; words 4 onward are pixel data, two 16-bit units per word.</desc>
+<defs><marker id="a-gp0-a0-packet-words" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="88" y="42" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">word 1</text>
+<rect x="100" y="20" width="230" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="215" y="41.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">0xA0000000</text>
+<line x1="354" y1="37" x2="333" y2="37" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-gp0-a0-packet-words)"/>
+<text x="360" y="41" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">command byte A0h in bits 31..24 (the rest is ignored)</text>
+<text x="88" y="76" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">word 2</text>
+<rect x="100" y="54" width="230" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="215" y="75.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">y(31..16) | x(15..0)</text>
+<line x1="354" y1="71" x2="333" y2="71" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-gp0-a0-packet-words)"/>
+<text x="360" y="75" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">destination: top-left unit in VRAM</text>
+<text x="88" y="110" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">word 3</text>
+<rect x="100" y="88" width="230" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="215" y="109.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">h(31..16) | w(15..0)</text>
+<line x1="354" y1="105" x2="333" y2="105" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-gp0-a0-packet-words)"/>
+<text x="360" y="109" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">size in units</text>
+<text x="88" y="157" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">word 4..</text>
+<rect x="100" y="122" width="230" height="60" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="215" y="156.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">pixel data</text>
+<line x1="354" y1="152" x2="333" y2="152" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-gp0-a0-packet-words)"/>
+<text x="360" y="156" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">two units per word: low half = LEFT unit, high half = right</text>
+</svg>

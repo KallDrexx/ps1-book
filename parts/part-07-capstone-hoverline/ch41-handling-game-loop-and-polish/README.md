@@ -27,18 +27,7 @@ After this chapter you can:
 
 ### 5.1 What a tick does now
 
-```
- per tick (RACE; game_update runs it frame_ticks times: 1 to 4)
-
-   ship_update(...)             Chapter 37, with two new lines:
-        |                         step 5  speed = handling_drag(speed, dt)        (5.2)
-        |                         step 6  handling_skid(vel, forward * speed, dt)  (5.3)
-   collide_ship(...)            Chapter 40: walls, ground, boost; ship_section
-        |
-   handling_auto_pitch(...)     this chapter: the nose follows the road under the ship   (5.4)
-        |
-   race_tick(...)               this chapter: clock, progress, laps, wrong way, finish   (5.5, 5.6, 5.9)
-```
+![Per tick in RACE: ship_update with drag and skid steps, then collide_ship, then handling_auto_pitch, then race_tick](img/tick-flow.svg)
 
 The new per-tick quantities follow Chapter 37's rule: a constant is "per NTSC tick" and is multiplied by `dt` (4096 NTSC, 4915 PAL), and every **fraction** is clamped to 4096 (1.0) after that multiplication. The three constants live in `handling_cfg` (`drag` 64, `grip` 1024, `pitch_smooth` 1024), which the verifier patches like every `*_cfg` of this part.
 
@@ -70,16 +59,7 @@ Until now `vel = forward * speed` every tick: the ship went exactly where it poi
    vel   += (target - vel) * g        g = min(fx_mul(grip, dt), 4096)       per axis, in place
 ```
 
-```
-   seen from above, +z up the page, the nose has just turned 30 degrees right
-
-        vel   new vel   target = forward * speed
-         ^      ^      ^
-         |     /     /          one tick later vel has closed a quarter of the gap to target:
-         |   /    /             the ship still travels mostly straight ahead and slides round the corner
-         | /  /
-         +
-```
+![Seen from above with +z up the page: the nose has turned 30 degrees right so the target is forward * speed, and one tick later the new velocity has closed a quarter of the gap from the old velocity to the target](img/skid-vectors.svg)
 
 `grip` 4096 is Chapter 37's ship (`vel` = `target` at once); 1024 closes a quarter of the gap per tick, a *time constant* of `1 / grip` = 4 ticks (67 ms): the slide is visible but short. A lower grip is an ice rink, a higher one rails. **Why clamp?** A fraction above 1 does not close the gap, it jumps over it: the velocity lands on the far side of the target (with `g` = 2.0 exactly as far off as it started, every tick, forever; above 2.0 further each tick), and PAL's `dt` (1.2) pushes any grip above 3414 past 1.0 (quiz 3).
 
@@ -113,12 +93,7 @@ Where is the start line? The ship begins on section `S0` (the START section). **
    a lap is complete when  progress >= (lap + 1) * section_count
 ```
 
-```
-        ring of N sections (N = 112 on track 1)
-             S0-1   S0   S0+1                   progress 0 at the start, N when the ship has gone all the way
-        ----+------+-----+---->                  round and enters S0 again from S0-1: that is the start line
-              ^ start line                      back over it (N -> N-1 -> N) does not make it 2N
-```
+![Ring of N sections with the start line between S0-1 and S0; progress is 0 at the start and N after a full lap, and going back over the line and forward again does not count as a second lap](img/lap-start-line.svg)
 
 Three rules make it honest:
 
@@ -138,16 +113,7 @@ Driving back two sections from the furthest point raises the flag; driving forwa
 
 ### 5.7 The state machine
 
-```
-                START                  GO (the countdown has run out)            last lap done
-      TITLE ------------> COUNTDOWN ----------------------------------> RACE ----------------> RESULTS
-        ^  ^                  |                                           |                       |  |
-        |  +---- START -------+                                           |                       |  |
-        |  +---- START ----------------------------------------------------+                       |  |
-        |  +---- START ---------------------------------------------------------------------------+  |
-        |                                                                                             |
-        +-- (LEFT / RIGHT: the track menu, as in Chapter 40)          CROSS: restart: COUNTDOWN <-----+
-```
+![State machine: TITLE goes to COUNTDOWN on START, COUNTDOWN to RACE on GO when the countdown has run out, RACE to RESULTS when the last lap is done; START from COUNTDOWN, RACE or RESULTS returns to TITLE, CROSS on RESULTS restarts at COUNTDOWN, and LEFT / RIGHT in TITLE is the track menu](img/game-state-machine.svg)
 
 `game.h` has the exact contract per state; in brief:
 

@@ -39,17 +39,7 @@ Four things describe the ship at an instant:
 
 The book's axes: **+x right, +y DOWN, +z forward**. Angles are measured in 4096ths of a turn (5.2 gives the stored format).
 
-```
-            -y (up)
-             |
-             |   yaw   : about the world's vertical.  + turns +z toward +x (right)
-             |   pitch : about the ship's right axis. + raises the nose
-             o--- +x     roll  : about the nose.           + puts the RIGHT wing down
-            /|
-           / |
-         +z  +y (down)
-        (nose)
-```
+![The book's axes: -y up, +y down, +x right, +z toward the nose; yaw is about the world's vertical, pitch about the ship's right axis, roll about the nose](img/axes-and-rotations.svg)
 
 Yaw is exactly the `ry` of Appendix E.9: the heading `(sin yaw, 0, cos yaw)` of the +z axis, `RotMatrix`'s `vy`, **no sign change**. So **LEFT lowers the yaw** and RIGHT raises it. The `.SHP` ship (530 long) has its nose along +z, wings along x and its top toward -y.
 
@@ -77,14 +67,7 @@ A **tick** is one video frame of the console: 1/60 s on NTSC, 1/50 s on PAL (5.7
 - `pos = s.centre + ((s.up * hover) >> 12)`, per axis, with `hover` = 120. `up` is the road's unit normal in 4.12; **its y is negative** (up is -y), so the ship ends *above* the road and slightly toward the inside of a banked section;
 - `yaw = heading_angle(s.forward.x, s.forward.z) << 12`, `pitch = pitch_angle(s.forward.y) << 12` (the nose follows a climbing road at the start); `roll`, `speed`, `yaw_vel`, `vel`, `pos_frac` = 0.
 
-```
-  side view, road climbing        top view of the heading
-            .  forward               +z
-        . '    (y < 0: up)            |   forward = (410, 4042)
-   P  o'    ^ up (-y)                 | /   heading_angle = 66
- centre ------- road                  |/
-                                      +------ +x          (1024 = a quarter turn toward +x)
-```
+![Side view of a climbing road with the forward vector pointing up the slope (y < 0) and up (-y) perpendicular to the road; top view of the heading with forward = (410, 4042), heading_angle 66, where 1024 is a quarter turn toward +x](img/heading-views.svg)
 
 `heading_angle(x, z)` finds the whole-unit angle 0..4095 that points the same way as `(x, z)` (`isin(a) x + icos(a) z > 0`) and **minimizes the cross product** `|isin(a) z - icos(a) x|`; the first one wins a tie. Why not maximize the dot product? Near its peak the dot product is flat: the table's errors (`isin` is off by up to 12 of its 4096, about 0.3%) move the maximum by up to 15 units. The cross product crosses zero **steeply**, so its minimum stays within 1.5 units of the true heading. `pitch_angle(y)` minimizes `|isin(p) + y|` for `p` in -1024..1024 (nose up is a positive pitch and a negative y). Both searches run only when the ship is placed.
 
@@ -147,12 +130,7 @@ The ship is drawn after the track in the same ordering table; both use the OT sl
 
 **One tick = one vertical blank** (one video frame). The physics step is always one tick; what varies is how many ticks a *drawn* frame has to catch up.
 
-```
- vertical blanks   |    |    |    |    |    |    |    |    |
- frame A           [ draw ]      ticks run: 1
- frame B           [      draw (slow)      ]    ticks run: 2
- frame C                                   [ draw ]       ticks run: 1
-```
+![Frames against vertical blanks: frame A takes one blank (1 tick run), frame B is slow and takes two blanks (2 ticks run), frame C takes one (1 tick run)](img/frame-ticks.svg)
 
 `game_update` reads the blank counter (`VSync(-1)`), sets `frame_ticks` to the blanks since the last frame, clamped to 1..4 (so a long stall such as a disc read cannot fire hundreds of steps), and calls `ship_update` that many times with the same pad reading. A game with one update per frame would run at half speed whenever a frame takes two blanks.
 
@@ -173,21 +151,7 @@ A tick moves 1.2 times as much, there are 1.2 times fewer of them per second, an
 
 Behind and above the ship, looking a little ahead of it, using Chapter 28's `camera_look_at(eye, target, up)` with the ship's `forward` `f` (4.12):
 
-```
-   side view, nose to the right (+z), up is -y
-
-                 E  eye                      view ray
-                 o  . . . . . . . . . . . . . . . . . .  o T  target
-          height |                                 .
-                 |           P ship                    .
-                 |           o--------> f            . 
-                 +-----------+---------------------+
-                  <- back ->      <---- look_ahead ---->
-
-   eye    = P - f * back_dist  + (0, -cam_height, 0)     (back 900, height 250)
-   target = P + f * look_ahead                           (1200)
-   up     = (0, -4096, 0)                                (the world's up, so the horizon stays level)
-```
+![Chase camera, side view: the eye E is behind the ship P (back) and above it (height); the target T is ahead of P along its forward vector f (look_ahead); the dotted view ray runs from E to T](img/camera-side-view.svg)
 
 Per axis `(f * back_dist) >> 12`. **Careful with the sign:** +y is down, so **above is `- cam_height`**. The camera does not roll with the ship: you see the ship bank against a level horizon. The verifier checks `dot(eye - pos, forward) < 0` and `eye.y < pos.y` at every frame. Smoothing (a spring so the camera lags a corner) is a stretch goal; this camera is rigid, so the ship stays at the same screen position.
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420">
+<title>Vertex relative to the camera, far test and RTPS</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="afv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b4f9c"/></marker></defs>
+<g fill="#f4f6fa" stroke="#333" stroke-width="1.5">
+<rect x="60" y="16" width="150" height="32" rx="4"/>
+<rect x="260" y="16" width="130" height="32" rx="4"/>
+<rect x="130" y="86" width="230" height="36" rx="4" fill="#fff3cd"/>
+<rect x="100" y="206" width="270" height="32" rx="4"/>
+<rect x="60" y="270" width="350" height="46" rx="4"/>
+<rect x="150" y="354" width="170" height="36" rx="4" fill="#fff3cd"/>
+</g>
+<rect x="450" y="156" width="250" height="36" rx="4" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<g fill="none" stroke="#0b4f9c" stroke-width="2" marker-end="url(#afv)">
+<path d="M135 48V84"/><path d="M325 48L290 84"/>
+<path d="M245 122V204"/>
+<path d="M360 104H575V154"/>
+<path d="M235 238V268"/>
+<path d="M235 316V352"/>
+</g>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#1a1a1a" text-anchor="middle">
+<text x="135" y="36">vertex v (s32)</text><text x="325" y="36">eye E (s32)</text>
+<text x="245" y="108">d = v - E</text>
+<text x="575" y="178">the vertex is FAR: do not load it</text>
+<text x="235" y="226">SVECTOR rel = (s16) d</text>
+<text x="235" y="290">RT = rotation part of view_mtx</text><text x="235" y="306">TR = 0</text>
+<text x="235" y="377">RTPS</text>
+</g>
+<g font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">
+<text x="255" y="146">32-bit C, any size</text>
+<text x="255" y="166">any |d.x|, |d.y|, |d.z| &gt; 32767 ?</text>
+<text x="255" y="182" fill="#0b4f9c">no: continue</text>
+<text x="585" y="146" fill="#0b4f9c">yes</text>
+<text x="420" y="300" fill="#444">t is NOT used</text>
+<text x="335" y="377">screen x, y (SXY) and view depth (SZ)</text>
+</g>
+</svg>

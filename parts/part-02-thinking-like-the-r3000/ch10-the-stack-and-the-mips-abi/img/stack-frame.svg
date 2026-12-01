@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420">
+<title>Stack frame of a non-leaf function</title>
+<desc>Higher addresses at the top: the caller frame, outgoing args 6 and 5, the caller home area, then our saved registers, locals and home area for our callees; F is the frame size.</desc>
+<defs><marker id="a-stack-frame" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f9c"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="90" y="22" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a" font-style="italic">higher addresses</text>
+<rect x="90" y="34" width="290" height="34" fill="#eeeeee" stroke="#333" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="235" y="55.55" text-anchor="middle" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="13" fill="#1a1a1a">caller's frame ...</text>
+<rect x="90" y="68" width="290" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="235" y="89.55" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">outgoing arg 6 (f)</text>
+<line x1="408" y1="85" x2="383" y2="85" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-stack-frame)"/>
+<text x="414" y="89" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">caller stored it at 20($sp)</text>
+<rect x="90" y="102" width="290" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="235" y="123.55" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">outgoing arg 5 (e)</text>
+<line x1="408" y1="119" x2="383" y2="119" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-stack-frame)"/>
+<text x="414" y="123" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">caller stored it at 16($sp)</text>
+<rect x="90" y="136" width="290" height="34" fill="#f4f6fa" stroke="#333" stroke-width="1.5"/>
+<text x="235" y="157.55" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">home area for a0..a3 (16 bytes)</text>
+<line x1="408" y1="153" x2="383" y2="153" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-stack-frame)"/>
+<text x="414" y="157" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">caller's 0($sp)..15($sp); the callee may use it</text>
+<line x1="80" y1="170" x2="390" y2="170" stroke="#0b4f9c" stroke-width="2.5"/>
+<text x="414" y="190" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#0b4f9c">$sp at the CALLEE's first instruction</text>
+<rect x="90" y="170" width="290" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="235" y="191.55" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">saved $ra</text>
+<rect x="90" y="204" width="290" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="235" y="225.55" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">saved $s0, $s1, ...</text>
+<rect x="90" y="238" width="290" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="235" y="259.55" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">(locals, pad to a multiple of 8)</text>
+<rect x="90" y="272" width="290" height="34" fill="#fff3cd" stroke="#333" stroke-width="1.5"/>
+<text x="235" y="293.55" text-anchor="middle" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="13" fill="#1a1a1a">home area for OUR callees  16 B</text>
+<line x1="408" y1="289" x2="383" y2="289" stroke="#0b4f9c" stroke-width="1.5" marker-end="url(#a-stack-frame)"/>
+<text x="414" y="293" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a">0($sp)..15($sp) after our prologue</text>
+<line x1="80" y1="306" x2="390" y2="306" stroke="#0b4f9c" stroke-width="2.5"/>
+<text x="414" y="326" text-anchor="start" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" fill="#0b4f9c">$sp = (entry $sp) - F</text>
+<path d="M82,170 L76,170 L76,306 L82,306" fill="none" stroke="#333" stroke-width="1.5"/>
+<text x="70" y="243" text-anchor="end" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="14" fill="#1a1a1a" font-weight="bold">F</text>
+<text x="90" y="336" text-anchor="start" font-family="Helvetica, Liberation Sans, Arial, sans-serif" font-size="12" fill="#1a1a1a" font-style="italic">lower addresses</text>
+</svg>
